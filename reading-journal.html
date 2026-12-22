@@ -6298,6 +6298,25 @@
     }
 
     async function doExport(content, filename, mime) {
+      if ('showSaveFilePicker' in window && window.isSecureContext) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{
+              description: 'JSON File',
+              accept: { [mime]: ['.json'] }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          return true;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return false;
+          // Fall through if blocked (e.g., on file:// or unsupported context)
+        }
+      }
+
       let file = null;
       try {
         file = new File([content], filename, { type: mime });
