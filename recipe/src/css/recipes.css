@@ -9,49 +9,6 @@
   gap: 12px;
   margin: 0 0 20px;
 }
-.library-search {
-  position: relative;
-  flex: 1;
-  max-width: 420px;
-}
-.library-search .icon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-dim);
-  pointer-events: none;
-}
-.library-search input {
-  width: 100%;
-  height: 44px;
-  padding: 0 38px 0 42px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  font-size: 14px;
-  outline: none;
-  transition: border-color .16s, box-shadow .16s;
-}
-.library-search input:focus { border-color: var(--accent); box-shadow: var(--glow); }
-.library-search input::placeholder { color: var(--text-dim); }
-.library-search .clear-input {
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-dim);
-  cursor: pointer;
-  display: none;
-  place-items: center;
-}
-.library-search .clear-input.show { display: grid; }
-.library-search .clear-input:hover { background: var(--hover); color: var(--text); }
 .library-count { font-size: 12.5px; color: var(--text-soft); white-space: nowrap; }
 .library-count b { color: var(--text); font-weight: 650; }
 
@@ -1104,8 +1061,6 @@ html[data-theme="dark"] .tips-card { border-color: transparent; }
   .recipe-card-foot { margin-top: 11px; padding-top: 11px; }
 
   .library-bar { flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .library-search { max-width: none; flex: 1 1 100%; }
-  .library-search input { height: 46px; font-size: 16px; }
   .library-count { padding-left: 4px; }
   .view-toggle-btn { min-height: 38px; padding: 0 10px; font-size: 12px; }
   .recipe-list { gap: 7px; }

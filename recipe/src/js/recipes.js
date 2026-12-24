@@ -119,7 +119,10 @@ function setLibraryView(view) {
   ui.libraryView = next;
   try { localStorage.setItem(LIBRARY_VIEW_KEY, next); } catch (e) { /* ignore */ }
   syncLibraryViewUI();
-  updateLibraryResults();
+  const wrap = $('#recipeGridWrap');
+  if (wrap) wrap.innerHTML = libraryResultsHtml();
+  const count = $('#libraryCount');
+  if (count) count.innerHTML = libraryCountHtml();
 }
 
 function syncLibraryViewUI() {
@@ -183,8 +186,7 @@ function recipeRowHtml(recipe, query) {
   '</a>';
 }
 
-function libraryResultsHtml(query) {
-  const q = str(query).trim();
+function libraryResultsHtml() {
   if (!state.recipes.length) {
     return '<div class="empty-state">' +
       '<div class="empty-ic">' + icon('book') + '</div>' +
@@ -196,66 +198,23 @@ function libraryResultsHtml(query) {
       '</div>' +
     '</div>';
   }
-  const entries = q
-    ? rankRecipes(q, Math.max(state.recipes.length, 1))
-    : state.recipes.map(function (r, i) { return { recipe: r, score: 0, index: i }; });
-  if (!entries.length) {
-    return '<div class="empty-state">' +
-      '<div class="empty-ic">' + icon('search') + '</div>' +
-      '<h3>没有找到「' + esc(q) + '」</h3>' +
-      '<p>试试少打几个字、换个关键词，或者直接为它新建一道食谱。</p>' +
-      '<div class="empty-actions">' +
-        '<button type="button" class="btn btn-secondary" onclick="clearLibrarySearch()">清空搜索</button>' +
-        '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('plus') + '新建食谱</button>' +
-      '</div>' +
-    '</div>';
-  }
   if (getLibraryView() === 'list') {
-    return '<div class="recipe-list">' + entries.map(function (e) { return recipeRowHtml(e.recipe, q); }).join('') + '</div>';
+    return '<div class="recipe-list">' + state.recipes.map(function (r) { return recipeRowHtml(r, ''); }).join('') + '</div>';
   }
-  return '<div class="recipe-grid">' + entries.map(function (e) { return recipeCardHtml(e.recipe, q); }).join('') + '</div>';
+  return '<div class="recipe-grid">' + state.recipes.map(function (r) { return recipeCardHtml(r, ''); }).join('') + '</div>';
 }
 
-function libraryCountHtml(query) {
-  const q = str(query).trim();
-  const total = state.recipes.length;
-  if (!total) return '共 <b>0</b> 道食谱';
-  if (!q) return '共 <b>' + total + '</b> 道食谱';
-  const found = rankRecipes(q, Math.max(total, 1)).length;
-  return '找到 <b>' + found + '</b> / ' + total + ' 道';
-}
-
-function updateLibraryResults() {
-  const wrap = $('#recipeGridWrap');
-  const count = $('#libraryCount');
-  const clear = $('#libraryClear');
-  const q = ui.libraryQuery || '';
-  if (wrap) wrap.innerHTML = libraryResultsHtml(q);
-  if (count) count.innerHTML = libraryCountHtml(q);
-  if (clear) clear.classList.toggle('show', !!q);
-}
-
-function onLibrarySearch(value) {
-  ui.libraryQuery = String(value || '');
-  updateLibraryResults();
-}
-
-function clearLibrarySearch() {
-  ui.libraryQuery = '';
-  const input = $('#librarySearchInput');
-  if (input) { input.value = ''; input.focus(); }
-  updateLibraryResults();
+function libraryCountHtml() {
+  return '共 <b>' + state.recipes.length + '</b> 道食谱';
 }
 
 function viewRecipes() {
-  const q = ui.libraryQuery || '';
   const view = getLibraryView();
   return '<section aria-labelledby="recipesTitle">' +
     '<div class="page-hero">' +
       '<div class="page-hero-main">' +
         '<div class="eyebrow">Recipe Library · 离线食谱本</div>' +
         '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
-        '<p class="page-lead">把常做的家常菜收进食谱库：可以粘贴整段文本自动识别，也可以手动填写。食谱名称支持模糊搜索，漏字、错字都能找到。</p>' +
       '</div>' +
       '<div class="hero-actions">' +
         '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +
@@ -263,19 +222,14 @@ function viewRecipes() {
       '</div>' +
     '</div>' +
     '<div class="library-bar">' +
-      '<div class="library-search">' +
-        icon('search') +
-        '<input type="text" id="librarySearchInput" placeholder="搜索食谱名，支持模糊搜索…" autocomplete="off" spellcheck="false" aria-label="搜索食谱名" value="' + escAttr(q) + '" oninput="onLibrarySearch(this.value)">' +
-        '<button type="button" class="clear-input' + (q ? ' show' : '') + '" id="libraryClear" onclick="clearLibrarySearch()" aria-label="清空搜索">' + icon('x') + '</button>' +
-      '</div>' +
-      '<div class="library-count" id="libraryCount" aria-live="polite">' + libraryCountHtml(q) + '</div>' +
+      '<div class="library-count" id="libraryCount" aria-live="polite">' + libraryCountHtml() + '</div>' +
       '<div class="view-toggle" role="group" aria-label="排列方式">' +
         '<button type="button" class="view-toggle-btn' + (view === 'cards' ? ' active' : '') + '" data-view="cards" aria-pressed="' + (view === 'cards' ? 'true' : 'false') + '" onclick="setLibraryView(\'cards\')" title="卡片排列">' + icon('grid') + '<span>卡片排列</span></button>' +
         '<button type="button" class="view-toggle-btn' + (view === 'list' ? ' active' : '') + '" data-view="list" aria-pressed="' + (view === 'list' ? 'true' : 'false') + '" onclick="setLibraryView(\'list\')" title="紧凑列表">' + icon('list') + '<span>紧凑列表</span></button>' +
       '</div>' +
     '</div>' +
-    '<div id="recipeGridWrap">' + libraryResultsHtml(q) + '</div>' +
-    '<p class="local-note">' + icon('sparkles') + '<span>搜索只匹配食谱名称，但很宽容：例如输入「西蓝花」也能找到「蒜蓉西兰花」。点击任意食谱查看完整食谱与步骤。</span></p>' +
+    '<div id="recipeGridWrap">' + libraryResultsHtml() + '</div>' +
+    '<p class="local-note">' + icon('sparkles') + '<span>点击任意食谱查看完整食谱与步骤；需要找食谱时，用顶栏搜索或按 /、Ctrl+K 打开全局搜索。</span></p>' +
   '</section>';
 }
 

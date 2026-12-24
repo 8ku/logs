@@ -189,7 +189,7 @@ function weekCardHtml(week, opts) {
   const o = opts || {};
   const readonly = !!o.readonly;
   const archived = isArchivedWeek(week);
-  const editingArchive = archived && !readonly;
+  const editing = !readonly;
   const rows = Array.isArray(week.rows) ? week.rows : [];
   const badge = archived ? { text: '已归档', cls: 'archived' } : weekBadgeInfo(week);
   const count = weekDishCount(week);
@@ -198,7 +198,7 @@ function weekCardHtml(week, opts) {
   if (o.fresh) cls.push('is-fresh');
   if (o.focus) cls.push('is-focus');
   if (archived) cls.push('is-archived');
-  if (editingArchive) cls.push('is-editing');
+  if (editing) cls.push('is-editing');
 
   let html = '<article class="' + cls.join(' ') + '" data-week-card="' + wid + '" aria-label="' + escAttr(rangeLabel(week)) + (archived ? ' 归档记录' : ' 周计划') + '">';
 
@@ -207,26 +207,29 @@ function weekCardHtml(week, opts) {
       '<div class="week-kicker">' +
         '<span>' + (archived ? 'Archive' : 'Weekly Plan') + '</span><span class="wk-sep">/</span><span class="wk-year">' + esc(weekYearLabel(week)) + '</span>' +
         '<span class="week-badge ' + badge.cls + '">' + esc(badge.text) + '</span>' +
-        (editingArchive ? '<span class="week-badge editing">编辑中</span>' : '') +
+        (editing ? '<span class="week-badge editing">编辑中</span>' : '') +
       '</div>' +
       '<h2 class="week-range">' + esc(rangeLabel(week)) + '</h2>' +
     '</div>' +
     '<div class="week-tools">' +
       '<span class="week-count">共 <b>' + count + '</b> 道菜</span>';
 
-  if (readonly && archived) {
-    html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="编辑这条归档记录" aria-label="编辑这条归档记录">' + icon('edit') + '编辑</button>' +
-      '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>';
-  } else if (!readonly) {
-    if (editingArchive) {
-      html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="修改归档日期" aria-label="修改这条归档记录的日期">' + icon('calendarDays') + '</button>' +
-        '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="finishArchiveEdit()" title="完成编辑" aria-label="完成编辑这条归档记录">' + icon('check') + '完成</button>';
+  if (readonly) {
+    if (archived) {
+      html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="编辑这条归档记录" aria-label="编辑这条归档记录">' + icon('edit') + '编辑</button>' +
+        '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>';
     } else {
-      html += '<button type="button" class="icon-btn" onclick="duplicateWeek(\'' + wid + '\')" title="复制为下一周期" aria-label="复制这个周期为下一周期">' + icon('clipboard') + '</button>' +
-        '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="修改周期日期" aria-label="修改这个周期的日期">' + icon('edit') + '</button>' +
+      html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '</button>' +
         '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这个周期" aria-label="删除这个周期">' + icon('trash') + '</button>';
     }
+  } else if (archived) {
+    html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="修改归档日期" aria-label="修改这条归档记录的日期">' + icon('calendarDays') + '</button>' +
+      '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="finishArchiveEdit()" title="完成编辑" aria-label="完成编辑这条归档记录">' + icon('check') + '完成</button>';
+  } else {
+    html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="修改周期日期" aria-label="修改这个周期的日期">' + icon('calendarDays') + '</button>' +
+      '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这个周期" aria-label="删除这个周期">' + icon('trash') + '</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="finishPlanEdit()" title="完成编辑" aria-label="完成编辑这个周期">' + icon('check') + '完成</button>';
   }
 
   html += '</div></div>';
@@ -240,33 +243,28 @@ function weekCardHtml(week, opts) {
     html += '<div class="week-empty-rows">' + icon('utensils') + '<div><b>' +
       (archived
         ? (readonly ? '这条归档记录还没有排菜' : '这条归档记录还没有分组')
-        : '这个周期还没有分组') + '</b><br>' +
+        : (readonly ? '这个周期还没有排菜' : '这个周期还没有分组')) + '</b><br>' +
       (archived
         ? (readonly ? '点「编辑」可以补录或修改菜品，也可以复用到新周期。' : '点下方「添加一组」，把当时吃的菜补录进来。')
-        : '每一组可以放多道菜，点下方按钮开始排菜。') +
+        : (readonly ? '点「编辑」可以开始添加分组和菜品，也可以复制为下一周期。' : '每一组可以放多道菜，点下方按钮开始排菜。')) +
       '</div></div>';
   }
   html += '</div>';
 
-  if (archived) {
-    if (readonly) {
-      html += '<div class="week-body" style="padding-top:0;">' +
-        '<div class="week-foot">' +
-          '<span class="drag-hint">' + icon('archive') + '归档记录 · 可补录、编辑、删除或复用到新周期</span>' +
-          '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + '复用到新周期</button>' +
-        '</div></div>';
-    } else {
-      html += '<div class="week-body" style="padding-top:0;">' +
-        '<div class="week-foot">' +
-          '<button type="button" class="add-row-btn" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
-          '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点右上角「完成」</span>' +
-        '</div></div>';
-    }
+  if (readonly) {
+    html += '<div class="week-body" style="padding-top:0;">' +
+      '<div class="week-foot">' +
+        (archived
+          ? '<span class="drag-hint">' + icon('archive') + '归档记录 · 可补录、编辑、删除或复用到新周期</span>' +
+            '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + '复用到新周期</button>'
+          : '<span class="drag-hint">' + icon('edit') + '展示模式 · 点右上角「编辑」可添加分组、加菜或调整顺序</span>' +
+            '<button type="button" class="add-row-btn" onclick="duplicateWeek(\'' + wid + '\')" title="复制这个周期为下一周期">' + icon('clipboard') + '复制为下一周期</button>') +
+      '</div></div>';
   } else {
     html += '<div class="week-body" style="padding-top:0;">' +
       '<div class="week-foot">' +
         '<button type="button" class="add-row-btn" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
-        '<span class="drag-hint">' + icon('grip') + '拖手柄排分组，拖菜名换位；键盘可用方向键</span>' +
+        '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点右上角「完成」</span>' +
       '</div></div>';
   }
 
@@ -279,6 +277,10 @@ function weekCardHtml(week, opts) {
    ============================================================ */
 function viewPlan() {
   const weeks = activeWeeks();
+  if (ui.planEditId && !weeks.some(function (w) { return w.id === ui.planEditId; })) {
+    ui.planEditId = null;
+  }
+  const editingId = ui.planEditId;
   const archivedCount = archivedWeeks().length;
 
   let html = '<section aria-labelledby="planTitle">' +
@@ -296,7 +298,9 @@ function viewPlan() {
     '</div>';
 
   if (weeks.length) {
-    html += weeks.map(function (w) { return weekCardHtml(w); }).join('');
+    html += weeks.map(function (w) {
+      return weekCardHtml(w, { readonly: editingId !== w.id });
+    }).join('');
   } else {
     html += '<div class="empty-state">' +
       '<div class="empty-ic">' + icon('calendarDays') + '</div>' +
@@ -617,6 +621,7 @@ function saveWeekDateModal() {
     }
     const wasArchived = isArchivedWeek(week);
     const stillEditingArchive = wasArchived && ui.archiveEditId === week.id;
+    const stillEditingPlan = !wasArchived && ui.planEditId === week.id;
     week.start = d.start;
     week.end = d.end;
     // 进入归档时所有分组默认勾选；从归档移回计划时恢复为默认未勾选
@@ -629,6 +634,7 @@ function saveWeekDateModal() {
     saveData();
     closeModal();
     if (willArchive) {
+      if (ui.planEditId === week.id) ui.planEditId = null;
       if (stillEditingArchive) {
         navigate('#/archive/' + week.id);
         showToast('归档日期已更新为 ' + rangeLabel(week), { tone: 'success' });
@@ -637,8 +643,13 @@ function saveWeekDateModal() {
         navigate('#/archive/' + week.id);
         showToast(wasArchived ? '日期已更新，归档记录已保存' : '日期已更新；结束日期早于今天，已自动归档', { tone: 'info' });
       }
+    } else if (stillEditingPlan) {
+      ui.lastFreshWeekId = week.id;
+      renderRoute({ keepScroll: true, animate: false });
+      showToast('周期日期已更新为 ' + rangeLabel(week), { tone: 'success' });
     } else {
       if (ui.archiveEditId === week.id) ui.archiveEditId = null;
+      ui.planEditId = null;
       ui.lastFreshWeekId = week.id;
       navigate('#/plan');
       showToast(wasArchived ? '日期已更新，已从归档移回本周计划' : '周期日期已更新为 ' + rangeLabel(week), { tone: 'success' });
@@ -658,11 +669,14 @@ function saveWeekDateModal() {
   saveData();
   closeModal();
   if (willArchive) {
+    ui.planEditId = null;
     ui.archiveEditId = week.id;
     navigate('#/archive/' + week.id);
     showToast(isAddArchive ? '归档记录已补录，可以开始添加菜品了' : '周期已创建；结束日期早于今天，已自动归档，可以继续编辑', { tone: 'success' });
   } else {
     if (ui.archiveEditId) ui.archiveEditId = null;
+    // 新建的周计划直接进入编辑模式，方便马上添加分组和菜品
+    ui.planEditId = week.id;
     ui.lastFreshWeekId = week.id;
     navigate('#/plan');
     showToast('新周期已添加，开始排菜吧', { tone: 'success' });
@@ -704,6 +718,39 @@ function finishArchiveEdit() {
 }
 
 /* ============================================================
+   本周计划的编辑模式（默认只读展示，点「编辑」进入）
+   ============================================================ */
+function startPlanEdit(weekId) {
+  const week = getWeek(weekId);
+  if (!week) {
+    showToast('这个周期已经不存在了', { tone: 'error' });
+    return;
+  }
+  if (isArchivedWeek(week)) {
+    ui.planEditId = null;
+    navigate('#/archive/' + week.id);
+    return;
+  }
+  ui.planEditId = week.id;
+  if (ui.route && ui.route.name === 'plan') renderRoute({ keepScroll: true, animate: false });
+  else navigate('#/plan');
+  showToast('正在编辑周期 ' + rangeLabel(week) + '，修改会自动保存', { tone: 'info', duration: 2600 });
+}
+
+function finishPlanEdit() {
+  const id = ui.planEditId;
+  ui.planEditId = null;
+  renderRoute({ keepScroll: true, animate: false });
+  if (id) {
+    const card = findWeekCardEl(id);
+    if (card) {
+      try { card.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { /* ignore */ }
+    }
+  }
+  showToast('已完成编辑，周计划已保存', { tone: 'success' });
+}
+
+/* ============================================================
    周期与分组操作
    ============================================================ */
 function cloneRowsForCopy(rows) {
@@ -737,6 +784,7 @@ async function deleteWeek(weekId) {
   if (!week) return;
   const wasArchived = isArchivedWeek(week);
   const wasEditingArchive = ui.archiveEditId === weekId;
+  const wasEditingPlan = ui.planEditId === weekId;
   const ok = await confirmDialog({
     title: wasArchived ? '删除这条归档记录？' : '删除这个周期？',
     message: '「' + rangeLabel(week) + '」中的 ' + weekDishCount(week) + ' 道菜记录会一起删除；食谱库里的食谱不受影响。',
@@ -750,6 +798,7 @@ async function deleteWeek(weekId) {
   const at = state.weeks.indexOf(current);
   const onArchive = ui.route && ui.route.name === 'archive';
   if (ui.archiveEditId === weekId) ui.archiveEditId = null;
+  if (ui.planEditId === weekId) ui.planEditId = null;
   state.weeks = state.weeks.filter(function (w) { return w.id !== weekId; });
   saveData();
   if (onArchive) {
@@ -766,8 +815,12 @@ async function deleteWeek(weekId) {
       saveData();
       if (isArchivedWeek(snapshot) && ui.route && ui.route.name === 'archive') {
         ui.archiveEditId = wasEditingArchive ? snapshot.id : null;
+        ui.planEditId = null;
         navigate('#/archive/' + snapshot.id);
       } else {
+        if (!isArchivedWeek(snapshot) && ui.route && ui.route.name === 'plan') {
+          ui.planEditId = wasEditingPlan ? snapshot.id : null;
+        }
         ui.lastFreshWeekId = snapshot.id;
         renderRoute({ keepScroll: true, animate: false });
       }
@@ -786,9 +839,11 @@ function duplicateWeek(weekId) {
   state.weeks.push(copy);
   saveData();
   if (isArchivedWeek(copy)) {
+    ui.planEditId = null;
     navigate('#/archive/' + copy.id);
     showToast('已复制为 ' + rangeLabel(copy) + '（结束日期早于今天，已自动归档）', { tone: 'info' });
   } else {
+    ui.planEditId = null;
     ui.lastFreshWeekId = copy.id;
     navigate('#/plan');
     showToast('已复制为 ' + rangeLabel(copy) + ' 的新周期', { tone: 'success' });
@@ -807,6 +862,7 @@ function reuseArchivedWeek(weekId) {
   const copy = { id: uid('w'), start: start, end: end, rows: cloneRowsForCopy(src.rows), createdAt: now, updatedAt: now };
   state.weeks.push(copy);
   saveData();
+  ui.planEditId = null;
   ui.lastFreshWeekId = copy.id;
   navigate('#/plan');
   showToast('已把「' + rangeLabel(src) + '」复用为 ' + rangeLabel(copy), { tone: 'success', actionLabel: '撤销', onAction: function () {

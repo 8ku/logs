@@ -287,8 +287,9 @@ async function resetToSeedData() {
   });
   if (!ok) return;
   state = buildSeedData();
-  ui.libraryQuery = '';
   ui.editorDirty = false;
+  ui.planEditId = null;
+  ui.archiveEditId = null;
   ui.lastFreshWeekId = null;
   persistRaw();
   updateChrome();
@@ -306,8 +307,9 @@ async function clearAllData() {
   });
   if (!ok) return;
   state = { recipes: [], weeks: [] };
-  ui.libraryQuery = '';
   ui.editorDirty = false;
+  ui.planEditId = null;
+  ui.archiveEditId = null;
   ui.lastFreshWeekId = null;
   persistRaw();
   updateChrome();

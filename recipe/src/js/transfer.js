@@ -637,7 +637,6 @@ async function runImport() {
   const res = applyImportSession();
   persistRaw();
   closeModal();
-  ui.libraryQuery = '';
   ui.editorDirty = false;
   ui.lastFreshWeekId = null;
   updateChrome();

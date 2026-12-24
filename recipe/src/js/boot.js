@@ -93,9 +93,12 @@ function renderRoute(opts) {
   ui.route = route;
   ui.currentHash = hash;
 
-  // 归档记录的编辑状态只在对应的归档卡片路由下保留
+  // 归档记录的编辑状态只在对应的归档卡片路由下保留；周计划的编辑状态只在计划页保留
   if (ui.archiveEditId && (route.name !== 'archive' || route.weekId !== ui.archiveEditId)) {
     ui.archiveEditId = null;
+  }
+  if (ui.planEditId && route.name !== 'plan') {
+    ui.planEditId = null;
   }
 
   // 离开某个页面时的状态清理

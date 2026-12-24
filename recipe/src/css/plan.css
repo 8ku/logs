@@ -83,7 +83,7 @@ html[data-theme="dark"] .tone-5 { --tone: #95A3D4; --tone-soft: #242B42; --tone-
   color: var(--text);
 }
 .week-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; flex: none; }
-.week-tools .btn.btn-sm { min-height: 34px; padding: 0 10px; }
+.week-tools .btn.btn-sm { min-height: 34px; padding: 0 10px; border: none;}
 .week-tools .btn.btn-sm .icon { width: 14px; height: 14px; }
 .week-count {
   margin-right: 4px;
@@ -95,6 +95,7 @@ html[data-theme="dark"] .tone-5 { --tone: #95A3D4; --tone-soft: #242B42; --tone-
 .week-count b { color: var(--text); font-weight: 700; }
 .week-tools .icon-btn { border-color: transparent; background: transparent; color: var(--text-dim); }
 .week-tools .icon-btn:hover { background: var(--hover); color: var(--text); border-color: var(--line); }
+.week-tools .icon-btn.danger {color: var(--rose);}
 .week-tools .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
 
 .week-body { padding: 0 26px 22px; }
@@ -111,6 +112,10 @@ html[data-theme="dark"] .tone-5 { --tone: #95A3D4; --tone-soft: #242B42; --tone-
   border-radius: 15px;
   background: var(--row-bg);
   transition: background .16s, border-color .16s, opacity .16s;
+}
+.pair-row.readonly {
+  background-color: transparent;
+  border: none;
 }
 .pair-row:hover { border-color: var(--line); }
 .pair-row.checked { background: var(--herb-soft); }
@@ -570,14 +575,15 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 .pair-row.readonly {
   grid-template-columns: 38px minmax(0, 1fr) auto;
   padding: 6px 7px 6px 3px;
-  background: var(--card-2);
+  /* background: var(--card-2); */
+  background: var(--card);
   border-color: var(--line);
 }
 .pair-row.readonly:hover { border-color: var(--line); }
 .pair-row.readonly.checked { background: var(--herb-soft); border-color: transparent; }
 .pair-row.readonly.checked:hover { border-color: var(--line); }
 .row-handle.static { cursor: default; pointer-events: none; }
-.dish-chip.readonly { box-shadow: none; background: var(--card); }
+.dish-chip.readonly { box-shadow: none; background: var(--card); border: none;}
 .dish-chip.readonly:hover { box-shadow: none; }
 .dish-chip.readonly .dish-name { cursor: pointer; }
 .slot-empty-ro {
@@ -607,7 +613,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
   .week-kicker { font-size: 10.5px; margin-bottom: 6px; }
   .week-count { font-size: 10.5px; }
   .week-tools { gap: 4px; }
-  .week-tools .btn.btn-sm { min-height: 34px; padding: 0 9px; font-size: 12px; }
+  .week-tools .btn.btn-sm { min-height: 34px; padding: 0 9px; font-size: 12px;}
   .week-body { padding: 0 13px 15px; }
   .pair-list { gap: 7px; }
 

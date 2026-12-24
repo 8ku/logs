@@ -561,6 +561,8 @@ html[data-theme="dark"] .btn-danger { color: #2B0E0A; }
   cursor: pointer;
   transition: background .16s, color .16s, border-color .16s, transform .16s;
 }
+
+
 .icon-btn:hover { background: var(--hover); color: var(--text); border-color: var(--line-strong); }
 .icon-btn:active { transform: translateY(1px); }
 .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
