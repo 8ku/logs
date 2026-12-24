@@ -1110,9 +1110,11 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   overflow-wrap: anywhere;
   cursor: pointer;
   transition: color .15s;
+  text-decoration: underline solid var(--text-dim);
+  text-underline-offset: 4px;
 }
 .dish-name:hover { color: var(--accent); }
-.dish-name.custom { font-weight: 500; color: var(--text-soft); }
+.dish-name.custom { font-weight: 500; color: var(--text-soft); text-decoration: none;}
 .dish-name.custom:hover { color: var(--accent); }
 
 .dish-remove {
