@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="themeColorMeta" content="#F5EFE4">
+  <meta name="description" content="周快手菜计划：按周成对安排快手菜，内置食谱库、粘贴文本识别食谱、自动归档与 JSON 导入导出。单文件、离线可用。">
+  <meta name="color-scheme" content="light dark">
+  <title>周快手菜计划</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23C84A2B'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FFF8EE' font-family='serif' font-weight='700'%3E食%3C/text%3E%3C/svg%3E">
+  <script>
+    /* 首屏前确定主题，避免闪烁；与 core.js 的 initTheme 读取同一个键 */
+    (function () {
+      try {
+        var t = localStorage.getItem('weeklyKitchenTheme_v1');
+        if (t !== 'dark' && t !== 'light') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('themeColorMeta');
+        if (m) m.setAttribute('content', t === 'dark' ? '#17130F' : '#F5EFE4');
+      } catch (e) { /* 忽略：无 localStorage 时按日间主题显示 */ }
+    })();
+  </script>
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#app">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/plan" aria-label="周快手菜计划，回到本周计划">
+        <span class="brand-mark" aria-hidden="true">食</span>
+        <span class="brand-text">
+          <span class="brand-name">周快手菜计划</span>
+          <span class="brand-sub">WEEKLY KITCHEN · 每周好好吃饭</span>
+        </span>
+      </a>
+
+      <nav class="top-tabs" aria-label="主导航">
+        <a href="#/plan" data-nav="plan"><span data-icon="calendarDays"></span>本周计划</a>
+        <a href="#/recipes" data-nav="recipes"><span data-icon="book"></span>食谱库<span class="tab-count" id="recipeCount"></span></a>
+        <a href="#/archive" data-nav="archive"><span data-icon="history"></span>归档<span class="tab-count" id="archiveCount"></span></a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="search-trigger" onclick="openSearch()" title="搜索（快捷键 / 或 Ctrl K）" aria-label="搜索菜名、食材或计划">
+          <span data-icon="search"></span>
+          <span class="st-label">搜索菜名或食材</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="top-btn" id="importBtn" onclick="openImportModal()" title="导入备份" aria-label="导入备份">
+          <span data-icon="upload"></span>
+          <span class="top-btn-label">导入</span>
+        </button>
+        <button type="button" class="top-btn" id="exportBtn" onclick="exportData()" title="导出备份" aria-label="导出备份">
+          <span data-icon="download"></span>
+          <span class="top-btn-label">导出</span>
+          <span class="dirty-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="top-btn square" id="themeBtn" onclick="toggleTheme()" title="切换日间 / 夜间主题" aria-label="切换到夜间主题">
+          <span class="theme-sun" data-icon="sun"></span>
+          <span class="theme-moon" data-icon="moon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app" id="app">
+    <noscript>
+      <div class="empty-state" style="margin-top:24px;">
+        <h3>需要启用 JavaScript</h3>
+        <p>这个工具完全在你的浏览器本地运行，请启用 JavaScript 后刷新页面。</p>
+      </div>
+    </noscript>
+  </main>
+
+  <nav class="bottom-nav" aria-label="底部导航">
+    <a href="#/plan" data-nav="plan"><span data-icon="calendarDays"></span><span>本周</span></a>
+    <a href="#/recipes" data-nav="recipes"><span data-icon="book"></span><span>食谱</span></a>
+    <a href="#/archive" data-nav="archive"><span data-icon="history"></span><span>归档</span></a>
+    <button type="button" onclick="openSearch()" aria-label="搜索菜名、食材或计划"><span data-icon="search"></span><span>搜索</span></button>
+  </nav>
+
+  <div id="modalRoot"></div>
+  <div id="searchRoot"></div>
+  <div id="confirmRoot"></div>
+  <div id="toastRoot" class="toast-root" role="region" aria-live="polite" aria-label="操作提示"></div>
+
+  <script>
+/*__PARSER__*/
+  </script>
+  <script>
+/*__APP__*/
+  </script>
+</body>
+</html>
