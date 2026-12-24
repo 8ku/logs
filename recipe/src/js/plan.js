@@ -138,14 +138,10 @@ function pairRowHtml(week, row, rowIndex, opts) {
   html += '<div class="row-slots' + (slotsHtml && (!dishes.length) ? ' is-empty' : '') + '">' + slotsHtml + '</div>';
 
   html += '<div class="row-actions">';
-  if (readonly) {
-    html += '<span class="row-check static' + (checked ? ' checked' : '') + '" role="img" aria-label="第 ' + (rowIndex + 1) + ' 组' + (checked ? '已勾选' : '未勾选') + '" title="' + (checked ? '已勾选' : '未勾选') + '">' +
-      '<span class="row-check-circle">' + icon('check') + '</span></span>';
-  } else {
-    html += '<button type="button" class="row-check' + (checked ? ' checked' : '') + '" role="checkbox" aria-checked="' + (checked ? 'true' : 'false') + '"' +
-      ' aria-label="' + checkLabel + '" title="' + (checked ? '取消勾选这一组' : '勾选这一组（已做）') + '" data-row-index="' + rowIndex + '"' +
-      ' onclick="toggleRowChecked(\'' + wid + '\',\'' + rid + '\')"><span class="row-check-circle">' + icon('check') + '</span></button>';
-  }
+  // 勾选是日常高频操作：无论展示模式还是编辑模式，都可以直接点击切换
+  html += '<button type="button" class="row-check' + (checked ? ' checked' : '') + '" role="checkbox" aria-checked="' + (checked ? 'true' : 'false') + '"' +
+    ' aria-label="' + checkLabel + '" title="' + (checked ? '取消勾选这一组' : '勾选这一组（已做）') + '" data-row-index="' + rowIndex + '"' +
+    ' onclick="toggleRowChecked(\'' + wid + '\',\'' + rid + '\')"><span class="row-check-circle">' + icon('check') + '</span></button>';
   if (!readonly) {
     html += '<button type="button" class="row-del" onclick="removeRow(\'' + wid + '\',\'' + rid + '\')"' +
       ' aria-label="删除第 ' + (rowIndex + 1) + ' 组" title="删除这一组">' + icon('trash') + '</button>';
@@ -257,7 +253,7 @@ function weekCardHtml(week, opts) {
         (archived
           ? '<span class="drag-hint">' + icon('archive') + '归档记录 · 可补录、编辑、删除或复用到新周期</span>' +
             '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + '复用到新周期</button>'
-          : '<span class="drag-hint">' + icon('edit') + '展示模式 · 点右上角「编辑」可添加分组、加菜或调整顺序</span>' +
+          : '<span class="drag-hint">' + icon('edit') + '展示模式 · 可直接勾选，点右上角「编辑」可添加分组、加菜或调整顺序</span>' +
             '<button type="button" class="add-row-btn" onclick="duplicateWeek(\'' + wid + '\')" title="复制这个周期为下一周期">' + icon('clipboard') + '复制为下一周期</button>') +
       '</div></div>';
   } else {

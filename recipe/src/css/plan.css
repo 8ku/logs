@@ -345,7 +345,6 @@ html[data-theme="dark"] .row-check:hover { background: rgba(255, 255, 255, .04);
 .row-check.checked .icon { opacity: 1; transform: none; }
 html[data-theme="dark"] .row-check.checked .row-check-circle { color: #1E2A1C; }
 .row-check:active .row-check-circle { transform: scale(.92); }
-.row-check.static { cursor: default; pointer-events: none; }
 
 .row-del {
   align-self: center;
