@@ -1453,7 +1453,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 @media (max-width: 760px) {
   .page-hero { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 22px; }
   .page-title { font-size: clamp(32px, 10vw, 42px); margin: 8px 0 10px; }
-  .page-lead { font-size: 14px; }
+  .page-lead { font-size: 14px; margin-top: 6px;}
   .hero-actions { width: 100%; }
   .hero-stamp { display: none; }
 
@@ -6259,8 +6259,8 @@ button.drop-zone:active { background: var(--card); }
       '<div class="page-hero">' +
         '<div class="page-hero-main">' +
           '<div class="eyebrow">Weekly Kitchen · 每周灵活配菜</div>' +
-          '<h1 class="page-title" id="planTitle">本周<span class="title-mark">快手菜</span>计划</h1>' +
-          '<p class="page-lead">把一周的晚餐按组安排好：每组可以放一道或多道菜，荤素或口味自由搭配。周期结束日期一过，会自动收进归档时间轴。</p>' +
+          // '<h1 class="page-title" id="planTitle">本周<span class="title-mark">快手菜</span>计划</h1>' +
+          // '<p class="page-lead">把一周的晚餐按组安排好：每组可以放一道或多道菜，荤素或口味自由搭配。周期结束日期一过，会自动收进归档时间轴。</p>' +
         '</div>' +
         '<div class="hero-stamp" aria-hidden="true"><span>好好<br>吃饭</span></div>' +
         '<div class="hero-actions">' +
@@ -6326,8 +6326,8 @@ button.drop-zone:active { background: var(--card); }
       '<div class="page-hero">' +
         '<div class="page-hero-main">' +
           '<div class="eyebrow">Archive · 归档时间轴</div>' +
-          '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
-          '<p class="page-lead">周期结束日期早于今天，就会自动从计划页收进这里。归档记录也可以手动补录、编辑或删除，或者一键复用到新周期。</p>' +
+          // '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
+          '<p class="page-lead">周期结束日期早于今天，就会自动从计划页收进这里。</p>' +
         '</div>' +
       '</div>';
 
@@ -6353,7 +6353,7 @@ button.drop-zone:active { background: var(--card); }
       html += '<div class="archive-summary">' +
         '<span class="pill herb">' + icon('archive') + '共 ' + weeks.length + ' 个归档周期</span>' +
         '<span class="pill">' + icon('utensils') + totalDishes + ' 道菜被留存</span>' +
-        '<span class="pill outline">可补录、编辑或删除归档记录</span>' +
+        // '<span class="pill outline">可补录、编辑或删除归档记录</span>' +
       '</div>';
 
       html += '<div class="timeline">';
@@ -8302,7 +8302,7 @@ button.drop-zone:active { background: var(--card); }
       '<div class="page-hero">' +
         '<div class="page-hero-main">' +
           '<div class="eyebrow">Recipe Library · 离线食谱本</div>' +
-          '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
+          // '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
         '</div>' +
         '<div class="hero-actions">' +
           '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +

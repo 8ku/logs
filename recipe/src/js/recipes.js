@@ -214,7 +214,7 @@ function viewRecipes() {
     '<div class="page-hero">' +
       '<div class="page-hero-main">' +
         '<div class="eyebrow">Recipe Library · 离线食谱本</div>' +
-        '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
+        // '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
       '</div>' +
       '<div class="hero-actions">' +
         '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +

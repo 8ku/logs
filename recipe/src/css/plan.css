@@ -603,7 +603,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 @media (max-width: 760px) {
   .page-hero { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 22px; }
   .page-title { font-size: clamp(32px, 10vw, 42px); margin: 8px 0 10px; }
-  .page-lead { font-size: 14px; }
+  .page-lead { font-size: 14px; margin-top: 6px;}
   .hero-actions { width: 100%; }
   .hero-stamp { display: none; }
 

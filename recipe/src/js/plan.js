@@ -287,8 +287,8 @@ function viewPlan() {
     '<div class="page-hero">' +
       '<div class="page-hero-main">' +
         '<div class="eyebrow">Weekly Kitchen · 每周灵活配菜</div>' +
-        '<h1 class="page-title" id="planTitle">本周<span class="title-mark">快手菜</span>计划</h1>' +
-        '<p class="page-lead">把一周的晚餐按组安排好：每组可以放一道或多道菜，荤素或口味自由搭配。周期结束日期一过，会自动收进归档时间轴。</p>' +
+        // '<h1 class="page-title" id="planTitle">本周<span class="title-mark">快手菜</span>计划</h1>' +
+        // '<p class="page-lead">把一周的晚餐按组安排好：每组可以放一道或多道菜，荤素或口味自由搭配。周期结束日期一过，会自动收进归档时间轴。</p>' +
       '</div>' +
       '<div class="hero-stamp" aria-hidden="true"><span>好好<br>吃饭</span></div>' +
       '<div class="hero-actions">' +
@@ -354,8 +354,8 @@ function viewArchive(focusId) {
     '<div class="page-hero">' +
       '<div class="page-hero-main">' +
         '<div class="eyebrow">Archive · 归档时间轴</div>' +
-        '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
-        '<p class="page-lead">周期结束日期早于今天，就会自动从计划页收进这里。归档记录也可以手动补录、编辑或删除，或者一键复用到新周期。</p>' +
+        // '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
+        '<p class="page-lead">周期结束日期早于今天，就会自动从计划页收进这里。</p>' +
       '</div>' +
     '</div>';
 
@@ -381,7 +381,7 @@ function viewArchive(focusId) {
     html += '<div class="archive-summary">' +
       '<span class="pill herb">' + icon('archive') + '共 ' + weeks.length + ' 个归档周期</span>' +
       '<span class="pill">' + icon('utensils') + totalDishes + ' 道菜被留存</span>' +
-      '<span class="pill outline">可补录、编辑或删除归档记录</span>' +
+      // '<span class="pill outline">可补录、编辑或删除归档记录</span>' +
     '</div>';
 
     html += '<div class="timeline">';
