@@ -405,16 +405,16 @@ function viewArchive(focusId) {
   let html = '<section aria-labelledby="archiveTitle">' +
     '<div class="detail-topbar">' +
       '<a class="back-link" href="#/plan">' + icon('arrowLeft') + 'Back to Week Plan</a>' +
-      '<div class="detail-actions">' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + 'Backfill</button>' +
-        '<button type="button" class="btn btn-secondary btn-sm" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + 'New period</button>' +
-      '</div>' +
     '</div>' +
     '<div class="page-hero">' +
       '<div class="page-hero-main">' +
         '<div class="eyebrow">Archive · Archive Timeline</div>' +
         // '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
         '<p class="page-lead">When a period ends before today, it moves here from the Plan page automatically.</p>' +
+      '</div>' +
+      '<div class="detail-actions">' +
+        '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + 'Backfill</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + 'New period</button>' +
       '</div>' +
     '</div>';
 

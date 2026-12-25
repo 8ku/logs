@@ -440,7 +440,7 @@ html[data-theme="dark"] .top-btn .theme-moon { display: block; }
 .page-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   margin: 2px 0 28px;
@@ -1432,7 +1432,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 }
 .timeline {
   position: relative;
-  max-width: 960px;
+  /* max-width: 960px; */
   margin: 0;
   padding-left: 34px;
 }
@@ -1489,7 +1489,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 .week-card.is-focus { animation: focusPulse 1.9s ease both; border-color: var(--accent); }
 .tl-item .week-head { padding: 19px 22px 12px; }
 .tl-item .week-body { padding: 0 22px 18px; }
-.tl-item .week-range { font-size: clamp(22px, 2.6vw, 28px); }
+.tl-item .week-range { font-size: clamp(21px, 2.6vw, 28px); }
 
 /* 只读列表：不要卡片边框和底色，像清单一样紧凑排列 */
 .pair-list.is-readonly { gap: 0; }
@@ -1551,7 +1551,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 
   /* 本周页：无标题，双列操作直接置顶 */
   .page-hero.plan-hero { gap: 10px; margin: 0 0 16px; }
-  .plan-hero .eyebrow, .plan-hero .plan-lead { display: none; }
+  .plan-hero .plan-lead { display: none; }
   .plan-hero .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .plan-hero .hero-actions .btn { min-height: 44px; padding: 0 10px; font-size: 13.5px; }
 
@@ -2028,6 +2028,7 @@ html[data-theme="dark"] .recipe-row:hover .recipe-arrow { color: #24130C; }
 .recipe-row .recipe-arrow { grid-area: arrow; width: 28px; height: 28px; }
 
 @media (max-width: 760px) {
+  .page-hero .hero-actions { display: grid; grid-auto-flow: column; grid-template-columns: 1fr 1fr; gap: 8px; }
   .recipe-row {
     grid-template-columns: 38px minmax(0, 1fr) 28px;
     grid-template-areas:
@@ -6609,16 +6610,16 @@ button.drop-zone:active { background: var(--card); }
     let html = '<section aria-labelledby="archiveTitle">' +
       '<div class="detail-topbar">' +
         '<a class="back-link" href="#/plan">' + icon('arrowLeft') + 'Back to Week Plan</a>' +
-        '<div class="detail-actions">' +
-          '<button type="button" class="btn btn-primary btn-sm" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + 'Backfill</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + 'New period</button>' +
-        '</div>' +
       '</div>' +
       '<div class="page-hero">' +
         '<div class="page-hero-main">' +
           '<div class="eyebrow">Archive · Archive Timeline</div>' +
           // '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
           '<p class="page-lead">When a period ends before today, it moves here from the Plan page automatically.</p>' +
+        '</div>' +
+        '<div class="detail-actions">' +
+          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + 'Backfill</button>' +
+          '<button type="button" class="btn btn-secondary" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + 'New period</button>' +
         '</div>' +
       '</div>';
 

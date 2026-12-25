@@ -414,7 +414,7 @@ html[data-theme="dark"] .top-btn .theme-moon { display: block; }
 .page-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   margin: 2px 0 28px;

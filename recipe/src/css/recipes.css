@@ -284,6 +284,7 @@ html[data-theme="dark"] .recipe-row:hover .recipe-arrow { color: #24130C; }
 .recipe-row .recipe-arrow { grid-area: arrow; width: 28px; height: 28px; }
 
 @media (max-width: 760px) {
+  .page-hero .hero-actions { display: grid; grid-auto-flow: column; grid-template-columns: 1fr 1fr; gap: 8px; }
   .recipe-row {
     grid-template-columns: 38px minmax(0, 1fr) 28px;
     grid-template-areas:
