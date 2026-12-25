@@ -587,9 +587,16 @@ button.drop-zone:active { background: var(--card); }
 .search-foot kbd { height: 19px; min-height: 19px; padding: 0 5px; font-size: 9.5px; }
 
 /* ---------- 确认框 ---------- */
-.confirm-overlay { z-index: 300; padding: 18px; }
+.confirm-overlay {
+  z-index: 300;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+}
 .confirm-box {
   width: min(440px, 100%);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: auto;
   padding: 24px 24px 20px;
   border: 1px solid var(--line);
@@ -684,7 +691,11 @@ button.drop-zone:active { background: var(--card); }
   .search-item .si-meta { white-space: normal; }
   .search-foot { display: none; }
 
-  .confirm-actions .btn { flex: 1; }
+  .confirm-overlay { padding: calc(14px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px)); }
+  .confirm-box { padding: 22px 20px 18px; border-radius: 20px; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); -webkit-overflow-scrolling: touch; }
+  .confirm-title { font-size: 21px; }
+  .confirm-actions { gap: 10px; margin-top: 18px; }
+  .confirm-actions .btn { flex: 1 1 120px; min-height: 46px; }
   .import-paste-row { flex-direction: column; }
   .import-paste-row .btn { min-height: 40px; }
   .import-paste-row .form-textarea { flex: none; }

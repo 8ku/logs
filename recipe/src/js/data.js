@@ -114,7 +114,7 @@ function normalizeDishRecord(raw, recipes, takeId) {
 
   const id = takeId(rawId, 'd');
   if (recipe) return { id, name: recipe.name, recipeId: recipe.id };
-  return { id, name: (name || '未命名菜').replace(/\s+/g, ' '), recipeId: null };
+  return { id, name: (name || 'Untitled dish').replace(/\s+/g, ' '), recipeId: null };
 }
 
 function normalizeWeekRecord(raw, now, takeId, recipes) {
@@ -204,10 +204,10 @@ function persistRaw() {
     localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA_VERSION, recipes: state.recipes, weeks: state.weeks }));
     return true;
   } catch (e) {
-    console.warn('保存本地数据失败', e);
+    console.warn('Failed to save local data', e);
     if (!storageWarned) {
       storageWarned = true;
-      showToast('浏览器无法写入本地存储，请及时导出备份', { tone: 'error', duration: 5000 });
+      showToast('Your browser cannot write to local storage. Export a backup soon.', { tone: 'error', duration: 5000 });
     }
     return false;
   }
@@ -222,8 +222,8 @@ function updateExportBadge() {
   if (!btn) return;
   const dirty = isDirtySinceExport();
   btn.classList.toggle('has-unsaved', dirty);
-  btn.title = dirty ? '有尚未导出的更改，点击导出 JSON 备份' : '导出 JSON 备份';
-  btn.setAttribute('aria-label', dirty ? '导出备份（有未导出的更改）' : '导出备份');
+  btn.title = dirty ? 'You have unexported changes. Click to export a JSON backup' : 'Export JSON backup';
+  btn.setAttribute('aria-label', dirty ? 'Export backup (unexported changes)' : 'Export backup');
 }
 
 function markExported() {
@@ -250,7 +250,7 @@ function loadInitialState() {
       }
     }
   } catch (e) {
-    console.warn('读取本地数据失败，将载入示例数据', e);
+    console.warn('Failed to read local data; loading sample data instead', e);
     loaded = false;
   }
   if (!loaded) {
@@ -280,9 +280,9 @@ function findRecipeByName(name, exceptId) {
 
 async function resetToSeedData() {
   const ok = await confirmDialog({
-    title: '恢复示例数据？',
-    message: '会替换当前全部食谱与周计划，恢复为 6 道示例食谱、本周计划和前两周的归档示例。',
-    confirmLabel: '恢复示例',
+    title: 'Restore sample data?',
+    message: 'This replaces all current recipes and week plans with the 6 sample recipes, this week, and two weeks of archived examples.',
+    confirmLabel: 'Restore sample',
     danger: true
   });
   if (!ok) return;
@@ -295,14 +295,14 @@ async function resetToSeedData() {
   updateChrome();
   closeModal();
   navigate('#/plan');
-  showToast('已恢复示例数据', { tone: 'success' });
+  showToast('Sample data restored', { tone: 'success' });
 }
 
 async function clearAllData() {
   const ok = await confirmDialog({
-    title: '清空全部数据？',
-    message: '所有食谱、周计划和归档都会被删除，且无法撤销。建议先导出备份。',
-    confirmLabel: '全部清空',
+    title: 'Clear all data?',
+    message: 'All recipes, week plans, and archives will be deleted. This cannot be undone, so export a backup first.',
+    confirmLabel: 'Clear all',
     danger: true
   });
   if (!ok) return;
@@ -315,5 +315,5 @@ async function clearAllData() {
   updateChrome();
   closeModal();
   navigate('#/plan');
-  showToast('数据已清空，可以从一道菜重新开始', { tone: 'info' });
+  showToast('All data cleared. You can start over with a single dish.', { tone: 'info' });
 }

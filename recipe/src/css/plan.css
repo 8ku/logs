@@ -109,9 +109,9 @@ html[data-theme="dark"] { --row-checked-line: rgba(143, 180, 138, .24); }
 .week-done-count .icon { width: 12px; height: 12px; stroke-width: 2.4; }
 
 .week-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; flex: none; padding-top: 2px; }
-.week-tools .btn.btn-sm { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); box-shadow: none; }
-.week-tools .btn.btn-sm:hover { background: var(--card); border-color: var(--line-strong); }
-.week-tools .btn.btn-sm .icon { width: 14px; height: 14px; }
+.week-tools .btn.btn-sm { min-height: 36px; padding: 0 12px; border: none; background: var(--card); color: var(--text); box-shadow: none; }
+.week-tools .btn.btn-sm:hover { background: var(--hover); border-color: var(--line-strong); }
+.week-tools .btn.btn-sm .icon { width: 20px; height: 20px; }
 .week-tools .btn.btn-primary.btn-sm { background: var(--accent); border-color: var(--accent); color: #FFF8F0; }
 .week-tools .btn.btn-primary.btn-sm:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 html[data-theme="dark"] .week-tools .btn.btn-primary.btn-sm { color: #2A130C; }
@@ -424,7 +424,7 @@ html[data-theme="dark"] .row-check.checked .row-check-circle { color: #1E2A1C; }
 }
 .pair-row:hover .row-del, .row-del:focus-visible { opacity: 1; }
 .row-del:hover { background: var(--rose-soft); color: var(--rose); }
-.row-del .icon { width: 14px; height: 14px; }
+.row-del .icon { width: 24px; height: 24px; }
 
 /* 空周期里的组 */
 .week-empty-rows {
@@ -573,7 +573,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 .timeline {
   position: relative;
   max-width: 960px;
-  margin: 0 auto;
+  margin: 0;
   padding-left: 34px;
 }
 .timeline::before {
@@ -685,7 +685,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 @media (max-width: 760px) {
   .page-hero { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 22px; }
   .page-title { font-size: clamp(32px, 10vw, 42px); margin: 8px 0 10px; }
-  .page-lead { font-size: 14px; margin-top: 6px; }
+  .page-lead { font-size: 14px; margin: 8px; }
   .hero-actions { width: 100%; }
   .hero-stamp { display: none; }
 

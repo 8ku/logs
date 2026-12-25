@@ -4,7 +4,7 @@
 
 const PASTE_SAMPLES = {
   A: {
-    label: '示例 A · 分节式',
+    label: 'Sample A · Sectioned',
     text: `食材（约 2 人份）
 
 • 苦瓜 1 根（约 160–250g，偏翠绿偏白、纹路清晰的口感更脆嫩）
@@ -21,7 +21,7 @@ const PASTE_SAMPLES = {
 	• 煎饼式：苦瓜先干炒去多余水汽备用；锅中放油倒蛋液，微凝时铺上苦瓜，中小火煎定型后翻面熟透即可。`
   },
   B: {
-    label: '示例 B · 下厨房式',
+    label: 'Sample B · Numbered steps',
     text: `苦瓜是百搭的好食材，那么如何在保证苦瓜不苦情况下又能炒出嫩滑的鸡蛋呢？
 用料
 苦瓜 一根（300克）
@@ -54,7 +54,7 @@ const PASTE_SAMPLES = {
 3、鸡蛋加点水，热锅冷油滑炒都是为了让鸡蛋炒出来的口感嫩滑些`
   },
   C: {
-    label: '示例 C · 分组步骤式',
+    label: 'Sample C · Grouped steps',
     text: `## 蚂蚁上树
 1. 备料
 \t1. 蒜末，姜末，红泡椒15g切碎，小葱切葱花，芹菜切段
@@ -143,16 +143,16 @@ function recipeCardHtml(recipe, query) {
   const meta = [];
   if (recipe.time) meta.push('<span>' + icon('clock') + esc(recipe.time) + '</span>');
   if (recipe.servings) meta.push('<span>' + icon('users') + esc(recipe.servings) + '</span>');
-  meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' 样食材</span>' + '<span>' + icon('utensils') + (recipe.steps || []).length + ' 步做法</span>');
+  meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' ingredients</span>' + '<span>' + icon('utensils') + (recipe.steps || []).length + ' steps</span>');
 
-  return '<a class="recipe-card ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="查看食谱 ' + escAttr(recipe.name) + '">' +
+  return '<a class="recipe-card ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="View recipe ' + escAttr(recipe.name) + '">' +
     '<div class="recipe-cover">' +
       '<span class="recipe-no">RECIPE · ' + no + '</span>' +
       '<span class="recipe-glyph" aria-hidden="true">' + esc(recipeGlyphChar(recipe.name)) + '</span>' +
     '</div>' +
     '<div class="recipe-card-body">' +
       '<h3 class="recipe-name">' + (q ? highlightText(recipe.name, q) : esc(recipe.name)) + '</h3>' +
-      '<p class="recipe-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : '还没有写简介，点开看看做法。') + '</p>' +
+      '<p class="recipe-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : 'No description yet. Open to see how it is made.') + '</p>' +
       '<div class="recipe-meta">' + meta.join('') + '</div>' +
       '<div class="recipe-card-foot">' +
         '<div class="recipe-tags">' + tags.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</div>' +
@@ -169,17 +169,17 @@ function recipeRowHtml(recipe, query) {
   const meta = [];
   if (recipe.time) meta.push('<span>' + icon('clock') + esc(recipe.time) + '</span>');
   if (recipe.servings) meta.push('<span>' + icon('users') + esc(recipe.servings) + '</span>');
-  meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' 样食材</span>');
-  meta.push('<span>' + icon('utensils') + (recipe.steps || []).length + ' 步做法</span>');
+  meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' ingredients</span>');
+  meta.push('<span>' + icon('utensils') + (recipe.steps || []).length + ' steps</span>');
 
-  return '<a class="recipe-row ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="查看食谱 ' + escAttr(recipe.name) + '">' +
+  return '<a class="recipe-row ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="View recipe ' + escAttr(recipe.name) + '">' +
     '<span class="recipe-row-glyph" aria-hidden="true">' + esc(recipeGlyphChar(recipe.name)) + '</span>' +
     '<span class="recipe-row-main">' +
       '<span class="recipe-row-title">' +
         '<span class="recipe-row-name">' + (q ? highlightText(recipe.name, q) : esc(recipe.name)) + '</span>' +
         (tags.length ? '<span class="recipe-row-tags">' + tags.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</span>' : '') +
       '</span>' +
-      '<span class="recipe-row-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : '还没有写简介') + '</span>' +
+      '<span class="recipe-row-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : 'No description yet') + '</span>' +
     '</span>' +
     '<span class="recipe-row-meta">' + meta.join('') + '</span>' +
     '<span class="recipe-arrow" aria-hidden="true">' + icon('arrowRight') + '</span>' +
@@ -190,11 +190,11 @@ function libraryResultsHtml() {
   if (!state.recipes.length) {
     return '<div class="empty-state">' +
       '<div class="empty-ic">' + icon('book') + '</div>' +
-      '<h3>食谱库还是空的</h3>' +
-      '<p>把下厨房、公众号或备忘录里的食谱整段粘贴进来，自动识别成食材、步骤和小贴士；也可以从空白开始手动填写。</p>' +
+      '<h3>No recipes yet</h3>' +
+      '<p>Paste a whole recipe from Xiachufang, WeChat or your notes app and it is auto-detected into ingredients, steps and tips. Or start from a blank form and fill it in manually.</p>' +
       '<div class="empty-actions">' +
-        '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +
-        '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + '手动新建</button>' +
+        '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + 'Paste & parse</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + 'Manual entry</button>' +
       '</div>' +
     '</div>';
   }
@@ -205,7 +205,7 @@ function libraryResultsHtml() {
 }
 
 function libraryCountHtml() {
-  return '共 <b>' + state.recipes.length + '</b> 道食谱';
+  return '<b>' + state.recipes.length + '</b> recipes';
 }
 
 function viewRecipes() {
@@ -213,23 +213,23 @@ function viewRecipes() {
   return '<section aria-labelledby="recipesTitle">' +
     '<div class="page-hero">' +
       '<div class="page-hero-main">' +
-        '<div class="eyebrow">Recipe Library · 离线食谱本</div>' +
+        '<div class="eyebrow">Recipe Library · Offline cookbook</div>' +
         // '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
       '</div>' +
       '<div class="hero-actions">' +
-        '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +
-        '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + '手动新建</button>' +
+        '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + 'Paste & parse</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + 'Manual entry</button>' +
       '</div>' +
     '</div>' +
     '<div class="library-bar">' +
       '<div class="library-count" id="libraryCount" aria-live="polite">' + libraryCountHtml() + '</div>' +
-      '<div class="view-toggle" role="group" aria-label="排列方式">' +
-        '<button type="button" class="view-toggle-btn' + (view === 'cards' ? ' active' : '') + '" data-view="cards" aria-pressed="' + (view === 'cards' ? 'true' : 'false') + '" onclick="setLibraryView(\'cards\')" title="卡片排列">' + icon('grid') + '<span>卡片排列</span></button>' +
-        '<button type="button" class="view-toggle-btn' + (view === 'list' ? ' active' : '') + '" data-view="list" aria-pressed="' + (view === 'list' ? 'true' : 'false') + '" onclick="setLibraryView(\'list\')" title="紧凑列表">' + icon('list') + '<span>紧凑列表</span></button>' +
+      '<div class="view-toggle" role="group" aria-label="Layout">' +
+        '<button type="button" class="view-toggle-btn' + (view === 'cards' ? ' active' : '') + '" data-view="cards" aria-pressed="' + (view === 'cards' ? 'true' : 'false') + '" onclick="setLibraryView(\'cards\')" title="Card layout">' + icon('grid') + '<span>Cards</span></button>' +
+        '<button type="button" class="view-toggle-btn' + (view === 'list' ? ' active' : '') + '" data-view="list" aria-pressed="' + (view === 'list' ? 'true' : 'false') + '" onclick="setLibraryView(\'list\')" title="Compact list">' + icon('list') + '<span>Compact</span></button>' +
       '</div>' +
     '</div>' +
     '<div id="recipeGridWrap">' + libraryResultsHtml() + '</div>' +
-    '<p class="local-note">' + icon('sparkles') + '<span>点击任意食谱查看完整食谱与步骤；需要找食谱时，用顶栏搜索或按 /、Ctrl+K 打开全局搜索。</span></p>' +
+    '<p class="local-note">' + icon('sparkles') + '<span>Tap any recipe to see the full recipe and steps. To find a recipe, use the top search bar or press / or Ctrl+K to open global search.</span></p>' +
   '</section>';
 }
 
@@ -243,11 +243,11 @@ function planAddedBannerHtml() {
   if (!ctx) return '';
   const rowNo = (ctx.week.rows || []).indexOf(ctx.row) + 1;
   const dishNo = (ctx.row.dishes || []).indexOf(ctx.dish) + 1;
-  const pos = dishNo > 0 ? '第 ' + dishNo + ' 道菜' : '';
+  const pos = dishNo > 0 ? 'Dish ' + dishNo : '';
   const archived = isArchivedWeek(ctx.week);
   return '<div class="plan-added-banner">' +
-    '<span>' + icon('check') + ' 已加入「' + esc((archived ? '归档周期 ' : '') + rangeLabel(ctx.week)) + '」第 ' + rowNo + ' 组' + (pos ? ' · ' + pos : '') + '。想再排一次，可以再点一次「加入本周计划」。</span>' +
-    '<button type="button" class="text-link" onclick="goPlanAdded()">去计划里看看' + icon('arrowRight') + '</button>' +
+    '<span>' + icon('check') + ' Added to "' + esc((archived ? 'archived period ' : '') + rangeLabel(ctx.week)) + '" · Group ' + rowNo + (pos ? ' · ' + pos : '') + '. Want it again? Tap "Add to week plan" once more.</span>' +
+    '<button type="button" class="text-link" onclick="goPlanAdded()">View in plan' + icon('arrowRight') + '</button>' +
   '</div>';
 }
 
@@ -269,7 +269,7 @@ function goPlanAdded() {
 function addRecipeToCurrentWeek(recipeId) {
   const recipe = getRecipe(recipeId);
   if (!recipe) {
-    showToast('这道食谱已经不存在了', { tone: 'error' });
+    showToast('This recipe no longer exists', { tone: 'error' });
     return;
   }
   const now = Date.now();
@@ -312,7 +312,7 @@ function addRecipeToCurrentWeek(recipeId) {
 
   const rowIndex = week.rows.indexOf(targetRow);
   const dishNo = targetRow.dishes.length;
-  const pos = '第 ' + dishNo + ' 道菜';
+  const pos = 'Dish ' + dishNo;
   const badge = weekBadgeInfo(week).text;
   const label = badge + ' ' + rangeLabel(week);
   ui.planAdded = { recipeId: recipe.id, weekId: week.id, dishId: dish.id };
@@ -325,9 +325,9 @@ function addRecipeToCurrentWeek(recipeId) {
     navigate('#/plan');
   }
 
-  showToast('已加入' + label + ' · 第 ' + (rowIndex + 1) + ' 组 · ' + pos, {
+  showToast('Added to "' + label + '" · Group ' + (rowIndex + 1) + ' · ' + pos, {
     tone: 'success',
-    actionLabel: '查看计划',
+    actionLabel: 'View plan',
     onAction: function () {
       ui.planAdded = null;
       ui.pendingFocusWeekId = week.id;
@@ -340,7 +340,7 @@ function addRecipeToCurrentWeek(recipeId) {
 function viewRecipeDetail(id) {
   const r = getRecipe(id);
   if (!r) {
-    return viewNotFound('没有找到这道食谱', '它可能已经被删除，或者链接不对。', '#/recipes', '返回食谱库');
+    return viewNotFound('Recipe not found', 'It may have been deleted, or the link is wrong.', '#/recipes', 'Back to Recipes');
   }
   const tone = recipeToneClass(r);
   const ings = r.ingredients || [];
@@ -349,11 +349,11 @@ function viewRecipeDetail(id) {
 
   let html = '<div class="detail-wrap">';
   html += '<div class="detail-topbar">' +
-    '<a class="back-link" href="#/recipes">' + icon('arrowLeft') + '全部食谱</a>' +
+    '<a class="back-link" href="#/recipes">' + icon('arrowLeft') + 'All recipes</a>' +
     '<div class="detail-actions">' +
-      '<button type="button" class="btn btn-primary btn-sm" onclick="addRecipeToCurrentWeek(\'' + escAttr(r.id) + '\')">' + icon('calendarDays') + '加入本周计划</button>' +
-      '<a class="btn btn-secondary btn-sm" href="#/recipes/' + encodeURIComponent(r.id) + '/edit">' + icon('edit') + '编辑</a>' +
-      '<button type="button" class="icon-btn danger" onclick="deleteRecipe(\'' + escAttr(r.id) + '\')" title="删除食谱" aria-label="删除食谱">' + icon('trash') + '</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="addRecipeToCurrentWeek(\'' + escAttr(r.id) + '\')">' + icon('calendarDays') + 'Add to week plan</button>' +
+      '<a class="btn btn-secondary btn-sm" href="#/recipes/' + encodeURIComponent(r.id) + '/edit">' + icon('edit') + 'Edit</a>' +
+      '<button type="button" class="icon-btn danger" onclick="deleteRecipe(\'' + escAttr(r.id) + '\')" title="Delete recipe" aria-label="Delete recipe">' + icon('trash') + '</button>' +
     '</div>' +
   '</div>';
 
@@ -362,14 +362,14 @@ function viewRecipeDetail(id) {
   const chips = [];
   if (r.time) chips.push('<span class="meta-chip">' + icon('clock') + esc(r.time) + '</span>');
   if (r.servings) chips.push('<span class="meta-chip">' + icon('users') + esc(r.servings) + '</span>');
-  chips.push('<span class="meta-chip">' + icon('list') + ings.length + ' 样食材</span>');
-  chips.push('<span class="meta-chip">' + icon('utensils') + steps.length + ' 步做法</span>');
+  chips.push('<span class="meta-chip">' + icon('list') + ings.length + ' ingredients</span>');
+  chips.push('<span class="meta-chip">' + icon('utensils') + steps.length + ' steps</span>');
   (r.tags || []).forEach(function (t) { chips.push('<span class="meta-chip tag">#' + esc(t) + '</span>'); });
 
   html += '<section class="recipe-hero ' + tone + '" aria-labelledby="recipeTitle">' +
     '<span class="recipe-hero-glyph" aria-hidden="true">' + esc(recipeGlyphChar(r.name)) + '</span>' +
     '<div class="recipe-hero-main">' +
-      '<div class="eyebrow no-line">Recipe · 家常快手</div>' +
+      '<div class="eyebrow no-line">Recipe · Quick &amp; home-style</div>' +
       '<h1 class="recipe-hero-title" id="recipeTitle">' + esc(r.name) + '</h1>' +
       (r.description ? '<p class="recipe-hero-desc">' + esc(r.description) + '</p>' : '') +
       '<div class="meta-chips">' + chips.join('') + '</div>' +
@@ -378,19 +378,19 @@ function viewRecipeDetail(id) {
 
   html += '<div class="recipe-layout">';
 
-  html += '<aside class="ingredients-panel" aria-label="食材">' +
-    '<div class="panel-head"><h2>食材</h2><span class="panel-note">' + esc(r.servings || (ings.length + ' 样')) + '</span></div>';
+  html += '<aside class="ingredients-panel" aria-label="Ingredients">' +
+    '<div class="panel-head"><h2>Ingredients</h2><span class="panel-note">' + esc(r.servings || (ings.length + ' items')) + '</span></div>';
   if (ings.length) {
     html += '<ul class="ing-list">' + ings.map(function (ing) {
       return '<li><span class="ing-name">' + esc(ing.name) + '</span><span class="ing-amount">' + esc(ing.amount || '') + '</span></li>';
     }).join('') + '</ul>';
   } else {
-    html += '<p class="ing-empty">还没有食材。点右上角「编辑」补充。</p>';
+    html += '<p class="ing-empty">No ingredients yet. Tap "Edit" at the top right to add them.</p>';
   }
   html += '</aside>';
 
   html += '<div class="recipe-main">';
-  html += '<div class="section-head"><h2 class="section-title">做法<small>Steps · ' + steps.length + ' 步</small></h2></div>';
+  html += '<div class="section-head"><h2 class="section-title">Steps<small>' + steps.length + ' total</small></h2></div>';
   if (steps.length) {
     html += '<ol class="step-list">' + steps.map(function (s, i) {
       const subs = s.substeps || [];
@@ -403,19 +403,19 @@ function viewRecipeDetail(id) {
       '</li>';
     }).join('') + '</ol>';
   } else {
-    html += '<p class="ing-empty">还没有做法步骤。点右上角「编辑」补充。</p>';
+    html += '<p class="ing-empty">No steps yet. Tap "Edit" at the top right to add them.</p>';
   }
 
   if (tips.length) {
     html += '<div class="tips-card">' +
-      '<div class="tips-head">' + icon('tip') + '小贴士</div>' +
+      '<div class="tips-head">' + icon('tip') + 'Tips</div>' +
       '<ol>' + tips.map(function (t) { return '<li>' + esc(t).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ol>' +
     '</div>';
   }
 
   if (r.sourceText) {
     html += '<details class="source-box">' +
-      '<summary>查看导入的原始文本</summary>' +
+      '<summary>View imported source text</summary>' +
       '<pre>' + esc(r.sourceText) + '</pre>' +
     '</details>';
   }
@@ -434,10 +434,10 @@ async function deleteRecipe(recipeId) {
     });
   });
   const ok = await confirmDialog({
-    title: '删除「' + recipe.name + '」？',
-    message: '食谱会从食谱库里移除，删除后无法撤销。' +
-      (used ? '计划中有 ' + used + ' 处用到了它，删除后会保留菜名，但不再关联食谱。' : '目前没有计划用到它。'),
-    confirmLabel: '删除食谱',
+    title: 'Delete "' + recipe.name + '"?',
+    message: 'This recipe will be removed from the Recipe Library. This cannot be undone.' +
+      (used ? ' It is used in ' + used + (used === 1 ? ' planned dish' : ' planned dishes') + '; those dishes keep their names but will no longer link to a recipe.' : ' No planned meals use it right now.'),
+    confirmLabel: 'Delete recipe',
     danger: true
   });
   if (!ok) return;
@@ -465,7 +465,7 @@ async function deleteRecipe(recipeId) {
   }
   saveData();
   navigate('#/recipes');
-  showToast('已删除食谱「' + recipe.name + '」' + (used ? '，计划里的菜名已保留为自定义菜' : ''), { tone: 'info' });
+  showToast('Deleted recipe "' + recipe.name + '"' + (used ? '. Planned dishes kept as custom dishes.' : ''), { tone: 'info' });
 }
 
 /* ============================================================
@@ -595,12 +595,12 @@ function parseEditorPaste() {
   let result;
   try {
     if (!window.RecipeParser || typeof window.RecipeParser.parseRecipeText !== 'function') {
-      result = { ok: false, error: '文本解析器没有加载成功，请刷新页面后重试。' };
+      result = { ok: false, error: 'The text parser failed to load. Please refresh the page and try again.' };
     } else {
       result = window.RecipeParser.parseRecipeText(e.pasteText, { name: e.pasteName.trim() });
     }
   } catch (err) {
-    result = { ok: false, error: '解析时出错：' + (err && err.message ? err.message : '未知错误') };
+    result = { ok: false, error: 'Parsing error: ' + (err && err.message ? err.message : 'Unknown error') };
   }
   return { empty: false, result: result };
 }
@@ -609,15 +609,15 @@ function pastePreviewHtml() {
   const info = parseEditorPaste();
   if (info.empty) {
     return '<div class="preview-empty">' + icon('clipboard') +
-      '<b>粘贴后实时预览</b>' +
-      '<span>把整段食谱文本粘贴到左边，这里会马上显示识别到的菜名、食材、步骤和小贴士。<br>支持「食材 / 做法步骤」分节式、「用料 / 步骤 N」的下厨房式，以及「1. 备料 / 2. 过程」加缩进子步骤的分组步骤式。</span>' +
+      '<b>Live preview as you paste</b>' +
+      '<span>Paste a whole recipe on the left and the detected dish name, ingredients, steps and tips will show up here right away.<br>Supports sectioned text with headings like "食材" and "做法步骤", Xiachufang-style "用料" / "步骤 N", and grouped steps such as "1. 备料" / "2. 过程" with indented substeps.</span>' +
     '</div>';
   }
   const res = info.result;
   if (!res || !res.ok) {
-    return '<div class="preview-head"><span class="preview-format fail">' + icon('alert') + '未识别</span></div>' +
-      '<div class="preview-error">' + esc((res && res.error) || '无法识别这段文本') + '</div>' +
-      '<div class="preview-warnings"><span>分节式通常有「食材」「做法步骤」「小贴士」等小标题；步骤编号式通常有「步骤 1」这类编号；分组步骤式通常有「1. 备料」「2. 过程」这类主步骤，下面用 Tab 或空格缩进写子步骤。也可以切到「手动填写」，或点左下角「直接手动填写」。</span></div>';
+    return '<div class="preview-head"><span class="preview-format fail">' + icon('alert') + 'Not recognized</span></div>' +
+      '<div class="preview-error">' + esc((res && res.error) || 'Could not parse this text') + '</div>' +
+      '<div class="preview-warnings"><span>Sectioned recipes usually have headings like "食材", "做法步骤" and "小贴士". Numbered-step recipes usually have markers like "步骤 1". Grouped-step recipes have main steps like "1. 备料" and "2. 过程", with substeps indented below using Tab or spaces. You can also switch to "Manual", or tap "Fill in manually" at the bottom left.</span></div>';
   }
 
   const e = ui.editor;
@@ -626,17 +626,17 @@ function pastePreviewHtml() {
   if (res.name) {
     title = '<h4 class="preview-title">' + esc(res.name) + '</h4>';
   } else if (e && e.form.name.trim()) {
-    title = '<h4 class="preview-title missing">未识别到菜名，将沿用表单菜名「' + esc(clipText(e.form.name.trim(), 18)) + '」</h4>';
+    title = '<h4 class="preview-title missing">No dish name detected. Using the form name "' + esc(clipText(e.form.name.trim(), 18)) + '"</h4>';
   } else {
-    title = '<h4 class="preview-title missing">未识别到菜名，请在上方填写</h4>';
+    title = '<h4 class="preview-title missing">No dish name detected. Please enter it above.</h4>';
   }
 
   const ings = res.ingredients || [];
   const steps = res.steps || [];
   const tips = res.tips || [];
   let html = '<div class="preview-head">' +
-    '<span class="preview-format">' + icon('sparkles') + esc(res.formatLabel || '已识别') + '</span>' +
-    '<span class="pill herb">实时预览</span>' +
+    '<span class="preview-format">' + icon('sparkles') + esc(res.formatLabel || 'Recognized') + '</span>' +
+    '<span class="pill herb">Live preview</span>' +
   '</div>' + title;
 
   if (res.description) {
@@ -644,30 +644,30 @@ function pastePreviewHtml() {
   }
 
   html += '<div class="preview-stats">' +
-    '<span class="pill herb">' + ings.length + ' 样食材</span>' +
-    '<span class="pill accent">' + steps.length + ' 步做法</span>' +
-    (tips.length ? '<span class="pill gold">' + tips.length + ' 条小贴士</span>' : '') +
+    '<span class="pill herb">' + ings.length + ' ingredients</span>' +
+    '<span class="pill accent">' + steps.length + ' steps</span>' +
+    (tips.length ? '<span class="pill gold">' + tips.length + ' tips</span>' : '') +
     (res.servings ? '<span class="pill">' + esc(res.servings) + '</span>' : '') +
   '</div>';
 
   if (ings.length) {
-    html += '<div class="preview-section-label">食材预览</div><ul class="preview-list">' +
+    html += '<div class="preview-section-label">Ingredients preview</div><ul class="preview-list">' +
       ings.slice(0, 4).map(function (ing, i) {
-        return '<li><span class="n">' + pad2(i + 1) + '</span><span class="t"><b>' + esc(ing.name || '（未命名）') + '</b>' + (ing.amount ? ' · ' + esc(clipText(ing.amount, 34)) : '') + '</span></li>';
+        return '<li><span class="n">' + pad2(i + 1) + '</span><span class="t"><b>' + esc(ing.name || '(Untitled)') + '</b>' + (ing.amount ? ' · ' + esc(clipText(ing.amount, 34)) : '') + '</span></li>';
       }).join('') +
-      (ings.length > 4 ? '<li><span class="t preview-more">还有 ' + (ings.length - 4) + ' 样食材，填入表单后可查看全部</span></li>' : '') +
+      (ings.length > 4 ? '<li><span class="t preview-more">' + (ings.length - 4) + ' more ingredients. Apply to the form to see them all.</span></li>' : '') +
     '</ul>';
   }
 
   if (steps.length) {
-    html += '<div class="preview-section-label">做法预览</div><ul class="preview-list">' +
+    html += '<div class="preview-section-label">Steps preview</div><ul class="preview-list">' +
       steps.slice(0, 4).map(function (s, i) {
         const subs = s.substeps || [];
-        const stepText = richTextToPlain(s.text || '') || '（这一步只有子步骤）';
+        const stepText = richTextToPlain(s.text || '') || '(This step has substeps only)';
         return '<li><span class="n">' + pad2(i + 1) + '</span><span class="t">' + esc(clipText(stepText, 46)) +
-          (subs.length ? ' <span class="pill">含 ' + subs.length + ' 条子步骤</span>' : '') + '</span></li>';
+          (subs.length ? ' <span class="pill">' + subs.length + ' substeps</span>' : '') + '</span></li>';
       }).join('') +
-      (steps.length > 4 ? '<li><span class="t preview-more">还有 ' + (steps.length - 4) + ' 步，填入表单后可继续编辑</span></li>' : '') +
+      (steps.length > 4 ? '<li><span class="t preview-more">' + (steps.length - 4) + ' more steps. Apply to the form to keep editing.</span></li>' : '') +
     '</ul>';
   }
 
@@ -731,13 +731,13 @@ function applyParsedToForm() {
   if (!e) return;
   const info = parseEditorPaste();
   if (info.empty) {
-    showToast('请先粘贴食谱文本', { tone: 'error' });
+    showToast('Paste recipe text first', { tone: 'error' });
     return;
   }
   const res = info.result;
   if (!res || !res.ok) {
     updatePastePreviewUI();
-    showToast((res && res.error) || '没有识别到食材或做法步骤', { tone: 'error' });
+    showToast((res && res.error) || 'No ingredients or steps detected', { tone: 'error' });
     return;
   }
 
@@ -760,8 +760,8 @@ function applyParsedToForm() {
   markEditorDirty();
   renderRoute({ keepScroll: true, animate: false });
 
-  const hint = res.name ? '' : '；菜名没识别到，请补一下';
-  showToast('已识别为「' + (res.formatLabel || '食谱') + '」：' + res.ingredients.length + ' 样食材、' + res.steps.length + ' 步做法' + hint, { tone: 'success' });
+  const hint = res.name ? '' : '; no dish name detected, please add one';
+  showToast('Parsed as "' + (res.formatLabel || 'Recipe') + '": ' + res.ingredients.length + ' ingredients, ' + res.steps.length + ' steps' + hint, { tone: 'success' });
   try { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
   if (!f.name.trim()) {
     const ni = $('#recipeNameInput');
@@ -781,12 +781,12 @@ function onManualField(field, value) {
 
 function ingredientRowsHtml(e) {
   const list = e.form.ingredients;
-  if (!list.length) return '<div class="edit-empty">还没有食材，点右上角「添加食材」。</div>';
+  if (!list.length) return '<div class="edit-empty">No ingredients yet. Tap "Add ingredient" at the top right.</div>';
   return list.map(function (ing, i) {
     return '<div class="ing-edit-row">' +
-      '<input type="text" class="form-input" placeholder="食材，如：鸡蛋" autocomplete="off" value="' + escAttr(ing.name) + '" oninput="onIngredientInput(' + i + ',\'name\',this.value)" aria-label="食材 ' + (i + 1) + ' 名称">' +
-      '<input type="text" class="form-input ing-amount-input" placeholder="用量，如：3 个 / 适量" autocomplete="off" value="' + escAttr(ing.amount) + '" oninput="onIngredientInput(' + i + ',\'amount\',this.value)" aria-label="食材 ' + (i + 1) + ' 用量">' +
-      '<button type="button" class="edit-remove" onclick="removeIngredientRow(' + i + ')" aria-label="删除食材 ' + (i + 1) + '" title="删除这一行">' + icon('x') + '</button>' +
+      '<input type="text" class="form-input" placeholder="Ingredient, e.g. 鸡蛋" autocomplete="off" value="' + escAttr(ing.name) + '" oninput="onIngredientInput(' + i + ',\'name\',this.value)" aria-label="Ingredient ' + (i + 1) + ' name">' +
+      '<input type="text" class="form-input ing-amount-input" placeholder="Amount, e.g. 3 个 / 适量" autocomplete="off" value="' + escAttr(ing.amount) + '" oninput="onIngredientInput(' + i + ',\'amount\',this.value)" aria-label="Ingredient ' + (i + 1) + ' amount">' +
+      '<button type="button" class="edit-remove" onclick="removeIngredientRow(' + i + ')" aria-label="Delete ingredient ' + (i + 1) + '" title="Delete this row">' + icon('x') + '</button>' +
     '</div>';
   }).join('');
 }
@@ -797,7 +797,7 @@ function refreshIngredientEditor() {
   const wrap = $('#ingredientEditList');
   const count = $('#ingredientCount');
   if (wrap) wrap.innerHTML = ingredientRowsHtml(e);
-  if (count) count.textContent = 'Ingredients · ' + e.form.ingredients.length;
+  if (count) count.textContent = e.form.ingredients.length + ' total';
 }
 
 function onIngredientInput(index, field, value) {
@@ -822,10 +822,21 @@ function addIngredientRow() {
   }
 }
 
-function removeIngredientRow(index) {
+async function removeIngredientRow(index) {
   const e = ui.editor;
-  if (!e || !e.form.ingredients[index]) return;
-  e.form.ingredients.splice(index, 1);
+  const ing = e && e.form.ingredients[index];
+  if (!ing) return;
+  const name = String(ing.name || '').trim();
+  const ok = await confirmDialog({
+    title: name ? 'Delete "' + name + '"?' : 'Delete this ingredient?',
+    message: 'It will be removed from the ingredient list. Save the recipe to keep this change.',
+    confirmLabel: 'Delete ingredient',
+    danger: true
+  });
+  if (!ok) return;
+  const cur = ui.editor;
+  if (!cur || !cur.form.ingredients[index] || cur.form.ingredients[index] !== ing) return;
+  cur.form.ingredients.splice(index, 1);
   markEditorDirty();
   refreshIngredientEditor();
 }
@@ -842,7 +853,7 @@ function updateSubstepToggle(index) {
   if (btn) {
     btn.setAttribute('aria-expanded', s.openSub ? 'true' : 'false');
     const span = btn.querySelector('span');
-    if (span) span.textContent = (s.openSub ? '收起' : '展开') + '子步骤（' + countSubsteps(s.substeps) + '）';
+    if (span) span.textContent = (s.openSub ? 'Hide' : 'Show') + ' substeps (' + countSubsteps(s.substeps) + ')';
   }
 }
 
@@ -938,33 +949,33 @@ function onStepTextareaKeydown(e, index, field) {
 
 function stepCardsHtml(e) {
   const list = e.form.steps;
-  if (!list.length) return '<div class="edit-empty">还没有做法步骤，点右上角「添加步骤」。</div>';
+  if (!list.length) return '<div class="edit-empty">No steps yet. Tap "Add step" at the top right.</div>';
   const hlColor = getHighlightColor();
   return list.map(function (s, i) {
     const n = countSubsteps(s.substeps);
     return '<div class="step-edit-card" data-step-idx="' + i + '" data-active-field="text">' +
       '<div class="step-edit-side">' +
         '<button type="button" class="step-drag-handle" data-drag-step="1"' +
-          ' aria-label="步骤 ' + (i + 1) + '，拖动或按上下方向键调整顺序"' +
-          ' title="拖动排序 · 聚焦后按 ↑ ↓ 移动">' + icon('grip') + '</button>' +
+          ' aria-label="Step ' + (i + 1) + '. Drag or use the up and down arrow keys to reorder"' +
+          ' title="Drag to reorder · focus and press ↑ ↓ to move">' + icon('grip') + '</button>' +
         '<div class="step-edit-no" aria-hidden="true">' + (i + 1) + '</div>' +
       '</div>' +
       '<div class="step-edit-main">' +
-        '<div class="step-fmt-bar" role="toolbar" aria-label="步骤 ' + (i + 1) + ' 文字格式" title="先选中文字再点格式；不选中会直接插入格式标记，作用于当前输入框">' +
-          '<button type="button" class="fmt-btn" title="加粗选中文字（Ctrl+B）；未选中时插入加粗标记" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'bold\')"><span class="fmt-b-mark" aria-hidden="true">B</span>加粗</button>' +
-          '<button type="button" class="fmt-btn" title="用当前颜色高亮选中文字；未选中时插入高亮标记" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'highlight\')"><span class="fmt-hl-dot" aria-hidden="true" style="background:' + escAttr(hlColor) + '"></span>高亮</button>' +
-          '<label class="fmt-color" title="自定义高亮颜色（选中文字后改颜色会直接应用）"><input type="color" class="fmt-color-input" value="' + escAttr(hlColor) + '" aria-label="自定义高亮颜色" onchange="onStepHighlightColor(' + i + ',this.value)" oninput="onStepHighlightColor(' + i + ',this.value)"><span>颜色</span></label>' +
+        '<div class="step-fmt-bar" role="toolbar" aria-label="Step ' + (i + 1) + ' text formatting" title="Select text first, then tap a format; with no selection, format marks are inserted into the current field">' +
+          '<button type="button" class="fmt-btn" title="Bold selected text (Ctrl+B); inserts bold marks when nothing is selected" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'bold\')"><span class="fmt-b-mark" aria-hidden="true">B</span>Bold</button>' +
+          '<button type="button" class="fmt-btn" title="Highlight selected text with the current color; inserts highlight marks when nothing is selected" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'highlight\')"><span class="fmt-hl-dot" aria-hidden="true" style="background:' + escAttr(hlColor) + '"></span>Highlight</button>' +
+          '<label class="fmt-color" title="Custom highlight color (changing it with text selected applies right away)"><input type="color" class="fmt-color-input" value="' + escAttr(hlColor) + '" aria-label="Custom highlight color" onchange="onStepHighlightColor(' + i + ',this.value)" oninput="onStepHighlightColor(' + i + ',this.value)"><span>Color</span></label>' +
         '</div>' +
-        '<textarea class="form-textarea" rows="2" data-step-field="text" placeholder="描述这一步怎么做…" aria-label="步骤 ' + (i + 1) + '" onfocus="setStepActiveField(' + i + ',\'text\')" onblur="rememberStepSelection(' + i + ',\'text\',this)" onselect="rememberStepSelection(' + i + ',\'text\',this)" onkeyup="rememberStepSelection(' + i + ',\'text\',this)" onmouseup="rememberStepSelection(' + i + ',\'text\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'text\')" oninput="onStepInput(' + i + ',\'text\',this.value,this)">' + esc(s.text) + '</textarea>' +
+        '<textarea class="form-textarea" rows="2" data-step-field="text" placeholder="Describe this step…" aria-label="Step ' + (i + 1) + '" onfocus="setStepActiveField(' + i + ',\'text\')" onblur="rememberStepSelection(' + i + ',\'text\',this)" onselect="rememberStepSelection(' + i + ',\'text\',this)" onkeyup="rememberStepSelection(' + i + ',\'text\',this)" onmouseup="rememberStepSelection(' + i + ',\'text\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'text\')" oninput="onStepInput(' + i + ',\'text\',this.value,this)">' + esc(s.text) + '</textarea>' +
         '<div class="step-edit-tools">' +
           '<button type="button" class="substep-toggle" id="substepToggle' + i + '" aria-expanded="' + (s.openSub ? 'true' : 'false') + '" onclick="toggleSubsteps(' + i + ')">' +
-            icon('chevronDown') + '<span>' + (s.openSub ? '收起' : '展开') + '子步骤（' + n + '）</span>' +
+            icon('chevronDown') + '<span>' + (s.openSub ? 'Hide' : 'Show') + ' substeps (' + n + ')</span>' +
           '</button>' +
-          '<button type="button" class="edit-remove" onclick="removeStepRow(' + i + ')" aria-label="删除步骤 ' + (i + 1) + '" title="删除这一步">' + icon('trash') + '</button>' +
+          '<button type="button" class="edit-remove" onclick="removeStepRow(' + i + ')" aria-label="Delete step ' + (i + 1) + '" title="Delete this step">' + icon('trash') + '</button>' +
         '</div>' +
         '<div class="substep-box' + (s.openSub ? ' open' : '') + '" id="substepBox' + i + '">' +
-          '<label for="substepInput' + i + '">子步骤 / 二选一做法（每行一条，同样支持加粗 / 高亮）</label>' +
-          '<textarea class="form-textarea" id="substepInput' + i + '" rows="2" data-step-field="substeps" placeholder="每行写一条子步骤，例如两种炒法…" onfocus="setStepActiveField(' + i + ',\'substeps\')" onblur="rememberStepSelection(' + i + ',\'substeps\',this)" onselect="rememberStepSelection(' + i + ',\'substeps\',this)" onkeyup="rememberStepSelection(' + i + ',\'substeps\',this)" onmouseup="rememberStepSelection(' + i + ',\'substeps\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'substeps\')" oninput="onStepInput(' + i + ',\'substeps\',this.value,this)">' + esc(s.substeps) + '</textarea>' +
+          '<label for="substepInput' + i + '">Substeps / alternative method (one per line; bold and highlight work here too)</label>' +
+          '<textarea class="form-textarea" id="substepInput' + i + '" rows="2" data-step-field="substeps" placeholder="One substep per line, e.g. two ways to stir-fry…" onfocus="setStepActiveField(' + i + ',\'substeps\')" onblur="rememberStepSelection(' + i + ',\'substeps\',this)" onselect="rememberStepSelection(' + i + ',\'substeps\',this)" onkeyup="rememberStepSelection(' + i + ',\'substeps\',this)" onmouseup="rememberStepSelection(' + i + ',\'substeps\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'substeps\')" oninput="onStepInput(' + i + ',\'substeps\',this.value,this)">' + esc(s.substeps) + '</textarea>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -978,7 +989,7 @@ function refreshStepEditor() {
   const wrap = $('#stepEditList');
   const count = $('#stepCount');
   if (wrap) wrap.innerHTML = stepCardsHtml(e);
-  if (count) count.textContent = 'Steps · ' + e.form.steps.length;
+  if (count) count.textContent = e.form.steps.length + ' total';
 }
 
 function onStepInput(index, field, value, ta) {
@@ -1019,10 +1030,24 @@ function addStepRow() {
   }
 }
 
-function removeStepRow(index) {
+async function removeStepRow(index) {
   const e = ui.editor;
-  if (!e || !e.form.steps[index]) return;
-  e.form.steps.splice(index, 1);
+  const step = e && e.form.steps[index];
+  if (!step) return;
+  const subCount = countSubsteps(step.substeps);
+  const hasText = !!(String(step.text || '').trim() || subCount);
+  const ok = await confirmDialog({
+    title: 'Delete Step ' + (index + 1) + '?',
+    message: hasText
+      ? 'This step' + (subCount ? ' and its ' + subCount + (subCount === 1 ? ' substep' : ' substeps') : '') + ' will be removed from the recipe form. Save the recipe to keep this change.'
+      : 'This empty step will be removed from the recipe form.',
+    confirmLabel: 'Delete step',
+    danger: true
+  });
+  if (!ok) return;
+  const cur = ui.editor;
+  if (!cur || !cur.form.steps[index] || cur.form.steps[index] !== step) return;
+  cur.form.steps.splice(index, 1);
   markEditorDirty();
   refreshStepEditor();
 }
@@ -1083,7 +1108,7 @@ function startStepDrag(st) {
 
   const badge = document.createElement('span');
   badge.className = 'ghost-badge';
-  badge.textContent = '移动步骤';
+  badge.textContent = 'Move step';
 
   const clone = st.sourceEl.cloneNode(true);
   clone.removeAttribute('data-step-idx');
@@ -1301,8 +1326,8 @@ function moveStepByKey(index, delta) {
   const from = Number(index);
   if (!(from >= 0 && from < list.length)) return;
   const to = from + delta;
-  if (to < 0) { showToast('已经是第一步了，不能再往上', { tone: 'info', duration: 1600 }); return; }
-  if (to >= list.length) { showToast('已经是最后一步了，不能再往下', { tone: 'info', duration: 1600 }); return; }
+  if (to < 0) { showToast('Already the first step, cannot move up', { tone: 'info', duration: 1600 }); return; }
+  if (to >= list.length) { showToast('Already the last step, cannot move down', { tone: 'info', duration: 1600 }); return; }
   const moved = list.splice(from, 1)[0];
   list.splice(to, 0, moved);
   markEditorDirty();
@@ -1312,11 +1337,11 @@ function moveStepByKey(index, delta) {
 
 function tipRowsHtml(e) {
   const list = e.form.tips;
-  if (!list.length) return '<div class="edit-empty">还没有小贴士，点右上角「添加小贴士」。</div>';
+  if (!list.length) return '<div class="edit-empty">No tips yet. Tap "Add tip" at the top right.</div>';
   return list.map(function (tip, i) {
     return '<div class="tip-edit-row">' +
-      '<textarea class="form-textarea" rows="2" placeholder="一条小贴士，例如：鸡蛋刚凝固就盛出，回锅后不会变老…" aria-label="小贴士 ' + (i + 1) + '" oninput="onTipInput(' + i + ',this.value)">' + esc(tip) + '</textarea>' +
-      '<button type="button" class="edit-remove" onclick="removeTipRow(' + i + ')" aria-label="删除小贴士 ' + (i + 1) + '" title="删除这一条">' + icon('x') + '</button>' +
+      '<textarea class="form-textarea" rows="2" placeholder="A tip, e.g. 鸡蛋刚凝固就盛出，回锅后不会变老…" aria-label="Tip ' + (i + 1) + '" oninput="onTipInput(' + i + ',this.value)">' + esc(tip) + '</textarea>' +
+      '<button type="button" class="edit-remove" onclick="removeTipRow(' + i + ')" aria-label="Delete tip ' + (i + 1) + '" title="Delete this tip">' + icon('x') + '</button>' +
     '</div>';
   }).join('');
 }
@@ -1327,7 +1352,7 @@ function refreshTipEditor() {
   const wrap = $('#tipEditList');
   const count = $('#tipCount');
   if (wrap) wrap.innerHTML = tipRowsHtml(e);
-  if (count) count.textContent = 'Tips · ' + e.form.tips.length;
+  if (count) count.textContent = e.form.tips.length + ' total';
 }
 
 function onTipInput(index, value) {
@@ -1352,10 +1377,23 @@ function addTipRow() {
   }
 }
 
-function removeTipRow(index) {
+async function removeTipRow(index) {
   const e = ui.editor;
   if (!e || typeof e.form.tips[index] === 'undefined') return;
-  e.form.tips.splice(index, 1);
+  const tip = e.form.tips[index];
+  const hasText = !!String(tip || '').trim();
+  const ok = await confirmDialog({
+    title: 'Delete this tip?',
+    message: hasText
+      ? 'It will be removed from the tips list. Save the recipe to keep this change.'
+      : 'This empty tip will be removed from the tips list.',
+    confirmLabel: 'Delete tip',
+    danger: true
+  });
+  if (!ok) return;
+  const cur = ui.editor;
+  if (!cur || typeof cur.form.tips[index] === 'undefined' || cur.form.tips[index] !== tip) return;
+  cur.form.tips.splice(index, 1);
   markEditorDirty();
   refreshTipEditor();
 }
@@ -1363,60 +1401,60 @@ function removeTipRow(index) {
 /* ---------- 编辑器渲染 ---------- */
 function manualPanelHtml(e, isNew, backHref) {
   const f = e.form;
-  const html = '<div class="editor-panel" role="tabpanel" aria-label="手动填写">' +
+  const html = '<div class="editor-panel" role="tabpanel" aria-label="Manual">' +
     '<div class="form-grid">' +
       '<div class="field span-2">' +
-        '<label for="recipeNameInput">菜名 <span class="opt">必填</span></label>' +
-        '<input type="text" class="form-input" id="recipeNameInput" maxlength="60" autocomplete="off" placeholder="例如：番茄炒蛋" value="' + escAttr(f.name) + '" oninput="onManualField(\'name\', this.value)" aria-describedby="nameError">' +
+        '<label for="recipeNameInput">Dish name <span class="opt">Required</span></label>' +
+        '<input type="text" class="form-input" id="recipeNameInput" maxlength="60" autocomplete="off" placeholder="e.g. 番茄炒蛋" value="' + escAttr(f.name) + '" oninput="onManualField(\'name\', this.value)" aria-describedby="nameError">' +
         '<p class="field-error" id="nameError" role="alert"></p>' +
       '</div>' +
       '<div class="field span-2">' +
-        '<label for="recipeDescInput">一句话简介 <span class="opt">选填</span></label>' +
-        '<textarea class="form-textarea" id="recipeDescInput" rows="2" placeholder="口感、适合的场景，或者家人爱吃的理由…" oninput="onManualField(\'description\', this.value)">' + esc(f.description) + '</textarea>' +
+        '<label for="recipeDescInput">Short description <span class="opt">Optional</span></label>' +
+        '<textarea class="form-textarea" id="recipeDescInput" rows="2" placeholder="Texture, when to serve it, or why the family loves it…" oninput="onManualField(\'description\', this.value)">' + esc(f.description) + '</textarea>' +
       '</div>' +
       '<div class="field">' +
-        '<label for="recipeTimeInput">用时 <span class="opt">选填</span></label>' +
-        '<input type="text" class="form-input" id="recipeTimeInput" maxlength="30" autocomplete="off" placeholder="例如：15 分钟" value="' + escAttr(f.time) + '" oninput="onManualField(\'time\', this.value)">' +
+        '<label for="recipeTimeInput">Time <span class="opt">Optional</span></label>' +
+        '<input type="text" class="form-input" id="recipeTimeInput" maxlength="30" autocomplete="off" placeholder="e.g. 15 分钟" value="' + escAttr(f.time) + '" oninput="onManualField(\'time\', this.value)">' +
       '</div>' +
       '<div class="field">' +
-        '<label for="recipeServingsInput">份量 <span class="opt">选填</span></label>' +
-        '<input type="text" class="form-input" id="recipeServingsInput" maxlength="30" autocomplete="off" placeholder="例如：2 人份" value="' + escAttr(f.servings) + '" oninput="onManualField(\'servings\', this.value)">' +
+        '<label for="recipeServingsInput">Servings <span class="opt">Optional</span></label>' +
+        '<input type="text" class="form-input" id="recipeServingsInput" maxlength="30" autocomplete="off" placeholder="e.g. 2 人份" value="' + escAttr(f.servings) + '" oninput="onManualField(\'servings\', this.value)">' +
       '</div>' +
       '<div class="field span-2">' +
-        '<label for="recipeTagsInput">标签 <span class="opt">选填，用顿号、逗号或空格分隔</span></label>' +
-        '<input type="text" class="form-input" id="recipeTagsInput" autocomplete="off" placeholder="例如：下饭、快手、家常" value="' + escAttr(f.tagsText) + '" oninput="onManualField(\'tagsText\', this.value)">' +
+        '<label for="recipeTagsInput">Tags <span class="opt">Optional, separate with commas or spaces</span></label>' +
+        '<input type="text" class="form-input" id="recipeTagsInput" autocomplete="off" placeholder="e.g. 下饭、快手、家常" value="' + escAttr(f.tagsText) + '" oninput="onManualField(\'tagsText\', this.value)">' +
       '</div>' +
     '</div>' +
 
     '<div class="form-block">' +
       '<div class="form-block-head">' +
-        '<h2 class="form-block-title">食材 <small id="ingredientCount">Ingredients · ' + f.ingredients.length + '</small></h2>' +
-        '<button type="button" class="form-add-btn" onclick="addIngredientRow()">' + icon('plus') + '添加食材</button>' +
+        '<h2 class="form-block-title">Ingredients <small id="ingredientCount">' + f.ingredients.length + ' total</small></h2>' +
+        '<button type="button" class="form-add-btn" onclick="addIngredientRow()">' + icon('plus') + 'Add ingredient</button>' +
       '</div>' +
       '<div class="edit-list" id="ingredientEditList">' + ingredientRowsHtml(e) + '</div>' +
     '</div>' +
 
     '<div class="form-block">' +
       '<div class="form-block-head">' +
-        '<h2 class="form-block-title">做法 <small id="stepCount">Steps · ' + f.steps.length + '</small></h2>' +
-        '<button type="button" class="form-add-btn" onclick="addStepRow()">' + icon('plus') + '添加步骤</button>' +
+        '<h2 class="form-block-title">Steps <small id="stepCount">' + f.steps.length + ' total</small></h2>' +
+        '<button type="button" class="form-add-btn" onclick="addStepRow()">' + icon('plus') + 'Add step</button>' +
       '</div>' +
       '<div class="edit-list" id="stepEditList">' + stepCardsHtml(e) + '</div>' +
     '</div>' +
 
     '<div class="form-block">' +
       '<div class="form-block-head">' +
-        '<h2 class="form-block-title">小贴士 <small id="tipCount">Tips · ' + f.tips.length + '</small></h2>' +
-        '<button type="button" class="form-add-btn" onclick="addTipRow()">' + icon('plus') + '添加小贴士</button>' +
+        '<h2 class="form-block-title">Tips <small id="tipCount">' + f.tips.length + ' total</small></h2>' +
+        '<button type="button" class="form-add-btn" onclick="addTipRow()">' + icon('plus') + 'Add tip</button>' +
       '</div>' +
       '<div class="edit-list" id="tipEditList">' + tipRowsHtml(e) + '</div>' +
     '</div>' +
 
     '<div class="editor-actions">' +
-      '<span class="editor-unsaved" id="editorUnsaved"' + (ui.editorDirty ? '' : ' hidden') + '><span class="dot"></span><span>有未保存的更改</span></span>' +
+      '<span class="editor-unsaved" id="editorUnsaved"' + (ui.editorDirty ? '' : ' hidden') + '><span class="dot"></span><span>Unsaved changes</span></span>' +
       '<div class="right">' +
-        '<a class="btn btn-ghost" href="' + backHref + '">取消</a>' +
-        '<button type="button" class="btn btn-primary" id="editorSaveBtn" onclick="saveEditor()">' + icon('check') + (isNew ? '保存食谱' : '保存修改') + '</button>' +
+        '<a class="btn btn-ghost" href="' + backHref + '">Cancel</a>' +
+        '<button type="button" class="btn btn-primary" id="editorSaveBtn" onclick="saveEditor()">' + icon('check') + (isNew ? 'Save recipe' : 'Save changes') + '</button>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -1426,26 +1464,26 @@ function manualPanelHtml(e, isNew, backHref) {
 function pastePanelHtml(e) {
   const info = parseEditorPaste();
   const canApply = !!(info.result && info.result.ok);
-  return '<div class="editor-panel" role="tabpanel" aria-label="粘贴文本识别">' +
+  return '<div class="editor-panel" role="tabpanel" aria-label="Paste & parse">' +
     '<div class="paste-grid">' +
       '<div class="paste-left">' +
-        '<label class="field-label" for="pasteTextInput">粘贴食谱文本 <span class="opt">支持分节式、下厨房步骤编号式与分组步骤式</span></label>' +
-        '<textarea class="paste-textarea" id="pasteTextInput" spellcheck="false" placeholder="把下厨房、公众号或备忘录里的食谱整段粘贴到这里…&#10;&#10;例如：&#10;食材（约 2 人份）&#10;• 苦瓜 1 根&#10;• 鸡蛋 3 个&#10;&#10;做法步骤&#10;1. 处理苦瓜…" oninput="onPasteInput(this.value)">' + esc(e.pasteText) + '</textarea>' +
+        '<label class="field-label" for="pasteTextInput">Paste recipe text <span class="opt">Supports sectioned, Xiachufang numbered-step and grouped-step formats</span></label>' +
+        '<textarea class="paste-textarea" id="pasteTextInput" spellcheck="false" placeholder="Paste a whole recipe from Xiachufang, WeChat or Notes here…&#10;&#10;Example:&#10;食材（约 2 人份）&#10;• 苦瓜 1 根&#10;• 鸡蛋 3 个&#10;&#10;做法步骤&#10;1. 处理苦瓜…" oninput="onPasteInput(this.value)">' + esc(e.pasteText) + '</textarea>' +
         '<div class="field">' +
-          '<label for="pasteNameInput">菜名 <span class="opt">选填，填写后会覆盖文本里识别到的菜名</span></label>' +
-          '<input type="text" class="paste-name" id="pasteNameInput" maxlength="60" autocomplete="off" placeholder="识别不到菜名时在这里填写" value="' + escAttr(e.pasteName) + '" oninput="onPasteNameInput(this.value)">' +
+          '<label for="pasteNameInput">Dish name <span class="opt">Optional, overrides the name detected in the text</span></label>' +
+          '<input type="text" class="paste-name" id="pasteNameInput" maxlength="60" autocomplete="off" placeholder="Enter the dish name if none is detected" value="' + escAttr(e.pasteName) + '" oninput="onPasteNameInput(this.value)">' +
         '</div>' +
         '<div class="paste-tools">' +
-          '<span class="label">没想好粘贴什么？试试</span>' +
+          '<span class="label">Not sure what to paste? Try</span>' +
           '<button type="button" class="sample-chip" onclick="fillPasteSample(\'A\')">' + esc(PASTE_SAMPLES.A.label) + '</button>' +
           '<button type="button" class="sample-chip" onclick="fillPasteSample(\'B\')">' + esc(PASTE_SAMPLES.B.label) + '</button>' +
           '<button type="button" class="sample-chip" onclick="fillPasteSample(\'C\')">' + esc(PASTE_SAMPLES.C.label) + '</button>' +
         '</div>' +
         '<div class="paste-actions">' +
-          '<button type="button" class="btn btn-primary" id="applyParseBtn" onclick="applyParsedToForm()"' + (canApply ? '' : ' disabled') + '>' + icon('wand') + '识别并填入表单</button>' +
-          '<button type="button" class="btn btn-ghost" onclick="setEditorTab(\'manual\')">直接手动填写</button>' +
+          '<button type="button" class="btn btn-primary" id="applyParseBtn" onclick="applyParsedToForm()"' + (canApply ? '' : ' disabled') + '>' + icon('wand') + 'Parse & fill form</button>' +
+          '<button type="button" class="btn btn-ghost" onclick="setEditorTab(\'manual\')">Fill in manually</button>' +
         '</div>' +
-        '<p class="field-hint">流程：粘贴文本 → 核对右侧预览 → 点「识别并填入表单」→ 在手动表单里检查修改 → 保存食谱。原始文本会一起保留，之后可在食谱页展开查看。</p>' +
+        '<p class="field-hint">How it works: paste text → check the preview on the right → tap "Parse & fill form" → review and edit in the Manual form → save the recipe. The source text is kept too, and can be expanded on the recipe page later.</p>' +
       '</div>' +
       '<aside class="paste-preview" id="pastePreview" aria-live="polite">' + pastePreviewHtml() + '</aside>' +
     '</div>' +
@@ -1477,14 +1515,14 @@ function editorContextHtml(e, isNew) {
   }
   let html = '<div class="editor-context" id="editorContext">' + icon('info');
   if (target && target.mode === 'fill') {
-    html += '<span>正在为 <b>' + esc(rangeLabel(target.week)) + '</b> 第 ' + (target.rowIndex + 1) + ' 组新建' +
-      (presetName ? '「<b>' + esc(clipText(presetName, 24)) + '</b>」' : '食谱') +
-      '，保存后会自动排进这一组。</span>';
+    html += '<span>Creating ' + (presetName ? '"<b>' + esc(clipText(presetName, 24)) + '</b>"' : 'a new recipe') +
+      ' for <b>' + esc(rangeLabel(target.week)) + '</b> · Group ' + (target.rowIndex + 1) +
+      '. Saving will add it to this group automatically.</span>';
   } else if (target && target.mode === 'link') {
-    html += '<span>正在为 <b>' + esc(rangeLabel(target.week)) + '</b> 第 ' + (target.rowIndex + 1) + ' 组已有的「<b>' + esc(clipText(target.existingName, 24)) + '</b>」补全食谱，保存后会自动关联并保留在这一组。</span>';
+    html += '<span>Filling in the recipe for "<b>' + esc(clipText(target.existingName, 24)) + '</b>" in <b>' + esc(rangeLabel(target.week)) + '</b> · Group ' + (target.rowIndex + 1) + '. Saving will link it automatically and keep it in this group.</span>';
   } else if (presetName) {
-    html += '<span>菜名已预填为「<b>' + esc(clipText(presetName, 24)) + '</b>」' +
-      (e.link ? '；原来要排入的位置已不可用，保存后只加入食谱库。' : '，保存后加入食谱库。') + '</span>';
+    html += '<span>Dish name is pre-filled as "<b>' + esc(clipText(presetName, 24)) + '</b>"' +
+      (e.link ? '. The original plan spot is no longer available, so saving will only add it to the Recipe Library.' : '. Saving will add it to the Recipe Library.') + '</span>';
   } else {
     return '';
   }
@@ -1496,31 +1534,31 @@ function viewRecipeEditor(route) {
   const isNew = route.mode !== 'edit';
   if (!isNew) {
     if (!getRecipe(route.id)) {
-      return viewNotFound('没有找到要编辑的食谱', '它可能已经被删除，或者链接不对。', '#/recipes', '返回食谱库');
+      return viewNotFound('Recipe not found', 'It may have been deleted, or the link is wrong.', '#/recipes', 'Back to Recipes');
     }
   }
   const e = ensureEditorForRoute(route);
   if (!e) {
-    return viewNotFound('没有找到要编辑的食谱', '它可能已经被删除，或者链接不对。', '#/recipes', '返回食谱库');
+    return viewNotFound('Recipe not found', 'It may have been deleted, or the link is wrong.', '#/recipes', 'Back to Recipes');
   }
   const backHref = isNew ? '#/recipes' : '#/recipe/' + encodeURIComponent(route.id);
   const tab = e.activeTab === 'paste' ? 'paste' : 'manual';
 
   let html = '<div class="editor-wrap">' +
     '<div class="editor-top">' +
-      '<a class="back-link" href="' + backHref + '">' + icon('arrowLeft') + (isNew ? '全部食谱' : '返回食谱页') + '</a>' +
-      '<span class="drag-hint">' + icon('lock') + '修改会自动暂存在本页，点「' + (isNew ? '保存食谱' : '保存修改') + '」后才写入本地数据</span>' +
+      '<a class="back-link" href="' + backHref + '">' + icon('arrowLeft') + (isNew ? 'All recipes' : 'Back to recipe') + '</a>' +
+      '<span class="drag-hint">' + icon('lock') + 'Changes are held on this page for now. Tap "' + (isNew ? 'Save recipe' : 'Save changes') + '" to write them to your local data.</span>' +
     '</div>' +
     '<div class="editor-title-row">' +
       '<div>' +
-        '<div class="eyebrow">' + (isNew ? 'New Recipe · 新食谱' : 'Edit Recipe · 修改食谱') + '</div>' +
-        '<h1 class="editor-title">' + (isNew ? '新建食谱' : '编辑「' + esc(clipText(e.form.name || '未命名', 22)) + '」') + '</h1>' +
+        '<div class="eyebrow">' + (isNew ? 'New Recipe' : 'Edit Recipe') + '</div>' +
+        '<h1 class="editor-title">' + (isNew ? 'New recipe' : 'Edit "' + esc(clipText(e.form.name || 'Untitled', 22)) + '"') + '</h1>' +
       '</div>' +
     '</div>' +
     editorContextHtml(e, isNew) +
-    '<div class="editor-tabs" role="tablist" aria-label="编辑方式">' +
-      '<button type="button" role="tab" aria-selected="' + (tab === 'manual' ? 'true' : 'false') + '" class="' + (tab === 'manual' ? 'active' : '') + '" onclick="setEditorTab(\'manual\')">' + icon('edit') + '手动填写</button>' +
-      '<button type="button" role="tab" aria-selected="' + (tab === 'paste' ? 'true' : 'false') + '" class="' + (tab === 'paste' ? 'active' : '') + '" onclick="setEditorTab(\'paste\')">' + icon('clipboard') + '粘贴文本识别</button>' +
+    '<div class="editor-tabs" role="tablist" aria-label="Edit mode">' +
+      '<button type="button" role="tab" aria-selected="' + (tab === 'manual' ? 'true' : 'false') + '" class="' + (tab === 'manual' ? 'active' : '') + '" onclick="setEditorTab(\'manual\')">' + icon('edit') + 'Manual</button>' +
+      '<button type="button" role="tab" aria-selected="' + (tab === 'paste' ? 'true' : 'false') + '" class="' + (tab === 'paste' ? 'active' : '') + '" onclick="setEditorTab(\'paste\')">' + icon('clipboard') + 'Paste & parse</button>' +
     '</div>' +
     (tab === 'paste' ? pastePanelHtml(e) : manualPanelHtml(e, isNew, backHref)) +
   '</div>';
@@ -1553,7 +1591,7 @@ function saveEditor() {
       e.activeTab = 'manual';
       renderRoute({ keepScroll: true, animate: false });
     }
-    showEditorNameError('请先填写菜名');
+    showEditorNameError('Please enter a dish name');
     return;
   }
 
@@ -1563,7 +1601,7 @@ function saveEditor() {
       e.activeTab = 'manual';
       renderRoute({ keepScroll: true, animate: false });
     }
-    showEditorNameError('已经有一道叫「' + dup.name + '」的食谱了，换个名字吧');
+    showEditorNameError('A recipe named "' + dup.name + '" already exists. Try another name.');
     return;
   }
 
@@ -1588,7 +1626,7 @@ function saveEditor() {
       try { first.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (err) { /* ignore */ }
       try { first.focus({ preventScroll: true }); } catch (err2) { first.focus(); }
     }
-    showToast('至少填写一样食材或一个步骤，再保存食谱', { tone: 'error' });
+    showToast('Add at least one ingredient or step before saving', { tone: 'error' });
     return;
   }
 
@@ -1620,7 +1658,7 @@ function saveEditor() {
   } else {
     recipe = getRecipe(e.id);
     if (!recipe) {
-      showToast('这道食谱已经不存在了，可能刚刚被删除', { tone: 'error' });
+      showToast('This recipe no longer exists. It may have just been deleted.', { tone: 'error' });
       return;
     }
     recipe.name = name;
@@ -1671,12 +1709,12 @@ function saveEditor() {
     ui.pendingFocusWeekId = linkedCtx.week.id;
     ui.pendingFocusDishId = linkedCtx.dish.id;
     navigate('#/plan');
-    showToast('食谱「' + recipe.name + '」已保存，并排进了 ' + rangeLabel(linkedCtx.week), { tone: 'success' });
+    showToast('Recipe "' + recipe.name + '" saved and added to ' + rangeLabel(linkedCtx.week), { tone: 'success' });
     return;
   }
 
   navigate('#/recipe/' + recipe.id);
-  showToast(isNew ? '食谱「' + recipe.name + '」已创建' : '已保存「' + recipe.name + '」的修改', { tone: 'success' });
+  showToast(isNew ? 'Recipe "' + recipe.name + '" created' : 'Saved changes to "' + recipe.name + '"', { tone: 'success' });
 }
 
 function startNewRecipe(tab) {

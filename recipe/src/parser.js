@@ -348,7 +348,7 @@
     const options = opts || {};
     const src = normalizeSource(raw);
     if (!src.trim()) {
-      return { ok: false, error: '请先粘贴食谱文本。' };
+      return { ok: false, error: 'Paste a recipe first.' };
     }
 
     const rawLines = src.split('\n');
@@ -542,27 +542,27 @@
     if (!ingredients.length && !cleanSteps.length) {
       return {
         ok: false,
-        error: '没有识别到食材或做法步骤。请检查文本格式，或改用「手动填写」。'
+        error: 'No ingredients or steps detected. Check the text format, or use Manual Entry instead.'
       };
     }
 
     let format = 'plain';
-    let formatLabel = '自由段落式';
+    let formatLabel = 'Freeform';
     if (usedOutlineMarker) {
       format = 'outline';
-      formatLabel = '分组步骤式';
+      formatLabel = 'Grouped steps';
     } else if (usedStrongStepMarker) {
       format = 'numbered';
-      formatLabel = '步骤编号式';
+      formatLabel = 'Numbered steps';
     } else if (anyHeading) {
       format = 'sectioned';
-      formatLabel = '分节式';
+      formatLabel = 'Sectioned';
     }
 
     const warnings = [];
-    if (!name) warnings.push('原文中没有找到菜名，请在上方填写菜名。');
-    if (!ingredients.length) warnings.push('没有识别到食材，可在表单里手动补充。');
-    if (!cleanSteps.length) warnings.push('没有识别到做法步骤，可在表单里手动补充。');
+    if (!name) warnings.push('No dish name found in the text — enter one above.');
+    if (!ingredients.length) warnings.push('No ingredients detected — you can add them manually in the form.');
+    if (!cleanSteps.length) warnings.push('No steps detected — you can add them manually in the form.');
 
     return {
       ok: true,

@@ -284,7 +284,7 @@ img, svg { display: block; }
   transition: border-color .18s, background .18s, color .18s, box-shadow .18s;
 }
 .search-trigger:hover { border-color: var(--line-strong); background: var(--card); color: var(--text-soft); box-shadow: var(--shadow-sm); }
-.search-trigger .st-label { flex: 1; text-align: left; white-space: nowrap; }
+.search-trigger .st-label { flex: 1; text-align: left; white-space: nowrap; overflow:hidden;}
 kbd {
   display: inline-grid;
   place-items: center;
@@ -447,8 +447,7 @@ html[data-theme="dark"] .top-btn .theme-moon { display: block; }
   transform: rotate(-1.2deg);
 }
 .page-lead {
-  margin: 0;
-  max-width: 560px;
+  margin-top: 8px;
   color: var(--text-soft);
   font-size: 14.5px;
   line-height: 1.78;
@@ -457,7 +456,7 @@ html[data-theme="dark"] .top-btn .theme-moon { display: block; }
 
 .hero-stamp {
   position: absolute;
-  right: 250px;
+  right: 330px;
   bottom: 2px;
   width: 78px;
   height: 78px;
@@ -568,7 +567,7 @@ html[data-theme="dark"] .btn-danger { color: #2B0E0A; }
 .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
 .icon-btn.borderless { border-color: transparent; background: transparent; }
 .icon-btn.borderless:hover { background: var(--hover); border-color: var(--line); }
-.icon-btn .icon { width: 16px; height: 16px; }
+.icon-btn .icon { width: 24px; height: 24px; }
 
 .text-link {
   display: inline-flex;
@@ -761,17 +760,28 @@ html[data-theme="dark"] .toast.success .toast-ic { color: var(--herb); }
 /* ============================================================
    响应式：顶栏
    ============================================================ */
-@media (max-width: 1080px) {
+@media (max-width: 1124px) {
   .search-trigger { width: 38px; padding: 0; justify-content: center; }
   .search-trigger .st-label, .search-trigger kbd { display: none; }
 }
 
-@media (max-width: 880px) {
+/* 桌面端：坐标准星与按钮之间留出间距；窄桌面隐藏避免压住正文与按钮（英文按钮更宽） */
+@media (max-width: 1039px) {
+  .hero-stamp { display: none; }
+}
+
+@media (max-width: 960px) {
   .topbar-inner { gap: 12px; padding: 0 18px; }
   .top-tabs a { padding: 7px 12px; }
   .brand-sub { display: none; }
   #exportBtn .top-btn-label, .top-actions .top-btn .top-btn-label { display: none; }
   .top-btn { width: 38px; padding: 0; }
+}
+
+@media (max-width: 800px) {
+  .topbar-inner { gap: 6px; padding: 0 10px; }
+  .top-tabs a { padding: 7px 10px; }
+  .top-actions { gap: 6px; }
 }
 
 @media (max-width: 760px) {

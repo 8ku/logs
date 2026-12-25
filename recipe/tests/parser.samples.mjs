@@ -88,7 +88,7 @@ check(b.steps.length === 7, 'B 7 steps');
 check(b.tips.length === 3, 'B 3 tips');
 check(c.ok, 'C ok');
 check(c.format === 'outline', 'C format outline');
-check(c.formatLabel === '分组步骤式', 'C formatLabel outline');
+check(c.formatLabel === 'Grouped steps', 'C formatLabel outline');
 check(c.name === '蚂蚁上树' && c.nameDetected, 'C name from markdown heading');
 check(c.description === '', 'C description empty');
 check(c.ingredients.length === 0, 'C no ingredients section');
@@ -98,6 +98,6 @@ check(c.steps[0].substeps[0].includes('红泡椒15g切碎'), 'C 备料 substep t
 check(c.steps[1].text === '过程' && c.steps[1].substeps.length === 7, 'C 过程 step has 7 substeps');
 check(c.steps[1].substeps[0] === '热油，加一点青花椒', 'C first cooking substep');
 check(c.steps[1].substeps[6] === '再加一点点油翻炒后出锅', 'C last cooking substep');
-check(c.warnings.some(w => w.includes('没有识别到食材')), 'C warns missing ingredients');
+check(c.warnings.some(w => w.includes('No ingredients detected')), 'C warns missing ingredients');
 console.log(failures ? `\n${failures} FAILURES` : '\nAll parser checks passed.');
 process.exit(failures ? 1 : 0);

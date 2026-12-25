@@ -1,7 +1,7 @@
 /* ============================================================
    核心：常量 / 状态 / 基础工具 / 图标 / 主题 / 日期 / 反馈组件
    ============================================================ */
-const APP_NAME = '周快手菜计划';
+const APP_NAME = 'Weekly Kitchen';
 const STORE_KEY = 'weeklyKitchenData_v1';
 const EXPORT_SNAP_KEY = 'weeklyKitchenExportSnapshot_v1';
 const THEME_KEY = 'weeklyKitchenTheme_v1';
@@ -156,7 +156,7 @@ function applyTheme(theme) {
   const meta = document.getElementById('themeColorMeta');
   if (meta) meta.setAttribute('content', t === 'dark' ? '#17130F' : '#F5EFE4');
   const btn = document.getElementById('themeBtn');
-  if (btn) btn.setAttribute('aria-label', t === 'dark' ? '切换到日间主题' : '切换到夜间主题');
+  if (btn) btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
 }
 function initTheme() {
   let saved = null;
@@ -195,11 +195,19 @@ function addDaysISO(iso, n) {
 function daysBetweenISO(a, b) {
   return Math.round((parseISO(b).getTime() - parseISO(a).getTime()) / 86400000);
 }
+const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function monthDay(iso) {
   const d = parseISO(iso);
-  return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  return MONTHS_EN[d.getMonth()] + ' ' + d.getDate();
 }
-function rangeLabel(week) { return monthDay(week.start) + '~' + monthDay(week.end); }
+function rangeLabel(week) {
+  const a = parseISO(week.start);
+  const b = parseISO(week.end);
+  const ay = a.getFullYear();
+  const by = b.getFullYear();
+  if (ay === by) return monthDay(week.start) + ' – ' + monthDay(week.end);
+  return monthDay(week.start) + ', ' + ay + ' – ' + monthDay(week.end) + ', ' + by;
+}
 function rangeYearLabel(week) {
   const a = parseISO(week.start).getFullYear();
   const b = parseISO(week.end).getFullYear();
@@ -222,15 +230,15 @@ function archivedWeeks() {
 }
 function weekBadgeInfo(week) {
   const today = todayISO();
-  if (week.end < today) return { text: '已归档', cls: 'archived' };
+  if (week.end < today) return { text: 'Archived', cls: 'archived' };
   const monday = startOfWeekISO(today, 1);
   if (week.start <= today && today <= week.end) {
-    if (week.start === monday && week.end === addDaysISO(monday, 6)) return { text: '本周', cls: '' };
-    return { text: '进行中', cls: '' };
+    if (week.start === monday && week.end === addDaysISO(monday, 6)) return { text: 'This wk', cls: '' };
+    return { text: 'Ongoing', cls: '' };
   }
   const nextMonday = addDaysISO(monday, 7);
-  if (week.start === nextMonday && week.end === addDaysISO(nextMonday, 6)) return { text: '下周', cls: 'future' };
-  return { text: '未来', cls: 'future' };
+  if (week.start === nextMonday && week.end === addDaysISO(nextMonday, 6)) return { text: 'Next wk', cls: 'future' };
+  return { text: 'Future', cls: 'future' };
 }
 
 function createEmptyRow(checked) {
@@ -255,7 +263,7 @@ function recipeToneIndex(name) {
 function dishDisplayName(dish) {
   if (!dish) return '';
   const r = dish.recipeId ? getRecipe(dish.recipeId) : null;
-  return r ? r.name : (dish.name || '未命名菜');
+  return r ? r.name : (dish.name || 'Untitled dish');
 }
 function dishTone(dish) {
   const r = dish && dish.recipeId ? getRecipe(dish.recipeId) : null;
@@ -673,11 +681,11 @@ function confirmDialog(opts) {
       '<div class="modal-overlay confirm-overlay" id="confirmOverlay">' +
         '<div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">' +
           '<div class="confirm-ic' + (danger ? ' danger' : '') + '">' + icon(danger ? 'alert' : 'info') + '</div>' +
-          '<h3 class="confirm-title" id="confirmTitle">' + esc(o.title || '确认操作？') + '</h3>' +
+          '<h3 class="confirm-title" id="confirmTitle">' + esc(o.title || 'Confirm action?') + '</h3>' +
           '<p class="confirm-msg">' + esc(o.message || '') + '</p>' +
           '<div class="confirm-actions">' +
-            '<button type="button" class="btn btn-secondary" id="confirmCancelBtn">' + esc(o.cancelLabel || '取消') + '</button>' +
-            '<button type="button" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" id="confirmOkBtn">' + esc(o.confirmLabel || '确认') + '</button>' +
+            '<button type="button" class="btn btn-secondary" id="confirmCancelBtn">' + esc(o.cancelLabel || 'Cancel') + '</button>' +
+            '<button type="button" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" id="confirmOkBtn">' + esc(o.confirmLabel || 'Confirm') + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';

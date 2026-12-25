@@ -36,11 +36,11 @@ function viewNotFound(title, text, backHref, backLabel) {
   return '<div class="detail-wrap">' +
     '<div class="empty-state" style="margin-top:24px;">' +
       '<div class="empty-ic">' + icon('search') + '</div>' +
-      '<h3>' + esc(title || '没有找到这个页面') + '</h3>' +
-      '<p>' + esc(text || '链接可能写错了，或者内容已经被移动。') + '</p>' +
+      '<h3>' + esc(title || 'Page not found') + '</h3>' +
+      '<p>' + esc(text || 'The link may be wrong, or the content has been moved.') + '</p>' +
       '<div class="empty-actions">' +
-        '<a class="btn btn-primary" href="#/plan">' + icon('calendarDays') + '回到本周计划</a>' +
-        '<a class="btn btn-secondary" href="' + escAttr(backHref || '#/recipes') + '">' + esc(backLabel || '返回食谱库') + '</a>' +
+        '<a class="btn btn-primary" href="#/plan">' + icon('calendarDays') + 'Back to Week Plan</a>' +
+        '<a class="btn btn-secondary" href="' + escAttr(backHref || '#/recipes') + '">' + esc(backLabel || 'Back to Recipes') + '</a>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -118,32 +118,32 @@ function renderRoute(opts) {
   let html = '';
   switch (route.name) {
     case 'plan':
-      document.title = '本周计划 · ' + APP_NAME;
+      document.title = 'Week Plan · ' + APP_NAME;
       html = viewPlan();
       break;
     case 'archive':
-      document.title = (route.weekId ? '归档周期 · ' : '归档时间轴 · ') + APP_NAME;
+      document.title = (route.weekId ? 'Archive Period · ' : 'Archive Timeline · ') + APP_NAME;
       html = viewArchive(route.weekId || null);
       break;
     case 'recipes':
-      document.title = '食谱库 · ' + APP_NAME;
+      document.title = 'Recipes · ' + APP_NAME;
       html = viewRecipes();
       break;
     case 'recipe-detail': {
       const recipe = getRecipe(route.id);
-      document.title = (recipe ? recipe.name : '没找到食谱') + ' · ' + APP_NAME;
+      document.title = (recipe ? recipe.name : 'Recipe not found') + ' · ' + APP_NAME;
       html = viewRecipeDetail(route.id);
       break;
     }
     case 'recipe-editor': {
       const editing = route.mode === 'edit' ? getRecipe(route.id) : null;
-      document.title = (route.mode === 'edit' ? (editing ? '编辑 ' + editing.name : '没找到食谱') : '新建食谱') + ' · ' + APP_NAME;
+      document.title = (route.mode === 'edit' ? (editing ? 'Edit ' + editing.name : 'Recipe not found') : 'New Recipe') + ' · ' + APP_NAME;
       html = viewRecipeEditor(route);
       break;
     }
     default:
-      document.title = '页面不存在 · ' + APP_NAME;
-      html = viewNotFound('这个页面不存在', '链接可能写错了，或者这个页面已经被移动。', '#/plan', '回到本周计划');
+      document.title = 'Page not found · ' + APP_NAME;
+      html = viewNotFound('Page not found', 'The link may be wrong, or this page has been moved.', '#/plan', 'Back to Week Plan');
   }
 
   app.innerHTML = o.animate === false ? html : '<div class="view-enter">' + html + '</div>';
@@ -178,7 +178,7 @@ function afterRender(route, o, prevScroll) {
     if (!exists) {
       if (ui.lastWarnedArchiveId !== route.weekId) {
         ui.lastWarnedArchiveId = route.weekId;
-        showToast('没有找到这个归档周期，可能日期已经改回计划中，或已经被删除', { tone: 'info', duration: 3600 });
+        showToast('Archive period not found — it may have been moved back to the plan or deleted.', { tone: 'info', duration: 3600 });
       }
     } else if (ui.lastWarnedArchiveId === route.weekId) {
       ui.lastWarnedArchiveId = null;
@@ -227,10 +227,10 @@ function afterRender(route, o, prevScroll) {
 
 function confirmDiscardChanges() {
   return confirmDialog({
-    title: '放弃未保存的修改？',
-    message: '这份食谱还没有保存，离开后刚才的修改会丢失。',
-    confirmLabel: '放弃修改',
-    cancelLabel: '继续编辑',
+    title: 'Discard unsaved changes?',
+    message: 'This recipe has not been saved. Your changes will be lost if you leave.',
+    confirmLabel: 'Discard',
+    cancelLabel: 'Keep Editing',
     danger: true
   });
 }

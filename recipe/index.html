@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="themeColorMeta" content="#F5EFE4">
-  <meta name="description" content="周快手菜计划：按周成对安排快手菜，内置食谱库、粘贴文本识别食谱、自动归档与 JSON 导入导出。单文件、离线可用。">
+  <meta name="description" content="Weekly Kitchen: plan quick dinners week by week, with a built-in recipe library, paste-to-parse recipes, automatic archiving, and JSON import/export. Single file, works offline.">
   <meta name="color-scheme" content="light dark">
-  <title>周快手菜计划</title>
+  <title>Weekly Kitchen</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23C84A2B'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FFF8EE' font-family='serif' font-weight='700'%3E食%3C/text%3E%3C/svg%3E">
   <script>
     /* 首屏前确定主题，避免闪烁；与 core.js 的 initTheme 读取同一个键 */
@@ -310,7 +310,7 @@ img, svg { display: block; }
   transition: border-color .18s, background .18s, color .18s, box-shadow .18s;
 }
 .search-trigger:hover { border-color: var(--line-strong); background: var(--card); color: var(--text-soft); box-shadow: var(--shadow-sm); }
-.search-trigger .st-label { flex: 1; text-align: left; white-space: nowrap; }
+.search-trigger .st-label { flex: 1; text-align: left; white-space: nowrap; overflow:hidden;}
 kbd {
   display: inline-grid;
   place-items: center;
@@ -473,8 +473,7 @@ html[data-theme="dark"] .top-btn .theme-moon { display: block; }
   transform: rotate(-1.2deg);
 }
 .page-lead {
-  margin: 0;
-  max-width: 560px;
+  margin-top: 8px;
   color: var(--text-soft);
   font-size: 14.5px;
   line-height: 1.78;
@@ -483,7 +482,7 @@ html[data-theme="dark"] .top-btn .theme-moon { display: block; }
 
 .hero-stamp {
   position: absolute;
-  right: 250px;
+  right: 330px;
   bottom: 2px;
   width: 78px;
   height: 78px;
@@ -594,7 +593,7 @@ html[data-theme="dark"] .btn-danger { color: #2B0E0A; }
 .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
 .icon-btn.borderless { border-color: transparent; background: transparent; }
 .icon-btn.borderless:hover { background: var(--hover); border-color: var(--line); }
-.icon-btn .icon { width: 16px; height: 16px; }
+.icon-btn .icon { width: 24px; height: 24px; }
 
 .text-link {
   display: inline-flex;
@@ -787,17 +786,28 @@ html[data-theme="dark"] .toast.success .toast-ic { color: var(--herb); }
 /* ============================================================
    响应式：顶栏
    ============================================================ */
-@media (max-width: 1080px) {
+@media (max-width: 1124px) {
   .search-trigger { width: 38px; padding: 0; justify-content: center; }
   .search-trigger .st-label, .search-trigger kbd { display: none; }
 }
 
-@media (max-width: 880px) {
+/* 桌面端：坐标准星与按钮之间留出间距；窄桌面隐藏避免压住正文与按钮（英文按钮更宽） */
+@media (max-width: 1039px) {
+  .hero-stamp { display: none; }
+}
+
+@media (max-width: 960px) {
   .topbar-inner { gap: 12px; padding: 0 18px; }
   .top-tabs a { padding: 7px 12px; }
   .brand-sub { display: none; }
   #exportBtn .top-btn-label, .top-actions .top-btn .top-btn-label { display: none; }
   .top-btn { width: 38px; padding: 0; }
+}
+
+@media (max-width: 800px) {
+  .topbar-inner { gap: 6px; padding: 0 10px; }
+  .top-tabs a { padding: 7px 10px; }
+  .top-actions { gap: 6px; }
 }
 
 @media (max-width: 760px) {
@@ -959,9 +969,9 @@ html[data-theme="dark"] { --row-checked-line: rgba(143, 180, 138, .24); }
 .week-done-count .icon { width: 12px; height: 12px; stroke-width: 2.4; }
 
 .week-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; flex: none; padding-top: 2px; }
-.week-tools .btn.btn-sm { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); box-shadow: none; }
-.week-tools .btn.btn-sm:hover { background: var(--card); border-color: var(--line-strong); }
-.week-tools .btn.btn-sm .icon { width: 14px; height: 14px; }
+.week-tools .btn.btn-sm { min-height: 36px; padding: 0 12px; border: none; background: var(--card); color: var(--text); box-shadow: none; }
+.week-tools .btn.btn-sm:hover { background: var(--hover); border-color: var(--line-strong); }
+.week-tools .btn.btn-sm .icon { width: 20px; height: 20px; }
 .week-tools .btn.btn-primary.btn-sm { background: var(--accent); border-color: var(--accent); color: #FFF8F0; }
 .week-tools .btn.btn-primary.btn-sm:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 html[data-theme="dark"] .week-tools .btn.btn-primary.btn-sm { color: #2A130C; }
@@ -1274,7 +1284,7 @@ html[data-theme="dark"] .row-check.checked .row-check-circle { color: #1E2A1C; }
 }
 .pair-row:hover .row-del, .row-del:focus-visible { opacity: 1; }
 .row-del:hover { background: var(--rose-soft); color: var(--rose); }
-.row-del .icon { width: 14px; height: 14px; }
+.row-del .icon { width: 24px; height: 24px; }
 
 /* 空周期里的组 */
 .week-empty-rows {
@@ -1423,7 +1433,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 .timeline {
   position: relative;
   max-width: 960px;
-  margin: 0 auto;
+  margin: 0;
   padding-left: 34px;
 }
 .timeline::before {
@@ -1535,7 +1545,7 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 @media (max-width: 760px) {
   .page-hero { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 22px; }
   .page-title { font-size: clamp(32px, 10vw, 42px); margin: 8px 0 10px; }
-  .page-lead { font-size: 14px; margin-top: 6px; }
+  .page-lead { font-size: 14px; margin: 8px; }
   .hero-actions { width: 100%; }
   .hero-stamp { display: none; }
 
@@ -3442,9 +3452,16 @@ button.drop-zone:active { background: var(--card); }
 .search-foot kbd { height: 19px; min-height: 19px; padding: 0 5px; font-size: 9.5px; }
 
 /* ---------- 确认框 ---------- */
-.confirm-overlay { z-index: 300; padding: 18px; }
+.confirm-overlay {
+  z-index: 300;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+}
 .confirm-box {
   width: min(440px, 100%);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: auto;
   padding: 24px 24px 20px;
   border: 1px solid var(--line);
@@ -3539,7 +3556,11 @@ button.drop-zone:active { background: var(--card); }
   .search-item .si-meta { white-space: normal; }
   .search-foot { display: none; }
 
-  .confirm-actions .btn { flex: 1; }
+  .confirm-overlay { padding: calc(14px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px)); }
+  .confirm-box { padding: 22px 20px 18px; border-radius: 20px; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); -webkit-overflow-scrolling: touch; }
+  .confirm-title { font-size: 21px; }
+  .confirm-actions { gap: 10px; margin-top: 18px; }
+  .confirm-actions .btn { flex: 1 1 120px; min-height: 46px; }
   .import-paste-row { flex-direction: column; }
   .import-paste-row .btn { min-height: 40px; }
   .import-paste-row .form-textarea { flex: none; }
@@ -3554,40 +3575,40 @@ button.drop-zone:active { background: var(--card); }
   </style>
 </head>
 <body>
-  <a class="sr-only" href="#app">跳到主要内容</a>
+  <a class="sr-only" href="#app">Skip to main content</a>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#/plan" aria-label="周快手菜计划，回到本周计划">
+      <a class="brand" href="#/plan" aria-label="Weekly Kitchen, back to Week Plan">
         <span class="brand-mark" aria-hidden="true">食</span>
         <span class="brand-text">
-          <span class="brand-name">周快手菜计划</span>
-          <span class="brand-sub">WEEKLY KITCHEN · 每周好好吃饭</span>
+          <span class="brand-name">Weekly Kitchen</span>
+          <span class="brand-sub">WEEKLY MEAL PLANNER</span>
         </span>
       </a>
 
-      <nav class="top-tabs" aria-label="主导航">
-        <a href="#/plan" data-nav="plan"><span data-icon="calendarDays"></span>本周计划</a>
-        <a href="#/recipes" data-nav="recipes"><span data-icon="book"></span>食谱库<span class="tab-count" id="recipeCount"></span></a>
-        <a href="#/archive" data-nav="archive"><span data-icon="history"></span>归档<span class="tab-count" id="archiveCount"></span></a>
+      <nav class="top-tabs" aria-label="Main navigation">
+        <a href="#/plan" data-nav="plan"><span data-icon="calendarDays"></span>Week Plan</a>
+        <a href="#/recipes" data-nav="recipes"><span data-icon="book"></span>Recipes<span class="tab-count" id="recipeCount"></span></a>
+        <a href="#/archive" data-nav="archive"><span data-icon="history"></span>Archive<span class="tab-count" id="archiveCount"></span></a>
       </nav>
 
       <div class="top-actions">
-        <button type="button" class="search-trigger" onclick="openSearch()" title="搜索（快捷键 / 或 Ctrl K）" aria-label="搜索菜名、食材或计划">
+        <button type="button" class="search-trigger" onclick="openSearch()" title="Search (/ or Ctrl K)" aria-label="Search dishes, ingredients, or plan">
           <span data-icon="search"></span>
-          <span class="st-label">搜索菜名或食材</span>
+          <span class="st-label">Search dishes or ingredients</span>
           <kbd>/</kbd>
         </button>
-        <button type="button" class="top-btn" id="importBtn" onclick="openImportModal()" title="导入备份" aria-label="导入备份">
+        <button type="button" class="top-btn" id="importBtn" onclick="openImportModal()" title="Import backup" aria-label="Import backup">
           <span data-icon="upload"></span>
-          <span class="top-btn-label">导入</span>
+          <span class="top-btn-label">Import</span>
         </button>
-        <button type="button" class="top-btn" id="exportBtn" onclick="exportData()" title="导出备份" aria-label="导出备份">
+        <button type="button" class="top-btn" id="exportBtn" onclick="exportData()" title="Export backup" aria-label="Export backup">
           <span data-icon="download"></span>
-          <span class="top-btn-label">导出</span>
+          <span class="top-btn-label">Export</span>
           <span class="dirty-dot" aria-hidden="true"></span>
         </button>
-        <button type="button" class="top-btn square" id="themeBtn" onclick="toggleTheme()" title="切换日间 / 夜间主题" aria-label="切换到夜间主题">
+        <button type="button" class="top-btn square" id="themeBtn" onclick="toggleTheme()" title="Toggle light / dark theme" aria-label="Switch to dark theme">
           <span class="theme-sun" data-icon="sun"></span>
           <span class="theme-moon" data-icon="moon"></span>
         </button>
@@ -3598,23 +3619,23 @@ button.drop-zone:active { background: var(--card); }
   <main class="app" id="app">
     <noscript>
       <div class="empty-state" style="margin-top:24px;">
-        <h3>需要启用 JavaScript</h3>
-        <p>这个工具完全在你的浏览器本地运行，请启用 JavaScript 后刷新页面。</p>
+        <h3>JavaScript is required</h3>
+        <p>This tool runs entirely in your browser. Please enable JavaScript and reload the page.</p>
       </div>
     </noscript>
   </main>
 
-  <nav class="bottom-nav" aria-label="底部导航">
-    <a href="#/plan" data-nav="plan"><span data-icon="calendarDays"></span><span>本周</span></a>
-    <a href="#/recipes" data-nav="recipes"><span data-icon="book"></span><span>食谱</span></a>
-    <a href="#/archive" data-nav="archive"><span data-icon="history"></span><span>归档</span></a>
-    <button type="button" onclick="openSearch()" aria-label="搜索菜名、食材或计划"><span data-icon="search"></span><span>搜索</span></button>
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a href="#/plan" data-nav="plan"><span data-icon="calendarDays"></span><span>Plan</span></a>
+    <a href="#/recipes" data-nav="recipes"><span data-icon="book"></span><span>Recipes</span></a>
+    <a href="#/archive" data-nav="archive"><span data-icon="history"></span><span>Archive</span></a>
+    <button type="button" onclick="openSearch()" aria-label="Search dishes, ingredients, or plan"><span data-icon="search"></span><span>Search</span></button>
   </nav>
 
   <div id="modalRoot"></div>
   <div id="searchRoot"></div>
   <div id="confirmRoot"></div>
-  <div id="toastRoot" class="toast-root" role="region" aria-live="polite" aria-label="操作提示"></div>
+  <div id="toastRoot" class="toast-root" role="region" aria-live="polite" aria-label="Notifications"></div>
 
   <script>
   /*
@@ -3967,7 +3988,7 @@ button.drop-zone:active { background: var(--card); }
       const options = opts || {};
       const src = normalizeSource(raw);
       if (!src.trim()) {
-        return { ok: false, error: '请先粘贴食谱文本。' };
+        return { ok: false, error: 'Paste a recipe first.' };
       }
 
       const rawLines = src.split('\n');
@@ -4161,27 +4182,27 @@ button.drop-zone:active { background: var(--card); }
       if (!ingredients.length && !cleanSteps.length) {
         return {
           ok: false,
-          error: '没有识别到食材或做法步骤。请检查文本格式，或改用「手动填写」。'
+          error: 'No ingredients or steps detected. Check the text format, or use Manual Entry instead.'
         };
       }
 
       let format = 'plain';
-      let formatLabel = '自由段落式';
+      let formatLabel = 'Freeform';
       if (usedOutlineMarker) {
         format = 'outline';
-        formatLabel = '分组步骤式';
+        formatLabel = 'Grouped steps';
       } else if (usedStrongStepMarker) {
         format = 'numbered';
-        formatLabel = '步骤编号式';
+        formatLabel = 'Numbered steps';
       } else if (anyHeading) {
         format = 'sectioned';
-        formatLabel = '分节式';
+        formatLabel = 'Sectioned';
       }
 
       const warnings = [];
-      if (!name) warnings.push('原文中没有找到菜名，请在上方填写菜名。');
-      if (!ingredients.length) warnings.push('没有识别到食材，可在表单里手动补充。');
-      if (!cleanSteps.length) warnings.push('没有识别到做法步骤，可在表单里手动补充。');
+      if (!name) warnings.push('No dish name found in the text — enter one above.');
+      if (!ingredients.length) warnings.push('No ingredients detected — you can add them manually in the form.');
+      if (!cleanSteps.length) warnings.push('No steps detected — you can add them manually in the form.');
 
       return {
         ok: true,
@@ -4462,7 +4483,7 @@ button.drop-zone:active { background: var(--card); }
   /* ============================================================
      核心：常量 / 状态 / 基础工具 / 图标 / 主题 / 日期 / 反馈组件
      ============================================================ */
-  const APP_NAME = '周快手菜计划';
+  const APP_NAME = 'Weekly Kitchen';
   const STORE_KEY = 'weeklyKitchenData_v1';
   const EXPORT_SNAP_KEY = 'weeklyKitchenExportSnapshot_v1';
   const THEME_KEY = 'weeklyKitchenTheme_v1';
@@ -4617,7 +4638,7 @@ button.drop-zone:active { background: var(--card); }
     const meta = document.getElementById('themeColorMeta');
     if (meta) meta.setAttribute('content', t === 'dark' ? '#17130F' : '#F5EFE4');
     const btn = document.getElementById('themeBtn');
-    if (btn) btn.setAttribute('aria-label', t === 'dark' ? '切换到日间主题' : '切换到夜间主题');
+    if (btn) btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   }
   function initTheme() {
     let saved = null;
@@ -4656,11 +4677,19 @@ button.drop-zone:active { background: var(--card); }
   function daysBetweenISO(a, b) {
     return Math.round((parseISO(b).getTime() - parseISO(a).getTime()) / 86400000);
   }
+  const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function monthDay(iso) {
     const d = parseISO(iso);
-    return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    return MONTHS_EN[d.getMonth()] + ' ' + d.getDate();
   }
-  function rangeLabel(week) { return monthDay(week.start) + '~' + monthDay(week.end); }
+  function rangeLabel(week) {
+    const a = parseISO(week.start);
+    const b = parseISO(week.end);
+    const ay = a.getFullYear();
+    const by = b.getFullYear();
+    if (ay === by) return monthDay(week.start) + ' – ' + monthDay(week.end);
+    return monthDay(week.start) + ', ' + ay + ' – ' + monthDay(week.end) + ', ' + by;
+  }
   function rangeYearLabel(week) {
     const a = parseISO(week.start).getFullYear();
     const b = parseISO(week.end).getFullYear();
@@ -4683,15 +4712,15 @@ button.drop-zone:active { background: var(--card); }
   }
   function weekBadgeInfo(week) {
     const today = todayISO();
-    if (week.end < today) return { text: '已归档', cls: 'archived' };
+    if (week.end < today) return { text: 'Archived', cls: 'archived' };
     const monday = startOfWeekISO(today, 1);
     if (week.start <= today && today <= week.end) {
-      if (week.start === monday && week.end === addDaysISO(monday, 6)) return { text: '本周', cls: '' };
-      return { text: '进行中', cls: '' };
+      if (week.start === monday && week.end === addDaysISO(monday, 6)) return { text: 'This wk', cls: '' };
+      return { text: 'Ongoing', cls: '' };
     }
     const nextMonday = addDaysISO(monday, 7);
-    if (week.start === nextMonday && week.end === addDaysISO(nextMonday, 6)) return { text: '下周', cls: 'future' };
-    return { text: '未来', cls: 'future' };
+    if (week.start === nextMonday && week.end === addDaysISO(nextMonday, 6)) return { text: 'Next wk', cls: 'future' };
+    return { text: 'Future', cls: 'future' };
   }
 
   function createEmptyRow(checked) {
@@ -4716,7 +4745,7 @@ button.drop-zone:active { background: var(--card); }
   function dishDisplayName(dish) {
     if (!dish) return '';
     const r = dish.recipeId ? getRecipe(dish.recipeId) : null;
-    return r ? r.name : (dish.name || '未命名菜');
+    return r ? r.name : (dish.name || 'Untitled dish');
   }
   function dishTone(dish) {
     const r = dish && dish.recipeId ? getRecipe(dish.recipeId) : null;
@@ -5134,11 +5163,11 @@ button.drop-zone:active { background: var(--card); }
         '<div class="modal-overlay confirm-overlay" id="confirmOverlay">' +
           '<div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">' +
             '<div class="confirm-ic' + (danger ? ' danger' : '') + '">' + icon(danger ? 'alert' : 'info') + '</div>' +
-            '<h3 class="confirm-title" id="confirmTitle">' + esc(o.title || '确认操作？') + '</h3>' +
+            '<h3 class="confirm-title" id="confirmTitle">' + esc(o.title || 'Confirm action?') + '</h3>' +
             '<p class="confirm-msg">' + esc(o.message || '') + '</p>' +
             '<div class="confirm-actions">' +
-              '<button type="button" class="btn btn-secondary" id="confirmCancelBtn">' + esc(o.cancelLabel || '取消') + '</button>' +
-              '<button type="button" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" id="confirmOkBtn">' + esc(o.confirmLabel || '确认') + '</button>' +
+              '<button type="button" class="btn btn-secondary" id="confirmCancelBtn">' + esc(o.cancelLabel || 'Cancel') + '</button>' +
+              '<button type="button" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" id="confirmOkBtn">' + esc(o.confirmLabel || 'Confirm') + '</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -5316,7 +5345,7 @@ button.drop-zone:active { background: var(--card); }
 
     const id = takeId(rawId, 'd');
     if (recipe) return { id, name: recipe.name, recipeId: recipe.id };
-    return { id, name: (name || '未命名菜').replace(/\s+/g, ' '), recipeId: null };
+    return { id, name: (name || 'Untitled dish').replace(/\s+/g, ' '), recipeId: null };
   }
 
   function normalizeWeekRecord(raw, now, takeId, recipes) {
@@ -5406,10 +5435,10 @@ button.drop-zone:active { background: var(--card); }
       localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA_VERSION, recipes: state.recipes, weeks: state.weeks }));
       return true;
     } catch (e) {
-      console.warn('保存本地数据失败', e);
+      console.warn('Failed to save local data', e);
       if (!storageWarned) {
         storageWarned = true;
-        showToast('浏览器无法写入本地存储，请及时导出备份', { tone: 'error', duration: 5000 });
+        showToast('Your browser cannot write to local storage. Export a backup soon.', { tone: 'error', duration: 5000 });
       }
       return false;
     }
@@ -5424,8 +5453,8 @@ button.drop-zone:active { background: var(--card); }
     if (!btn) return;
     const dirty = isDirtySinceExport();
     btn.classList.toggle('has-unsaved', dirty);
-    btn.title = dirty ? '有尚未导出的更改，点击导出 JSON 备份' : '导出 JSON 备份';
-    btn.setAttribute('aria-label', dirty ? '导出备份（有未导出的更改）' : '导出备份');
+    btn.title = dirty ? 'You have unexported changes. Click to export a JSON backup' : 'Export JSON backup';
+    btn.setAttribute('aria-label', dirty ? 'Export backup (unexported changes)' : 'Export backup');
   }
 
   function markExported() {
@@ -5452,7 +5481,7 @@ button.drop-zone:active { background: var(--card); }
         }
       }
     } catch (e) {
-      console.warn('读取本地数据失败，将载入示例数据', e);
+      console.warn('Failed to read local data; loading sample data instead', e);
       loaded = false;
     }
     if (!loaded) {
@@ -5482,9 +5511,9 @@ button.drop-zone:active { background: var(--card); }
 
   async function resetToSeedData() {
     const ok = await confirmDialog({
-      title: '恢复示例数据？',
-      message: '会替换当前全部食谱与周计划，恢复为 6 道示例食谱、本周计划和前两周的归档示例。',
-      confirmLabel: '恢复示例',
+      title: 'Restore sample data?',
+      message: 'This replaces all current recipes and week plans with the 6 sample recipes, this week, and two weeks of archived examples.',
+      confirmLabel: 'Restore sample',
       danger: true
     });
     if (!ok) return;
@@ -5497,14 +5526,14 @@ button.drop-zone:active { background: var(--card); }
     updateChrome();
     closeModal();
     navigate('#/plan');
-    showToast('已恢复示例数据', { tone: 'success' });
+    showToast('Sample data restored', { tone: 'success' });
   }
 
   async function clearAllData() {
     const ok = await confirmDialog({
-      title: '清空全部数据？',
-      message: '所有食谱、周计划和归档都会被删除，且无法撤销。建议先导出备份。',
-      confirmLabel: '全部清空',
+      title: 'Clear all data?',
+      message: 'All recipes, week plans, and archives will be deleted. This cannot be undone, so export a backup first.',
+      confirmLabel: 'Clear all',
       danger: true
     });
     if (!ok) return;
@@ -5517,7 +5546,7 @@ button.drop-zone:active { background: var(--card); }
     updateChrome();
     closeModal();
     navigate('#/plan');
-    showToast('数据已清空，可以从一道菜重新开始', { tone: 'info' });
+    showToast('All data cleared. You can start over with a single dish.', { tone: 'info' });
   }
 
   /* ===== js/transfer.js ===== */
@@ -5540,10 +5569,10 @@ button.drop-zone:active { background: var(--card); }
     if (!how) return false;
     if (how === 'manual') {
       // 文本还没真正复制出去，等用户点「复制备份文本」成功后再清掉「未导出」角标
-      showToast('无法自动下载，已打开备份文本，请长按全选复制保存', { tone: 'info', duration: 5000 });
+      showToast('Could not download automatically. Backup text is open; press and hold to select all, copy, and save it', { tone: 'info', duration: 5000 });
     } else {
       markExported();
-      showToast('备份已导出，之后可在「导入」里恢复', { tone: 'success' });
+      showToast('Backup exported. You can restore it later via Import', { tone: 'success' });
     }
     return true;
   }
@@ -5554,7 +5583,7 @@ button.drop-zone:active { background: var(--card); }
       try {
         const handle = await window.showSaveFilePicker({
           suggestedName: filename,
-          types: [{ description: 'JSON 数据备份', accept: { [mime]: ['.json'] } }]
+          types: [{ description: 'JSON data backup', accept: { [mime]: ['.json'] } }]
         });
         const writable = await handle.createWritable();
         await writable.write(content);
@@ -5618,16 +5647,16 @@ button.drop-zone:active { background: var(--card); }
       '<div class="modal-overlay" onclick="if(event.target===this) closeModal()">' +
         '<div class="modal-box wide export-fallback" role="dialog" aria-modal="true" aria-labelledby="exportFallbackTitle">' +
           '<div class="modal-head">' +
-            '<div class="modal-head-main"><div class="modal-kicker">Backup</div><h3 class="modal-title" id="exportFallbackTitle">导出备份文本</h3></div>' +
-            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭">' + icon('x') + '</button>' +
+            '<div class="modal-head-main"><div class="modal-kicker">Backup</div><h3 class="modal-title" id="exportFallbackTitle">Export backup text</h3></div>' +
+            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">' + icon('x') + '</button>' +
           '</div>' +
           '<div class="modal-body">' +
-            '<p class="hint">浏览器没能自动保存文件。请长按（或全选）下面的文本，复制并保存为 <b>' + esc(filename) + '</b>。这份文本就是完整的数据备份。</p>' +
-            '<textarea id="fallbackExportText" readonly aria-label="备份 JSON 文本">' + esc(content) + '</textarea>' +
+            '<p class="hint">Your browser could not save the file automatically. Press and hold (or select all) the text below, copy it, and save it as <b>' + esc(filename) + '</b>. This text is your complete data backup.</p>' +
+            '<textarea id="fallbackExportText" readonly aria-label="Backup JSON text">' + esc(content) + '</textarea>' +
           '</div>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary" onclick="closeModal()">关闭</button>' +
-            '<button type="button" class="btn btn-primary" onclick="copyFallbackExport()">复制备份文本</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>' +
+            '<button type="button" class="btn btn-primary" onclick="copyFallbackExport()">Copy backup text</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -5642,7 +5671,7 @@ button.drop-zone:active { background: var(--card); }
     ta.setSelectionRange(0, ta.value.length);
     const done = function () {
       markExported();
-      showToast('已复制备份文本，可粘贴到备忘录或文件里', { tone: 'success' });
+      showToast('Backup text copied. Paste it into Notes or Files', { tone: 'success' });
     };
     const fail = function () {
       let ok = false;
@@ -5650,7 +5679,7 @@ button.drop-zone:active { background: var(--card); }
       if (ok) {
         done();
       } else {
-        showToast('复制失败，请长按文本框手动全选复制，数据之后仍可再导出', { tone: 'error', duration: 5000 });
+        showToast('Copy failed. Press and hold in the text box to select all and copy manually; you can still export again later', { tone: 'error', duration: 5000 });
       }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5677,39 +5706,39 @@ button.drop-zone:active { background: var(--card); }
       '<div class="modal-overlay" onclick="if(event.target===this) closeModal()">' +
         '<div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">' +
           '<div class="modal-head">' +
-            '<div class="modal-head-main"><div class="modal-kicker">Backup &amp; Restore</div><h3 class="modal-title" id="importModalTitle">导入备份</h3>' +
-            '<p class="modal-sub">支持本工具导出的 .json 备份；导入前会先显示预览，不会立刻改动数据。</p></div>' +
-            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭">' + icon('x') + '</button>' +
+            '<div class="modal-head-main"><div class="modal-kicker">Backup &amp; Restore</div><h3 class="modal-title" id="importModalTitle">Import backup</h3>' +
+            '<p class="modal-sub">Works with .json backups exported from this app. You will see a preview first; nothing changes until you confirm.</p></div>' +
+            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">' + icon('x') + '</button>' +
           '</div>' +
           '<div class="modal-body">' +
-            '<button type="button" class="drop-zone" id="importDropZone" onclick="pickImportFiles()" aria-label="导入备份文件：点击选择文件，或把备份文件拖到这里">' +
+            '<button type="button" class="drop-zone" id="importDropZone" onclick="pickImportFiles()" aria-label="Import backup file: click to choose a file, or drop a backup file here">' +
               '<span class="drop-zone-ic" aria-hidden="true">' + icon('upload') + '</span>' +
-              '<span class="drop-zone-title">把备份文件拖到这里</span>' +
-              '<span class="drop-zone-sub">点击这里也可以选择文件；在 iPhone 上会从「文件」App 选择 .json 备份</span>' +
-              '<span class="btn btn-secondary btn-sm drop-zone-btn">' + icon('file') + '选择文件…</span>' +
-              '<span class="hint">可以一次选择多个备份文件，内容会合并预览</span>' +
+              '<span class="drop-zone-title">Drop backup files here</span>' +
+              '<span class="drop-zone-sub">Or click to choose files; on iPhone, pick a .json backup from the Files app</span>' +
+              '<span class="btn btn-secondary btn-sm drop-zone-btn">' + icon('file') + 'Choose files…</span>' +
+              '<span class="hint">You can choose several backup files at once; they will be combined in the preview</span>' +
             '</button>' +
             '<input type="file" id="importFileInput" accept=".json,application/json" multiple hidden onchange="handleImportFileInput(event)">' +
-            '<div class="import-or">或者粘贴备份文本</div>' +
+            '<div class="import-or">Or paste backup text</div>' +
             '<div class="import-paste-row">' +
-              '<textarea id="importPasteText" class="form-textarea" rows="2" placeholder="在这里粘贴备份 JSON 文本…" aria-label="粘贴备份文本"></textarea>' +
-              '<button type="button" class="btn btn-secondary btn-sm" onclick="usePastedImportText()">识别文本</button>' +
+              '<textarea id="importPasteText" class="form-textarea" rows="2" placeholder="Paste backup JSON text here…" aria-label="Paste backup text"></textarea>' +
+              '<button type="button" class="btn btn-secondary btn-sm" onclick="usePastedImportText()">Read text</button>' +
             '</div>' +
             '<div id="importPreview"></div>' +
             '<details class="danger-zone">' +
-              '<summary>数据管理（恢复示例 / 清空全部）</summary>' +
+              '<summary>Data management (restore sample / clear all)</summary>' +
               '<div class="danger-zone-body">' +
-                '<p>这两项操作都会覆盖当前全部数据且无法撤销，建议先导出备份。</p>' +
+                '<p>Both actions overwrite all current data and cannot be undone. Export a backup first.</p>' +
                 '<div class="danger-zone-actions">' +
-                  '<button type="button" class="btn btn-secondary btn-sm" onclick="resetToSeedData()">' + icon('refresh') + '恢复示例数据</button>' +
-                  '<button type="button" class="btn btn-secondary btn-sm btn-danger" onclick="clearAllData()">' + icon('trash') + '清空全部数据</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" onclick="resetToSeedData()">' + icon('refresh') + 'Restore sample data</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm btn-danger" onclick="clearAllData()">' + icon('trash') + 'Clear all data</button>' +
                 '</div>' +
               '</div>' +
             '</details>' +
           '</div>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-ghost" onclick="closeModal()">取消</button>' +
-            '<button type="button" class="btn btn-primary" id="importRunBtn" onclick="runImport()" disabled>导入</button>' +
+            '<button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>' +
+            '<button type="button" class="btn btn-primary" id="importRunBtn" onclick="runImport()" disabled>Import</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -5760,11 +5789,11 @@ button.drop-zone:active { background: var(--card); }
       return new Promise(function (resolve) {
         try {
           const reader = new FileReader();
-          reader.onload = function () { resolve({ name: f.name || '未命名文件', text: String(reader.result || '') }); };
-          reader.onerror = function () { resolve({ name: f.name || '未命名文件', text: '', error: true }); };
+          reader.onload = function () { resolve({ name: f.name || 'Untitled file', text: String(reader.result || '') }); };
+          reader.onerror = function () { resolve({ name: f.name || 'Untitled file', text: '', error: true }); };
           reader.readAsText(f);
         } catch (e) {
-          resolve({ name: f.name || '未命名文件', text: '', error: true });
+          resolve({ name: f.name || 'Untitled file', text: '', error: true });
         }
       });
     })).then(addImportResults);
@@ -5775,17 +5804,17 @@ button.drop-zone:active { background: var(--card); }
     if (!ta) return;
     const text = ta.value;
     if (!text.trim()) {
-      showToast('先粘贴备份 JSON 文本', { tone: 'error' });
+      showToast('Paste the backup JSON text first', { tone: 'error' });
       return;
     }
     ta.value = '';
     // 粘贴是重试操作：清掉上一次粘贴留下的报错 / 提醒，避免和这次成功的结果混在一起
     const s = ui.importSession;
     if (s) {
-      s.errors = s.errors.filter(function (e) { return e.indexOf('粘贴的备份文本：') !== 0; });
-      s.warnings = s.warnings.filter(function (w) { return w.indexOf('粘贴的备份文本：') !== 0; });
+      s.errors = s.errors.filter(function (e) { return e.indexOf('Pasted backup text: ') !== 0; });
+      s.warnings = s.warnings.filter(function (w) { return w.indexOf('Pasted backup text: ') !== 0; });
     }
-    addImportResults([{ name: '粘贴的备份文本', text: text }]);
+    addImportResults([{ name: 'Pasted backup text', text: text }]);
   }
 
   function addImportResults(results) {
@@ -5793,19 +5822,19 @@ button.drop-zone:active { background: var(--card); }
     if (!s) return;
     results.forEach(function (r) {
       if (r.error) {
-        s.errors.push((r.name || '文件') + '：无法读取文件内容');
+        s.errors.push((r.name || 'File') + ': could not read the file');
         return;
       }
       const sig = r.name + '|' + r.text.length + '|' + r.text.slice(0, 80);
       if (s.sources.some(function (x) { return x.sig === sig; })) return;
       let parsed;
-      try { parsed = parseBackupText(r.name, r.text); } catch (e) { parsed = { error: '解析备份时出错：' + (e.message || '未知错误') }; }
+      try { parsed = parseBackupText(r.name, r.text); } catch (e) { parsed = { error: 'Could not parse backup: ' + (e.message || 'unknown error') }; }
       if (parsed.error) {
-        s.errors.push((r.name || '文件') + '：' + parsed.error);
+        s.errors.push((r.name || 'File') + ': ' + parsed.error);
         return;
       }
-      s.sources.push({ sig: sig, name: r.name || '备份', recipeCount: parsed.recipes.length, weekCount: parsed.weeks.length });
-      if (parsed.skipped) s.warnings.push((r.name || '文件') + '：已忽略 ' + parsed.skipped + ' 条无法识别的数据');
+      s.sources.push({ sig: sig, name: r.name || 'Backup', recipeCount: parsed.recipes.length, weekCount: parsed.weeks.length });
+      if (parsed.skipped) s.warnings.push((r.name || 'File') + ': skipped ' + parsed.skipped + (parsed.skipped === 1 ? ' unrecognized entry' : ' unrecognized entries'));
       s.recipes = s.recipes.concat(parsed.recipes);
       s.weeks = s.weeks.concat(parsed.weeks);
     });
@@ -5814,17 +5843,17 @@ button.drop-zone:active { background: var(--card); }
 
   function parseBackupText(name, text) {
     const t = String(text || '').replace(/^\uFEFF/, '').trim();
-    if (!t) return { error: '内容为空' };
+    if (!t) return { error: 'The content is empty' };
     let parsed;
-    try { parsed = JSON.parse(t); } catch (e) { return { error: '不是有效的 JSON 文件' }; }
+    try { parsed = JSON.parse(t); } catch (e) { return { error: 'Not a valid JSON file' }; }
     let src = null;
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
       if (Array.isArray(parsed.recipes) || Array.isArray(parsed.weeks)) src = parsed;
       else if (parsed.data && typeof parsed.data === 'object' && (Array.isArray(parsed.data.recipes) || Array.isArray(parsed.data.weeks))) src = parsed.data;
     }
-    if (!src) return { error: '这不是「周快手菜计划」的备份文件（缺少 recipes / weeks 字段）' };
+    if (!src) return { error: 'This is not a Weekly Kitchen backup file (missing recipes / weeks fields)' };
     const normalized = normalizeData(src);
-    if (!normalized.recipes.length && !normalized.weeks.length) return { error: '备份里没有可导入的食谱或周计划' };
+    if (!normalized.recipes.length && !normalized.weeks.length) return { error: 'The backup has no recipes or week plans to import' };
     return { recipes: normalized.recipes, weeks: normalized.weeks, skipped: normalized.skipped };
   }
 
@@ -5882,7 +5911,7 @@ button.drop-zone:active { background: var(--card); }
     const s = ui.importSession;
     if (!btn) return;
     btn.disabled = !s || (!s.recipes.length && !s.weeks.length);
-    btn.textContent = s && s.recipes.length + s.weeks.length > 0 ? '导入预览中的内容' : '导入';
+    btn.textContent = s && s.recipes.length + s.weeks.length > 0 ? 'Import previewed items' : 'Import';
   }
 
   function renderImportPreview() {
@@ -5897,8 +5926,8 @@ button.drop-zone:active { background: var(--card); }
       html += '<div class="import-file-list">' + s.sources.map(function (src) {
         return '<div class="import-file-row">' +
           '<span class="name">' + esc(src.name) + '</span>' +
-          '<span class="label">JSON 备份</span>' +
-          '<span class="count">' + src.recipeCount + ' 食谱 · ' + src.weekCount + ' 周期</span>' +
+          '<span class="label">JSON backup</span>' +
+          '<span class="count">' + src.recipeCount + (src.recipeCount === 1 ? ' recipe' : ' recipes') + ' · ' + src.weekCount + (src.weekCount === 1 ? ' period' : ' periods') + '</span>' +
         '</div>';
       }).join('') + '</div>';
     }
@@ -5916,42 +5945,42 @@ button.drop-zone:active { background: var(--card); }
       const curWeeks = state.weeks.length;
       let summary =
         '<div class="import-summary">' +
-          '<div class="line"><span>导入文件包含</span><strong>' + a.totalRecipes + ' 道食谱 · ' + a.totalWeeks + ' 个周期</strong></div>' +
-          (a.totalArchived ? '<div class="line"><span>其中结束日期早于今天（将归档）</span><strong>' + a.totalArchived + ' 个周期</strong></div>' : '') +
+          '<div class="line"><span>Import contains</span><strong>' + a.totalRecipes + (a.totalRecipes === 1 ? ' recipe' : ' recipes') + ' · ' + a.totalWeeks + (a.totalWeeks === 1 ? ' period' : ' periods') + '</strong></div>' +
+          (a.totalArchived ? '<div class="line"><span>Ended before today (will be archived)</span><strong>' + a.totalArchived + (a.totalArchived === 1 ? ' period' : ' periods') + '</strong></div>' : '') +
           (merge
-            ? '<div class="line"><span>食谱：新增 / 更新 / 跳过</span><strong>' + a.addRecipes + ' / ' + a.updateRecipes + ' / ' + a.skipRecipes + '</strong></div>' +
-              '<div class="line"><span>周期：新增 / 更新 / 跳过</span><strong class="accent">' + a.addWeeks + ' / ' + a.updateWeeks + ' / ' + a.skipWeeks + '</strong></div>'
-            : '<div class="line"><span>当前数据（将被清空）</span><strong>' + curRecipes + ' 道食谱 · ' + curWeeks + ' 个周期</strong></div>' +
-              '<div class="line"><span>替换后保留</span><strong class="accent">' + a.addRecipes + ' 道食谱 · ' + a.addWeeks + ' 个周期</strong></div>') +
+            ? '<div class="line"><span>Recipes: new / updated / skipped</span><strong>' + a.addRecipes + ' / ' + a.updateRecipes + ' / ' + a.skipRecipes + '</strong></div>' +
+              '<div class="line"><span>Periods: new / updated / skipped</span><strong class="accent">' + a.addWeeks + ' / ' + a.updateWeeks + ' / ' + a.skipWeeks + '</strong></div>'
+            : '<div class="line"><span>Current data (will be cleared)</span><strong>' + curRecipes + (curRecipes === 1 ? ' recipe' : ' recipes') + ' · ' + curWeeks + (curWeeks === 1 ? ' period' : ' periods') + '</strong></div>' +
+              '<div class="line"><span>Kept after replace</span><strong class="accent">' + a.addRecipes + (a.addRecipes === 1 ? ' recipe' : ' recipes') + ' · ' + a.addWeeks + (a.addWeeks === 1 ? ' period' : ' periods') + '</strong></div>') +
         '</div>';
 
       const scopeHtml =
         '<div class="import-options">' +
-          '<div class="import-options-title">导入方式</div>' +
+          '<div class="import-options-title">Import mode</div>' +
           '<label class="import-option">' +
             '<input type="radio" name="importScope" value="merge"' + (merge ? ' checked' : '') + ' onchange="onImportOptionChange()">' +
-            '<span class="opt-main"><span class="opt-label">合并到我的数据</span><span class="opt-sub">保留现有的 ' + curRecipes + ' 道食谱和 ' + curWeeks + ' 个周期，只加入导入文件里的内容。</span></span>' +
+            '<span class="opt-main"><span class="opt-label">Merge into my data</span><span class="opt-sub">Keep your current ' + curRecipes + (curRecipes === 1 ? ' recipe' : ' recipes') + ' and ' + curWeeks + (curWeeks === 1 ? ' period' : ' periods') + '; only add what is in the import.</span></span>' +
           '</label>' +
           '<label class="import-option">' +
             '<input type="radio" name="importScope" value="replace"' + (!merge ? ' checked' : '') + ' onchange="onImportOptionChange()">' +
-            '<span class="opt-main"><span class="opt-label">替换全部数据</span><span class="opt-sub">先清空当前所有食谱、周计划和归档，只保留这份备份里的内容。</span></span>' +
+            '<span class="opt-main"><span class="opt-label">Replace all data</span><span class="opt-sub">Clear all current recipes, week plans, and archives first, keeping only what is in this backup.</span></span>' +
           '</label>' +
         '</div>';
 
       const policyHtml = merge ? (
         '<div class="import-options" style="margin-top:12px;">' +
-          '<div class="import-options-title">遇到重复内容时（同 id 或同名食谱 / 相同起止日期的周期）</div>' +
+          '<div class="import-options-title">When duplicates are found (same id or recipe name / period with the same dates)</div>' +
           '<label class="import-option">' +
             '<input type="radio" name="importDupPolicy" value="skip"' + (a.policy === 'skip' ? ' checked' : '') + ' onchange="onImportOptionChange()">' +
-            '<span class="opt-main"><span class="opt-label">跳过重复项</span><span class="opt-sub">保留现有内容不动，只添加缺少的食谱和周期。</span></span>' +
+            '<span class="opt-main"><span class="opt-label">Skip duplicates</span><span class="opt-sub">Keep existing data as is and add only missing recipes and periods.</span></span>' +
           '</label>' +
           '<label class="import-option">' +
             '<input type="radio" name="importDupPolicy" value="update"' + (a.policy === 'update' ? ' checked' : '') + ' onchange="onImportOptionChange()">' +
-            '<span class="opt-main"><span class="opt-label">用导入内容更新重复项</span><span class="opt-sub">同名食谱被导入版本覆盖；相同日期的周期会替换排菜。</span></span>' +
+            '<span class="opt-main"><span class="opt-label">Update duplicates with imported data</span><span class="opt-sub">Recipes with the same name are overwritten by the imported version; periods with the same dates have their dishes replaced.</span></span>' +
           '</label>' +
           '<label class="import-option">' +
             '<input type="radio" name="importDupPolicy" value="add"' + (a.policy === 'add' ? ' checked' : '') + ' onchange="onImportOptionChange()">' +
-            '<span class="opt-main"><span class="opt-label">全部作为新项添加</span><span class="opt-sub">不比较重复，导入的食谱和周期都作为新内容保留。</span></span>' +
+            '<span class="opt-main"><span class="opt-label">Add everything as new items</span><span class="opt-sub">Skip duplicate checks; all imported recipes and periods are kept as new items.</span></span>' +
           '</label>' +
         '</div>'
       ) : '';
@@ -6139,19 +6168,19 @@ button.drop-zone:active { background: var(--card); }
       const upd = a.updateRecipes + a.updateWeeks;
       const skip = a.skipRecipes + a.skipWeeks;
       if (!add && !upd) {
-        showToast('没有需要导入的新内容，全部都是重复项', { tone: 'info' });
+        showToast('Nothing new to import; everything is a duplicate', { tone: 'info' });
         return;
       }
-      msg = '将加入 ' + a.addRecipes + ' 道食谱、' + a.addWeeks + ' 个周期' +
-        (upd ? '，更新 ' + a.updateRecipes + ' 道食谱、' + a.updateWeeks + ' 个周期' : '') +
-        (skip ? '，跳过 ' + skip + ' 项重复内容' : '') + '。';
+      msg = 'This will add ' + a.addRecipes + (a.addRecipes === 1 ? ' recipe' : ' recipes') + ' and ' + a.addWeeks + (a.addWeeks === 1 ? ' period' : ' periods') +
+        (upd ? ', update ' + a.updateRecipes + (a.updateRecipes === 1 ? ' recipe' : ' recipes') + ' and ' + a.updateWeeks + (a.updateWeeks === 1 ? ' period' : ' periods') : '') +
+        (skip ? ', and skip ' + skip + (skip === 1 ? ' duplicate item' : ' duplicate items') : '') + '.';
     } else {
-      msg = '当前的 ' + state.recipes.length + ' 道食谱、' + state.weeks.length + ' 个周期（含归档）会被清空，并替换为导入的 ' + a.totalRecipes + ' 道食谱、' + a.totalWeeks + ' 个周期。此操作不可撤销，建议先导出当前备份。';
+      msg = 'Your current ' + state.recipes.length + (state.recipes.length === 1 ? ' recipe' : ' recipes') + ' and ' + state.weeks.length + (state.weeks.length === 1 ? ' period' : ' periods') + ' (including archived) will be cleared and replaced with ' + a.totalRecipes + (a.totalRecipes === 1 ? ' recipe' : ' recipes') + ' and ' + a.totalWeeks + (a.totalWeeks === 1 ? ' period' : ' periods') + ' from the backup. This cannot be undone, so export a backup first.';
     }
     const ok = await confirmDialog({
-      title: merge ? '导入这份备份？' : '替换全部数据？',
+      title: merge ? 'Import this backup?' : 'Replace all data?',
       message: msg,
-      confirmLabel: merge ? '确认导入' : '替换并导入',
+      confirmLabel: merge ? 'Confirm import' : 'Replace and import',
       danger: !merge
     });
     if (!ok) return;
@@ -6166,10 +6195,10 @@ button.drop-zone:active { background: var(--card); }
     navigate(wantedView);
 
     const parts = [];
-    if (res.addedRecipes || res.updatedRecipes) parts.push('食谱 +' + res.addedRecipes + (res.updatedRecipes ? ' / 更新 ' + res.updatedRecipes : ''));
-    if (res.addedWeeks || res.updatedWeeks) parts.push('周期 +' + res.addedWeeks + (res.updatedWeeks ? ' / 更新 ' + res.updatedWeeks : ''));
+    if (res.addedRecipes || res.updatedRecipes) parts.push('Recipes +' + res.addedRecipes + (res.updatedRecipes ? ' / updated ' + res.updatedRecipes : ''));
+    if (res.addedWeeks || res.updatedWeeks) parts.push('Periods +' + res.addedWeeks + (res.updatedWeeks ? ' / updated ' + res.updatedWeeks : ''));
     const skipped = res.skippedRecipes + res.skippedWeeks;
-    showToast('导入完成：' + (parts.join('，') || '没有新增内容') + (skipped ? '，跳过 ' + skipped + ' 项重复' : ''), { tone: 'success', duration: 5000 });
+    showToast('Import complete: ' + (parts.join(', ') || 'nothing new') + (skipped ? '; skipped ' + skipped + ' duplicate ' + (skipped === 1 ? 'item' : 'items') : ''), { tone: 'success', duration: 5000 });
   }
 
   /* ===== js/plan.js ===== */
@@ -6179,7 +6208,7 @@ button.drop-zone:active { background: var(--card); }
 
   function recipeGlyphChar(name) {
     const chars = Array.from(String(name || '').trim());
-    if (!chars.length) return '菜';
+    if (!chars.length) return 'D';
     const ch = chars[0];
     return /[a-z]/.test(ch) ? ch.toUpperCase() : ch;
   }
@@ -6202,18 +6231,19 @@ button.drop-zone:active { background: var(--card); }
 
   function weekStatusHint(start, end, archiveOnly) {
     const today = todayISO();
-    if (archiveOnly) return '会补录进归档时间轴，保存后可以直接添加或修改菜品。';
-    if (end < today) return '结束日期早于今天，保存后会直接进入归档时间轴。';
+    if (archiveOnly) return 'Backfilled into the Archive Timeline; you can add or edit dishes right after saving.';
+    if (end < today) return 'Ends before today, so after saving it goes straight to the Archive Timeline.';
     const monday = startOfWeekISO(today, 1);
     const sunday = addDaysISO(monday, 6);
-    if (start === monday && end === sunday) return '正好是本周（周一至周日），会作为「本周」显示在计划页。';
-    if (start <= today && today <= end) return '今天包含在这个周期里，会显示在本周计划中。';
-    return '这是未来周期，会显示在本周计划里，结束日期一过自动归档。';
+    if (start === monday && end === sunday) return 'This is the current week (Mon–Sun); it will show as "This wk" on the Plan page.';
+    if (start <= today && today <= end) return 'Today is inside this period; it will show in your Week Plan.';
+    return 'A future period; it will show in your Week Plan and archive automatically once the end date passes.';
   }
 
   function dayCountLabel(start, end) {
     if (!isValidISO(start) || !isValidISO(end) || start > end) return '';
-    return '共 ' + (daysBetweenISO(start, end) + 1) + ' 天';
+    const n = daysBetweenISO(start, end) + 1;
+    return n + (n === 1 ? ' day' : ' days');
   }
 
   /* ============================================================
@@ -6229,27 +6259,27 @@ button.drop-zone:active { background: var(--card); }
     const rid = escAttr(row.id);
     const did = escAttr(dish.id);
     const nameAttr = escAttr(name);
-    const posLabel = '第 ' + (rowIndex + 1) + ' 组第 ' + (slot + 1) + ' 道菜';
+    const posLabel = 'Group ' + (rowIndex + 1) + ', dish ' + (slot + 1);
 
     let html = '<div class="dish-chip' + (editable ? '' : ' readonly') + linkedTone + '"' +
       ' data-dish-id="' + did + '" data-week-id="' + wid + '" data-row-id="' + rid + '" data-slot="' + slot + '">';
 
     if (editable) {
       html += '<button type="button" class="dish-handle" data-drag-dish="1"' +
-        ' aria-label="拖动「' + nameAttr + '」换位；聚焦后可用方向键移动"' +
-        ' title="拖动换位 · 方向键也可移动">' + icon('grip') + '</button>';
+        ' aria-label="Drag to reorder ' + nameAttr + '; arrow keys move it when focused"' +
+        ' title="Drag to reorder · arrow keys work too">' + icon('grip') + '</button>';
     }
 
     html += '<span class="dish-dot' + (linked ? '' : ' custom') + '" aria-hidden="true"></span>';
     html += '<button type="button" class="dish-name' + (linked ? '' : ' custom') + '"' +
       ' onclick="openDishFromPlan(\'' + wid + '\',\'' + rid + '\',' + slot + ')"' +
-      ' aria-label="' + escAttr((linked ? '查看「' + nameAttr + '」的食谱' : '为「' + nameAttr + '」创建食谱') + '，' + posLabel) + '"' +
-      ' title="' + (linked ? '查看「' + nameAttr + '」的食谱' : '为「' + nameAttr + '」创建食谱') + '">' +
+      ' aria-label="' + escAttr((linked ? 'View recipe for \'' + nameAttr + '\'' : 'Create a recipe for \'' + nameAttr + '\'') + ', ' + posLabel) + '"' +
+      ' title="' + (linked ? 'View recipe for \'' + nameAttr + '\'' : 'Create a recipe for \'' + nameAttr + '\'') + '">' +
       esc(name) + '</button>';
 
     if (editable) {
       html += '<button type="button" class="dish-remove" onclick="removeDish(\'' + wid + '\',\'' + rid + '\',' + slot + ')"' +
-        ' aria-label="把「' + nameAttr + '」从' + posLabel + '移出" title="移出这一组">' + icon('x') + '</button>';
+        ' aria-label="Remove \'' + nameAttr + '\' from ' + posLabel + '" title="Remove from this group">' + icon('x') + '</button>';
     }
 
     html += '</div>';
@@ -6261,8 +6291,8 @@ button.drop-zone:active { background: var(--card); }
     const rid = escAttr(row.id);
     return '<div class="slot add-slot" data-add-slot="1" data-week-id="' + wid + '" data-row-id="' + rid + '">' +
       '<button type="button" class="slot-add" onclick="openPicker(\'' + wid + '\',\'' + rid + '\')"' +
-        ' aria-label="为第 ' + (rowIndex + 1) + ' 组添加一道菜" title="添加一道菜到这一组">' +
-        icon('plus') + '<span>加菜</span></button>' +
+        ' aria-label="Add a dish to Group ' + (rowIndex + 1) + '" title="Add a dish to this group">' +
+        icon('plus') + '<span>Add dish</span></button>' +
     '</div>';
   }
 
@@ -6289,7 +6319,7 @@ button.drop-zone:active { background: var(--card); }
     const rid = escAttr(row.id);
     const no = pad2(rowIndex + 1);
     const checked = isRowChecked(week, row);
-    const checkLabel = '第 ' + (rowIndex + 1) + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选');
+    const checkLabel = 'Group ' + (rowIndex + 1) + ', ' + (checked ? 'checked, click to uncheck' : 'unchecked, click to check');
     const rows = Array.isArray(week.rows) ? week.rows : [];
     const isFirst = rowIndex === 0;
     const isLast = rowIndex === rows.length - 1;
@@ -6301,9 +6331,9 @@ button.drop-zone:active { background: var(--card); }
       html += '<div class="row-index" aria-hidden="true"><span class="row-no">' + no + '</span></div>';
     } else {
       html += '<button type="button" class="row-handle" data-drag-row="1" data-week-id="' + wid + '" data-row-id="' + rid + '"' +
-        ' aria-label="第 ' + (rowIndex + 1) + ' 组，拖动或按上下方向键调整顺序" title="拖动排序 · 聚焦后按 ↑ ↓ 移动">' +
+        ' aria-label="Group ' + (rowIndex + 1) + ', drag or press Up/Down arrow keys to reorder" title="Drag to reorder · focus and press ↑ ↓ to move">' +
         icon('grip') + '<span class="row-no">' + no + '</span></button>' +
-        '<div class="row-edit-label" aria-hidden="true">第 ' + (rowIndex + 1) + ' 组</div>';
+        '<div class="row-edit-label" aria-hidden="true">Group ' + (rowIndex + 1) + '</div>';
     }
 
     const dishes = Array.isArray(row.dishes) ? row.dishes : [];
@@ -6314,23 +6344,23 @@ button.drop-zone:active { background: var(--card); }
     if (!readonly) {
       slotsHtml += addSlotHtml(week, row, rowIndex);
     } else if (!slotsHtml) {
-      slotsHtml += '<div class="slot-empty-ro">还没有菜</div>';
+      slotsHtml += '<div class="slot-empty-ro">No dishes yet</div>';
     }
     html += '<div class="row-slots' + (slotsHtml && (!dishes.length) ? ' is-empty' : '') + '">' + slotsHtml + '</div>';
 
     html += '<div class="row-actions">';
     // 勾选是日常高频操作：无论展示模式还是编辑模式，都可以直接点击切换
     html += '<button type="button" class="row-check' + (checked ? ' checked' : '') + '" role="checkbox" aria-checked="' + (checked ? 'true' : 'false') + '"' +
-      ' aria-label="' + checkLabel + '" title="' + (checked ? '取消勾选这一组' : '勾选这一组（已做）') + '" data-row-index="' + rowIndex + '"' +
+      ' aria-label="' + checkLabel + '" title="' + (checked ? 'Uncheck this group' : 'Check this group (done)') + '" data-row-index="' + rowIndex + '"' +
       ' onclick="toggleRowChecked(\'' + wid + '\',\'' + rid + '\')"><span class="row-check-circle">' + icon('check') + '</span></button>';
     if (!readonly) {
       // 手机端的上下移动按钮（桌面端隐藏，仍可用拖动 / 方向键）
       html += '<button type="button" class="row-move row-up" onclick="moveRowBy(\'' + wid + '\',\'' + rid + '\',-1)"' +
-        ' aria-label="第 ' + (rowIndex + 1) + ' 组上移" title="上移这一组"' + (isFirst ? ' disabled' : '') + '>' + icon('arrowUp') + '</button>' +
+        ' aria-label="Move Group ' + (rowIndex + 1) + ' up" title="Move this group up"' + (isFirst ? ' disabled' : '') + '>' + icon('arrowUp') + '</button>' +
         '<button type="button" class="row-move row-down" onclick="moveRowBy(\'' + wid + '\',\'' + rid + '\',1)"' +
-        ' aria-label="第 ' + (rowIndex + 1) + ' 组下移" title="下移这一组"' + (isLast ? ' disabled' : '') + '>' + icon('arrowDown') + '</button>' +
+        ' aria-label="Move Group ' + (rowIndex + 1) + ' down" title="Move this group down"' + (isLast ? ' disabled' : '') + '>' + icon('arrowDown') + '</button>' +
         '<button type="button" class="row-del" onclick="removeRow(\'' + wid + '\',\'' + rid + '\')"' +
-        ' aria-label="删除第 ' + (rowIndex + 1) + ' 组" title="删除这一组">' + icon('trash') + '</button>';
+        ' aria-label="Delete group ' + (rowIndex + 1) + '" title="Delete this group">' + icon('trash') + '</button>';
     }
     html += '</div>';
 
@@ -6349,8 +6379,8 @@ button.drop-zone:active { background: var(--card); }
           const idx = Number(btn.dataset.rowIndex) + 1;
           btn.classList.toggle('checked', checked);
           btn.setAttribute('aria-checked', checked ? 'true' : 'false');
-          btn.setAttribute('aria-label', '第 ' + idx + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选'));
-          btn.title = checked ? '取消勾选这一组' : '勾选这一组（已做）';
+          btn.setAttribute('aria-label', 'Group ' + idx + ', ' + (checked ? 'checked, click to uncheck' : 'unchecked, click to check'));
+          btn.title = checked ? 'Uncheck this group' : 'Check this group (done)';
         }
       }
       if (rowEl.classList.contains('checked')) weekCheckedCount++;
@@ -6376,7 +6406,7 @@ button.drop-zone:active { background: var(--card); }
         sub.appendChild(done);
       }
       const text = $('.week-done-text', done);
-      if (text) text.textContent = '已做 ' + weekCheckedCount + ' 组';
+      if (text) text.textContent = weekCheckedCount + ' done';
     } else {
       if (done) done.remove();
       if (sep) sep.remove();
@@ -6404,7 +6434,7 @@ button.drop-zone:active { background: var(--card); }
     const archived = isArchivedWeek(week);
     const editing = !readonly;
     const rows = Array.isArray(week.rows) ? week.rows : [];
-    const badge = archived ? { text: '已归档', cls: 'archived' } : weekBadgeInfo(week);
+    const badge = archived ? { text: 'Archived', cls: 'archived' } : weekBadgeInfo(week);
     const count = weekDishCount(week);
     const checkedCount = rows.filter(function (r) { return isRowChecked(week, r); }).length;
     const wid = escAttr(week.id);
@@ -6416,40 +6446,42 @@ button.drop-zone:active { background: var(--card); }
     if (editing) cls.push('is-editing');
     if (hasEditDock) cls.push('has-edit-dock');
 
-    let html = '<article class="' + cls.join(' ') + '" data-week-card="' + wid + '" aria-label="' + escAttr(rangeLabel(week)) + (archived ? ' 归档记录' : ' 周计划') + '">';
+    let html = '<article class="' + cls.join(' ') + '" data-week-card="' + wid + '" aria-label="' + escAttr(rangeLabel(week)) + (archived ? ' archive entry' : ' week plan') + '">';
 
     html += '<div class="week-head">' +
       '<div class="week-title-wrap">' +
         '<div class="week-kicker">' +
           '<span>' + (archived ? 'Archive' : 'Weekly Plan') + '</span><span class="wk-sep">/</span><span class="wk-year">' + esc(weekYearLabel(week)) + '</span>' +
           '<span class="week-badge ' + badge.cls + '">' + esc(badge.text) + '</span>' +
-          (editing ? '<span class="week-badge editing">编辑中</span>' : '') +
+          (editing ? '<span class="week-badge editing">Editing</span>' : '') +
         '</div>' +
         '<h2 class="week-range">' + esc(rangeLabel(week)) + '</h2>' +
         '<div class="week-sub">' +
-          '<span class="week-count">共 <b>' + count + '</b> 道菜</span>' +
-          (rows.length ? '<span class="week-sub-sep" aria-hidden="true">·</span><span class="week-group-count">' + rows.length + ' 组</span>' : '') +
-          (checkedCount ? '<span class="week-sub-sep week-done-sep" aria-hidden="true">·</span><span class="week-done-count">' + icon('check') + '<span class="week-done-text">已做 ' + checkedCount + ' 组</span></span>' : '') +
+          '<span class="week-count"><b>' + count + '</b>' + (count === 1 ? ' dish' : ' dishes') + '</span>' +
+          (rows.length ? '<span class="week-sub-sep" aria-hidden="true">·</span><span class="week-group-count">' + rows.length + (rows.length === 1 ? ' group' : ' groups') + '</span>' : '') +
+          (checkedCount ? '<span class="week-sub-sep week-done-sep" aria-hidden="true">·</span><span class="week-done-count">' + icon('check') + '<span class="week-done-text">' + checkedCount + ' done</span></span>' : '') +
         '</div>' +
       '</div>' +
       '<div class="week-tools">';
 
     if (readonly) {
       if (archived) {
-        html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="编辑这条归档记录" aria-label="编辑这条归档记录">' + icon('edit') + '编辑</button>' +
-          '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>';
+        // html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="编辑这条归档记录" aria-label="编辑这条归档记录">' + icon('edit') + '编辑</button>' +
+        html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="Edit this archive entry" aria-label="Edit this archive entry">' + icon('edit') + '</button>' +
+          '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="Delete this archive entry" aria-label="Delete this archive entry">' + icon('trash') + '</button>';
       } else {
-        html += '<button type="button" class="btn btn-secondary btn-sm week-edit-btn" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '编辑</button>' +
-          '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这个周期" aria-label="删除这个周期">' + icon('trash') + '</button>';
+        // html += '<button type="button" class="btn btn-secondary btn-sm week-edit-btn" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '编辑</button>' +
+        html += '<button type="button" class="btn btn-secondary btn-sm week-edit-btn" onclick="startPlanEdit(\'' + wid + '\')" title="Edit this period" aria-label="Edit this period">' + icon('edit') + '</button>' +
+          '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="Delete this period" aria-label="Delete this period">' + icon('trash') + '</button>';
       }
     } else if (archived) {
-      html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="修改归档日期" aria-label="修改这条归档记录的日期">' + icon('calendarDays') + '</button>' +
-        '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="finishArchiveEdit()" title="完成编辑" aria-label="完成编辑这条归档记录">' + icon('check') + '完成</button>';
+      html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="Edit archive dates" aria-label="Edit dates for this archive entry">' + icon('calendarDays') + '</button>' +
+        '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="Delete this archive entry" aria-label="Delete this archive entry">' + icon('trash') + '</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" onclick="finishArchiveEdit()" title="Finish editing" aria-label="Finish editing this archive entry">' + icon('check') + 'Done</button>';
     } else {
-      html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="修改周期日期" aria-label="修改这个周期的日期">' + icon('calendarDays') + '</button>' +
-        '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这个周期" aria-label="删除这个周期">' + icon('trash') + '</button>' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="finishPlanEdit()" title="完成编辑" aria-label="完成编辑这个周期">' + icon('check') + '完成</button>';
+      html += '<button type="button" class="icon-btn" onclick="openWeekDateModal(\'edit\',\'' + wid + '\')" title="Edit period dates" aria-label="Edit dates for this period">' + icon('calendarDays') + '</button>' +
+        '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="Delete this period" aria-label="Delete this period">' + icon('trash') + '</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" onclick="finishPlanEdit()" title="Finish editing" aria-label="Finish editing this period">' + icon('check') + 'Done</button>';
     }
 
     html += '</div></div>';
@@ -6462,11 +6494,11 @@ button.drop-zone:active { background: var(--card); }
     } else {
       html += '<div class="week-empty-rows">' + icon('utensils') + '<div><b>' +
         (archived
-          ? (readonly ? '这条归档记录还没有排菜' : '这条归档记录还没有分组')
-          : (readonly ? '这个周期还没有排菜' : '这个周期还没有分组')) + '</b><br>' +
+          ? (readonly ? 'No dishes in this archive entry yet' : 'No groups in this archive entry yet')
+          : (readonly ? 'No dishes planned for this period yet' : 'No groups in this period yet')) + '</b><br>' +
         (archived
-          ? (readonly ? '点「编辑」可以补录或修改菜品，也可以复用到新周期。' : '点下方「添加一组」，把当时吃的菜补录进来。')
-          : (readonly ? '点「编辑」可以开始添加分组和菜品，也可以复制为下一周期。' : '每一组可以放多道菜，点下方按钮开始排菜。')) +
+          ? (readonly ? 'Click Edit to backfill or edit dishes, or reuse this in a new period.' : 'Tap Add group below to backfill what you ate.')
+          : (readonly ? 'Click Edit to add groups and dishes, or copy this to next week.' : 'Each group can hold several dishes; tap the button below to start planning.')) +
         '</div></div>';
     }
     html += '</div>';
@@ -6475,25 +6507,25 @@ button.drop-zone:active { background: var(--card); }
       html += '<div class="week-body week-foot-wrap">' +
         '<div class="week-foot">' +
           (archived
-            ? '<span class="drag-hint">' + icon('archive') + '归档记录 · 可补录、编辑、删除或复用到新周期</span>' +
-              '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + '复用到新周期</button>'
-            : '<span class="drag-hint">' + icon('check') + '点右侧圆圈标记已做，点菜名看食谱；右上角「编辑」可调整本周安排</span>' +
-              '<button type="button" class="add-row-btn" onclick="duplicateWeek(\'' + wid + '\')" title="复制这个周期为下一周期">' + icon('clipboard') + '复制为下一周期</button>') +
+            ? '<span class="drag-hint">' + icon('archive') + 'Archive entry · backfill, edit, delete, or reuse in a new period</span>' +
+              '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + 'Reuse in new period</button>'
+            : '<span class="drag-hint">' + icon('check') + 'Tap the circle to mark done, tap a dish for its recipe; Edit at top right adjusts the plan</span>' +
+              '<button type="button" class="add-row-btn" onclick="duplicateWeek(\'' + wid + '\')" title="Copy this period to next week">' + icon('clipboard') + 'Copy to next week</button>') +
         '</div></div>';
     } else {
       html += '<div class="week-body week-foot-wrap">' +
         '<div class="week-foot">' +
-          '<button type="button" class="add-row-btn" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
-          '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点「完成」</span>' +
+          '<button type="button" class="add-row-btn" onclick="addRow(\'' + wid + '\')">' + icon('plus') + 'Add group</button>' +
+          '<span class="drag-hint">' + icon('grip') + 'Changes save automatically · tap Done when finished</span>' +
         '</div></div>';
       if (hasEditDock) {
         // 手机端编辑时固定在底部导航上方，随手加组、随时完成
-        html += '<div class="plan-edit-dock" role="region" aria-label="编辑操作栏">' +
+        html += '<div class="plan-edit-dock" role="region" aria-label="Edit actions bar">' +
           '<div class="plan-edit-dock-inner">' +
-            '<span class="plan-edit-dock-note">' + icon('check') + '修改自动保存</span>' +
+            '<span class="plan-edit-dock-note" title="Changes save automatically">' + icon('check') + 'Auto-save</span>' +
             '<div class="plan-edit-dock-actions">' +
-              '<button type="button" class="btn btn-secondary" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
-              '<button type="button" class="btn btn-primary" onclick="finishPlanEdit()">' + icon('check') + '完成</button>' +
+              '<button type="button" class="btn btn-secondary" onclick="addRow(\'' + wid + '\')">' + icon('plus') + 'Add group</button>' +
+              '<button type="button" class="btn btn-primary" onclick="finishPlanEdit()">' + icon('check') + 'Done</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -6515,16 +6547,16 @@ button.drop-zone:active { background: var(--card); }
     const editingId = ui.planEditId;
     const archivedCount = archivedWeeks().length;
 
-    let html = '<section aria-label="本周计划">' +
+    let html = '<section aria-label="Week Plan">' +
       '<div class="page-hero plan-hero">' +
         '<div class="page-hero-main">' +
-          '<div class="eyebrow">Weekly Kitchen · 每周灵活配菜</div>' +
-          '<p class="page-lead plan-lead">按组排好一周晚餐，做好一组就勾一下；周期结束会自动收进归档。</p>' +
+          '<div class="eyebrow">Weekly Kitchen · Flexible weekly meal planning</div>' +
+          '<p class="page-lead plan-lead">Plan a week of dinners in groups and check each off when done; ended periods are archived automatically.</p>' +
         '</div>' +
-        '<div class="hero-stamp" aria-hidden="true"><span>好好<br>吃饭</span></div>' +
+        '<div class="hero-stamp" aria-hidden="true"><span>Eat<br>well</span></div>' +
         '<div class="hero-actions">' +
-          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + '新建周期</button>' +
-          '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴食谱</button>' +
+          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + 'New period</button>' +
+          '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + 'Paste recipe</button>' +
         '</div>' +
       '</div>';
 
@@ -6535,11 +6567,11 @@ button.drop-zone:active { background: var(--card); }
     } else {
       html += '<div class="empty-state">' +
         '<div class="empty-ic">' + icon('calendarDays') + '</div>' +
-        '<h3>还没有进行中的周计划</h3>' +
-        '<p>新建一个周期，自由选择起止日期，然后把想吃的菜排成一组（组内菜数不限）。以前结束的周期会自动归档，随时可以回来翻看。</p>' +
+        '<h3>No active week plans yet</h3>' +
+        '<p>Create a period, choose any start and end dates, then group the dishes you want (any number per group). Ended periods are archived automatically so you can look back anytime.</p>' +
         '<div class="empty-actions">' +
-          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add\')">' + icon('plus') + '新建周期</button>' +
-          '<a class="btn btn-secondary" href="#/recipes">' + icon('book') + '去食谱库看看</a>' +
+          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add\')">' + icon('plus') + 'New period</button>' +
+          '<a class="btn btn-secondary" href="#/recipes">' + icon('book') + 'Browse Recipes</a>' +
         '</div>' +
       '</div>';
     }
@@ -6548,15 +6580,15 @@ button.drop-zone:active { background: var(--card); }
       html += '<div class="archive-callout">' +
         '<div class="archive-callout-main">' +
           '<span class="archive-callout-ic">' + icon('archive') + '</span>' +
-          '<div><h3>归档时间轴</h3><p>已经有 ' + archivedCount + ' 个周期归档。可以随时翻看、编辑、删除或复用到新周期。</p></div>' +
+          '<div><h3>Archive Timeline</h3><p>Archived periods: ' + archivedCount + '. View, edit, delete, or reuse them in a new period anytime.</p></div>' +
         '</div>' +
-        '<a class="btn btn-secondary" href="#/archive">查看归档（' + archivedCount + '）' + icon('arrowRight') + '</a>' +
+        '<a class="btn btn-secondary" href="#/archive">View Archive (' + archivedCount + ')' + icon('arrowRight') + '</a>' +
       '</div>';
     }
 
     html += '<p class="local-note">' + icon('lock') +
-      '<span>数据只保存在这台设备的浏览器里，不会上传。换设备或清理浏览器前，记得先导出备份。</span>' +
-      '<button type="button" class="text-link" onclick="exportData()">导出备份</button>' +
+      '<span>Your data stays in this browser on this device and is never uploaded. Before switching devices or clearing browser data, export a backup.</span>' +
+      '<button type="button" class="text-link" onclick="exportData()">Export backup</button>' +
     '</p>';
 
     html += '</section>';
@@ -6576,28 +6608,28 @@ button.drop-zone:active { background: var(--card); }
 
     let html = '<section aria-labelledby="archiveTitle">' +
       '<div class="detail-topbar">' +
-        '<a class="back-link" href="#/plan">' + icon('arrowLeft') + '返回本周计划</a>' +
+        '<a class="back-link" href="#/plan">' + icon('arrowLeft') + 'Back to Week Plan</a>' +
         '<div class="detail-actions">' +
-          '<button type="button" class="btn btn-primary btn-sm" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + '补录归档</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + '新建周期</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + 'Backfill</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" onclick="openWeekDateModal(\'add\')">' + icon('calendarDays') + 'New period</button>' +
         '</div>' +
       '</div>' +
       '<div class="page-hero">' +
         '<div class="page-hero-main">' +
-          '<div class="eyebrow">Archive · 归档时间轴</div>' +
+          '<div class="eyebrow">Archive · Archive Timeline</div>' +
           // '<h1 class="page-title" id="archiveTitle">归档<span class="title-mark">时间轴</span></h1>' +
-          '<p class="page-lead">周期结束日期早于今天，就会自动从计划页收进这里。</p>' +
+          '<p class="page-lead">When a period ends before today, it moves here from the Plan page automatically.</p>' +
         '</div>' +
       '</div>';
 
     if (!weeks.length) {
       html += '<div class="empty-state">' +
         '<div class="empty-ic">' + icon('archive') + '</div>' +
-        '<h3>归档时间轴还是空的</h3>' +
-        '<p>等一个周期结束（结束日期早于今天），它会自动出现在这里。<br>也可以直接补录一条过去的记录，把当时吃过的菜留存下来。</p>' +
+        '<h3>Your Archive Timeline is empty</h3>' +
+        '<p>Once a period ends (end date before today), it will show up here automatically.<br>You can also backfill a past entry to save what you ate back then.</p>' +
         '<div class="empty-actions">' +
-          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + '补录归档记录</button>' +
-          '<a class="btn btn-secondary" href="#/plan">' + icon('calendarDays') + '回到本周计划</a>' +
+          '<button type="button" class="btn btn-primary" onclick="openWeekDateModal(\'add-archive\')">' + icon('plus') + 'Backfill archive entry</button>' +
+          '<a class="btn btn-secondary" href="#/plan">' + icon('calendarDays') + 'Back to Week Plan</a>' +
         '</div>' +
       '</div>';
     } else {
@@ -6610,14 +6642,14 @@ button.drop-zone:active { background: var(--card); }
       });
 
       html += '<div class="archive-summary">' +
-        '<span class="pill herb">' + icon('archive') + '共 ' + weeks.length + ' 个归档周期</span>' +
-        '<span class="pill">' + icon('utensils') + totalDishes + ' 道菜被留存</span>' +
+        '<span class="pill herb">' + icon('archive') + weeks.length + (weeks.length === 1 ? ' archived period' : ' archived periods') + '</span>' +
+        '<span class="pill">' + icon('utensils') + totalDishes + (totalDishes === 1 ? ' dish saved' : ' dishes saved') + '</span>' +
         // '<span class="pill outline">可补录、编辑或删除归档记录</span>' +
       '</div>';
 
       html += '<div class="timeline">';
       groups.forEach(function (g) {
-        html += '<div class="tl-year">' + esc(g.year) + '<span>· ' + g.weeks.length + ' 个周期</span></div>';
+        html += '<div class="tl-year">' + esc(g.year) + '<span>· ' + g.weeks.length + (g.weeks.length === 1 ? ' period' : ' periods') + '</span></div>';
         g.weeks.forEach(function (w) {
           html += '<div class="tl-item" id="archive-item-' + escAttr(w.id) + '">' +
             weekCardHtml(w, { readonly: editingId !== w.id, focus: focusId === w.id }) +
@@ -6627,7 +6659,7 @@ button.drop-zone:active { background: var(--card); }
       html += '</div>';
     }
 
-    html += '<p class="local-note">' + icon('info') + '<span>归档会按周期日期自动生成，也可以手动补录、编辑或删除。补录时结束日期需要早于今天；需要安排本周或未来，请用「新建周期」。</span></p>';
+    html += '<p class="local-note">' + icon('info') + '<span>Archive entries are generated automatically from period dates, and you can also backfill, edit, or delete them manually. When backfilling, the end date must be before today; to plan this week or the future, use New period.</span></p>';
     html += '</section>';
     return html;
   }
@@ -6644,14 +6676,14 @@ button.drop-zone:active { background: var(--card); }
 
   function validateWeekDraft() {
     const d = ui.dateModal;
-    if (!d) return { ok: false, msg: '请选择日期' };
-    if (!isValidISO(d.start) || !isValidISO(d.end)) return { ok: false, msg: '请选择完整的开始日期和结束日期' };
-    if (d.start > d.end) return { ok: false, msg: '结束日期不能早于开始日期' };
+    if (!d) return { ok: false, msg: 'Please select dates' };
+    if (!isValidISO(d.start) || !isValidISO(d.end)) return { ok: false, msg: 'Please select both a start date and an end date' };
+    if (d.start > d.end) return { ok: false, msg: 'End date cannot be earlier than start date' };
     if (d.mode === 'add-archive' && d.end >= todayISO()) {
-      return { ok: false, msg: '归档记录的结束日期需要早于今天；安排本周或未来请用「新建周期」' };
+      return { ok: false, msg: 'Archive entries must end before today; to plan this week or the future, use New period' };
     }
     const dup = state.weeks.find(function (w) { return w.id !== d.weekId && w.start === d.start && w.end === d.end; });
-    if (dup) return { ok: false, msg: '已有相同日期的周期「' + rangeLabel(dup) + '」，换个日期吧' };
+    if (dup) return { ok: false, msg: 'A period already exists for ' + rangeLabel(dup) + '. Pick different dates.' };
     return { ok: true, msg: '' };
   }
 
@@ -6659,7 +6691,7 @@ button.drop-zone:active { background: var(--card); }
     let week = null;
     if (mode === 'edit' && weekId) week = getWeek(weekId);
     if (mode === 'edit' && !week) {
-      showToast('这条归档记录已经不存在了', { tone: 'error' });
+      showToast('This archive entry no longer exists', { tone: 'error' });
       return;
     }
     const isAddArchive = mode === 'add-archive';
@@ -6700,9 +6732,9 @@ button.drop-zone:active { background: var(--card); }
     const isAddArchive = d.mode === 'add-archive';
     const status = weekStatusHint(d.start, d.end, isAddArchive);
     const archived = d.end < todayISO();
-    const badge = isAddArchive ? '补录归档' : (archived ? '将归档' : (d.start <= todayISO() ? '进行中' : '未来周期'));
+    const badge = isAddArchive ? 'Backfill' : (archived ? 'Will archive' : (d.start <= todayISO() ? 'Ongoing' : 'Future period'));
     return icon(archived ? 'archive' : 'calendar') +
-      '<span><b>' + esc(dayCountLabel(d.start, d.end)) + ' · ' + badge + '</b>，' + esc(status) + '</span>';
+      '<span><b>' + esc(dayCountLabel(d.start, d.end)) + ' · ' + badge + '</b>, ' + esc(status) + '</span>';
   }
 
   function renderDateModal() {
@@ -6715,23 +6747,23 @@ button.drop-zone:active { background: var(--card); }
     const today = todayISO();
     const monday = startOfWeekISO(today, 1);
     const presets = isAddArchive ? [
-      { key: 'last', label: '上周一~周日', start: addDaysISO(monday, -7) },
-      { key: 'prev2', label: '上上周一~周日', start: addDaysISO(monday, -14) },
-      { key: 'prev4', label: '四周前的一周', start: addDaysISO(monday, -28) }
+      { key: 'last', label: 'Last wk (Mon–Sun)', start: addDaysISO(monday, -7) },
+      { key: 'prev2', label: '2 wks ago (Mon–Sun)', start: addDaysISO(monday, -14) },
+      { key: 'prev4', label: '4 wks ago (Mon–Sun)', start: addDaysISO(monday, -28) }
     ] : [
-      { key: 'this', label: '本周一~周日', start: monday },
-      { key: 'next', label: '下周一~周日', start: addDaysISO(monday, 7) },
-      { key: 'rolling', label: '今天起 7 天', start: today }
+      { key: 'this', label: 'This wk (Mon–Sun)', start: monday },
+      { key: 'next', label: 'Next wk (Mon–Sun)', start: addDaysISO(monday, 7) },
+      { key: 'rolling', label: 'Next 7 days', start: today }
     ];
     const kicker = isEdit ? 'Edit Period' : (isAddArchive ? 'Backfill Archive' : 'New Period');
-    const title = isEdit ? '修改周期日期' : (isAddArchive ? '补录一条归档记录' : '新建一个周期');
+    const title = isEdit ? 'Edit period dates' : (isAddArchive ? 'Backfill an archive entry' : 'New period');
     const sub = isAddArchive
-      ? '选择过去的一个周期补录进归档时间轴；保存后会自动进入编辑状态，可以继续添加当时的菜品。'
-      : '标题会自动显示为「xx月xx日~xx月xx日」，起止日期都可以自由选择。';
+      ? 'Pick a past period to add to the Archive Timeline; after saving you will be in edit mode and can add the dishes you had.'
+      : 'Choose any start and end dates.';
     const note = isAddArchive
-      ? '补录的记录只出现在归档时间轴，结束日期必须早于今天。保存后可以直接添加分组和菜品。'
-      : '结束日期早于今天时，这个周期保存后会直接归档，不出现在计划页。区块标题固定为「xx月xx日~xx月xx日」，跨年也没问题。';
-    const saveLabel = isEdit ? '保存日期' : (isAddArchive ? '补录归档' : '创建周期');
+      ? 'Backfilled entries only appear in the Archive Timeline, and the end date must be before today. After saving you can add groups and dishes right away.'
+      : 'If the end date is before today, this period goes straight to the Archive after saving and will not appear on the Plan page.';
+    const saveLabel = isEdit ? 'Save dates' : (isAddArchive ? 'Backfill' : 'Create period');
 
     root.innerHTML =
       '<div class="modal-overlay" onclick="if(event.target===this) closeModal()">' +
@@ -6742,23 +6774,23 @@ button.drop-zone:active { background: var(--card); }
               '<h3 class="modal-title" id="dateModalTitle">' + title + '</h3>' +
               '<p class="modal-sub">' + sub + '</p>' +
             '</div>' +
-            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭">' + icon('x') + '</button>' +
+            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">' + icon('x') + '</button>' +
           '</div>' +
           '<div class="modal-body">' +
             '<div class="date-form">' +
               '<div class="date-presets">' +
-                '<span class="label">快速选择</span>' +
+                '<span class="label">Quick select</span>' +
                 presets.map(function (p) {
                   return '<button type="button" class="preset-chip" onclick="applyWeekPreset(\'' + p.key + '\')">' + esc(p.label) + '</button>';
                 }).join('') +
               '</div>' +
               '<div class="date-row">' +
                 '<div class="field">' +
-                  '<label for="weekStartInput">开始日期</label>' +
+                  '<label for="weekStartInput">Start date</label>' +
                   '<input type="date" class="date-input" id="weekStartInput" value="' + escAttr(d.start) + '" onchange="onWeekDateInput(\'start\')" oninput="onWeekDateInput(\'start\')">' +
                 '</div>' +
                 '<div class="field">' +
-                  '<label for="weekEndInput">结束日期</label>' +
+                  '<label for="weekEndInput">End date</label>' +
                   '<input type="date" class="date-input" id="weekEndInput" value="' + escAttr(d.end) + '" onchange="onWeekDateInput(\'end\')" oninput="onWeekDateInput(\'end\')">' +
                 '</div>' +
               '</div>' +
@@ -6767,7 +6799,7 @@ button.drop-zone:active { background: var(--card); }
             '</div>' +
           '</div>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-ghost" onclick="closeModal()">取消</button>' +
+            '<button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>' +
             '<button type="button" class="btn btn-primary" id="dateSaveBtn" onclick="saveWeekDateModal()"' + (check.ok ? '' : ' disabled') + '>' + icon('check') + saveLabel + '</button>' +
           '</div>' +
         '</div>' +
@@ -6847,7 +6879,7 @@ button.drop-zone:active { background: var(--card); }
       const week = getWeek(d.weekId);
       if (!week) {
         closeModal();
-        showToast('这个周期已经不存在了', { tone: 'error' });
+        showToast('This period no longer exists', { tone: 'error' });
         return;
       }
       const wasArchived = isArchivedWeek(week);
@@ -6868,22 +6900,22 @@ button.drop-zone:active { background: var(--card); }
         if (ui.planEditId === week.id) ui.planEditId = null;
         if (stillEditingArchive) {
           navigate('#/archive/' + week.id);
-          showToast('归档日期已更新为 ' + rangeLabel(week), { tone: 'success' });
+          showToast('Archive dates updated to ' + rangeLabel(week), { tone: 'success' });
         } else {
           ui.archiveEditId = null;
           navigate('#/archive/' + week.id);
-          showToast(wasArchived ? '日期已更新，归档记录已保存' : '日期已更新；结束日期早于今天，已自动归档', { tone: 'info' });
+          showToast(wasArchived ? 'Dates updated; archive entry saved' : 'Dates updated; it ends before today, so it was archived automatically', { tone: 'info' });
         }
       } else if (stillEditingPlan) {
         ui.lastFreshWeekId = week.id;
         renderRoute({ keepScroll: true, animate: false });
-        showToast('周期日期已更新为 ' + rangeLabel(week), { tone: 'success' });
+        showToast('Period dates updated to ' + rangeLabel(week), { tone: 'success' });
       } else {
         if (ui.archiveEditId === week.id) ui.archiveEditId = null;
         ui.planEditId = null;
         ui.lastFreshWeekId = week.id;
         navigate('#/plan');
-        showToast(wasArchived ? '日期已更新，已从归档移回本周计划' : '周期日期已更新为 ' + rangeLabel(week), { tone: 'success' });
+        showToast(wasArchived ? 'Dates updated; moved from Archive back to Week Plan' : 'Period dates updated to ' + rangeLabel(week), { tone: 'success' });
       }
       return;
     }
@@ -6903,14 +6935,14 @@ button.drop-zone:active { background: var(--card); }
       ui.planEditId = null;
       ui.archiveEditId = week.id;
       navigate('#/archive/' + week.id);
-      showToast(isAddArchive ? '归档记录已补录，可以开始添加菜品了' : '周期已创建；结束日期早于今天，已自动归档，可以继续编辑', { tone: 'success' });
+      showToast(isAddArchive ? 'Archive entry backfilled; you can start adding dishes' : 'Period created; it ends before today so it was archived automatically, and you can keep editing', { tone: 'success' });
     } else {
       if (ui.archiveEditId) ui.archiveEditId = null;
       // 新建的周计划直接进入编辑模式，方便马上添加分组和菜品
       ui.planEditId = week.id;
       ui.lastFreshWeekId = week.id;
       navigate('#/plan');
-      showToast('新周期已添加，开始排菜吧', { tone: 'success' });
+      showToast('New period added. Start planning your dishes!', { tone: 'success' });
     }
   }
 
@@ -6920,7 +6952,7 @@ button.drop-zone:active { background: var(--card); }
   function startArchiveEdit(weekId) {
     const week = getWeek(weekId);
     if (!week) {
-      showToast('这条归档记录已经不存在了', { tone: 'error' });
+      showToast('This archive entry no longer exists', { tone: 'error' });
       return;
     }
     if (!isArchivedWeek(week)) {
@@ -6932,7 +6964,7 @@ button.drop-zone:active { background: var(--card); }
     const target = '#/archive/' + week.id;
     if (location.hash === target) renderRoute({ keepScroll: true, animate: false });
     else navigate(target);
-    showToast('正在编辑归档记录 ' + rangeLabel(week) + '，修改会自动保存', { tone: 'info', duration: 2600 });
+    showToast('Editing archive entry ' + rangeLabel(week) + '; changes save automatically', { tone: 'info', duration: 2600 });
   }
 
   function finishArchiveEdit() {
@@ -6945,7 +6977,7 @@ button.drop-zone:active { background: var(--card); }
         try { card.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { /* ignore */ }
       }
     }
-    showToast('已完成编辑，归档记录已保存', { tone: 'success' });
+    showToast('Finished editing; archive entry saved', { tone: 'success' });
   }
 
   /* ============================================================
@@ -6954,7 +6986,7 @@ button.drop-zone:active { background: var(--card); }
   function startPlanEdit(weekId) {
     const week = getWeek(weekId);
     if (!week) {
-      showToast('这个周期已经不存在了', { tone: 'error' });
+      showToast('This period no longer exists', { tone: 'error' });
       return;
     }
     if (isArchivedWeek(week)) {
@@ -6965,7 +6997,7 @@ button.drop-zone:active { background: var(--card); }
     ui.planEditId = week.id;
     if (ui.route && ui.route.name === 'plan') renderRoute({ keepScroll: true, animate: false });
     else navigate('#/plan');
-    showToast('正在编辑周期 ' + rangeLabel(week) + '，修改会自动保存', { tone: 'info', duration: 2600 });
+    showToast('Editing period ' + rangeLabel(week) + '; changes save automatically', { tone: 'info', duration: 2600 });
   }
 
   function finishPlanEdit() {
@@ -6978,7 +7010,7 @@ button.drop-zone:active { background: var(--card); }
         try { card.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { /* ignore */ }
       }
     }
-    showToast('已完成编辑，周计划已保存', { tone: 'success' });
+    showToast('Finished editing; week plan saved', { tone: 'success' });
   }
 
   /* ============================================================
@@ -6991,7 +7023,7 @@ button.drop-zone:active { background: var(--card); }
         id: uid('rw'),
         dishes: src.filter(Boolean).map(function (d) {
           const rec = linkedRecipeOf(d);
-          return { id: uid('d'), name: rec ? rec.name : (d.name || '未命名菜'), recipeId: rec ? rec.id : null };
+          return { id: uid('d'), name: rec ? rec.name : (d.name || 'Unnamed dish'), recipeId: rec ? rec.id : null };
         })
       };
     });
@@ -7017,9 +7049,9 @@ button.drop-zone:active { background: var(--card); }
     const wasEditingArchive = ui.archiveEditId === weekId;
     const wasEditingPlan = ui.planEditId === weekId;
     const ok = await confirmDialog({
-      title: wasArchived ? '删除这条归档记录？' : '删除这个周期？',
-      message: '「' + rangeLabel(week) + '」中的 ' + weekDishCount(week) + ' 道菜记录会一起删除；食谱库里的食谱不受影响。',
-      confirmLabel: wasArchived ? '删除归档记录' : '删除周期',
+      title: wasArchived ? 'Delete this archive entry?' : 'Delete this period?',
+      message: 'This also deletes ' + weekDishCount(week) + (weekDishCount(week) === 1 ? ' dish' : ' dishes') + ' in ' + rangeLabel(week) + '; recipes in your Recipe Library are unaffected.',
+      confirmLabel: wasArchived ? 'Delete archive entry' : 'Delete period',
       danger: true
     });
     if (!ok) return;
@@ -7038,8 +7070,8 @@ button.drop-zone:active { background: var(--card); }
     } else {
       renderRoute({ keepScroll: true, animate: false });
     }
-    showToast('已删除' + (wasArchived ? '归档记录 ' : '周期 ') + rangeLabel(snapshot), {
-      actionLabel: '撤销',
+    showToast('Deleted ' + (wasArchived ? 'archive entry ' : 'period ') + rangeLabel(snapshot), {
+      actionLabel: 'Undo',
       onAction: function () {
         if (getWeek(weekId)) return;
         state.weeks.splice(Math.min(at, state.weeks.length), 0, snapshot);
@@ -7055,7 +7087,7 @@ button.drop-zone:active { background: var(--card); }
           ui.lastFreshWeekId = snapshot.id;
           renderRoute({ keepScroll: true, animate: false });
         }
-        showToast(wasArchived ? '归档记录已恢复' : '周期已恢复', { tone: 'success' });
+        showToast(wasArchived ? 'Archive entry restored' : 'Period restored', { tone: 'success' });
       }
     });
   }
@@ -7072,12 +7104,12 @@ button.drop-zone:active { background: var(--card); }
     if (isArchivedWeek(copy)) {
       ui.planEditId = null;
       navigate('#/archive/' + copy.id);
-      showToast('已复制为 ' + rangeLabel(copy) + '（结束日期早于今天，已自动归档）', { tone: 'info' });
+      showToast('Copied to ' + rangeLabel(copy) + ' (ends before today, so it was archived automatically)', { tone: 'info' });
     } else {
       ui.planEditId = null;
       ui.lastFreshWeekId = copy.id;
       navigate('#/plan');
-      showToast('已复制为 ' + rangeLabel(copy) + ' 的新周期', { tone: 'success' });
+      showToast('Copied as a new period: ' + rangeLabel(copy), { tone: 'success' });
     }
   }
 
@@ -7096,13 +7128,13 @@ button.drop-zone:active { background: var(--card); }
     ui.planEditId = null;
     ui.lastFreshWeekId = copy.id;
     navigate('#/plan');
-    showToast('已把「' + rangeLabel(src) + '」复用为 ' + rangeLabel(copy), { tone: 'success', actionLabel: '撤销', onAction: function () {
+    showToast('Reused ' + rangeLabel(src) + ' as ' + rangeLabel(copy), { tone: 'success', actionLabel: 'Undo', onAction: function () {
       const w = getWeek(copy.id);
       if (!w) return;
       state.weeks = state.weeks.filter(function (x) { return x.id !== copy.id; });
       saveData();
       renderRoute({ keepScroll: true, animate: false });
-      showToast('已撤销复用', { tone: 'info' });
+      showToast('Reuse undone', { tone: 'info' });
     } });
   }
 
@@ -7124,7 +7156,7 @@ button.drop-zone:active { background: var(--card); }
     if (message) {
       showToast(message, {
         tone: 'success',
-        actionLabel: '撤销',
+        actionLabel: 'Undo',
         onAction: function () {
           const w = getWeek(weekId);
           if (!w) return;
@@ -7133,7 +7165,7 @@ button.drop-zone:active { background: var(--card); }
           saveData();
           renderRoute({ keepScroll: true, animate: false });
           if (typeof o.afterUndo === 'function') o.afterUndo();
-          showToast(typeof o.undoMessage === 'function' ? o.undoMessage() : (o.undoMessage || '已撤销'), { tone: 'success' });
+          showToast(typeof o.undoMessage === 'function' ? o.undoMessage() : (o.undoMessage || 'Undone'), { tone: 'success' });
         }
       });
     }
@@ -7169,39 +7201,61 @@ button.drop-zone:active { background: var(--card); }
     }
   }
 
-  function removeRow(weekId, rowId) {
+  async function removeRow(weekId, rowId) {
+    const week = getWeek(weekId);
+    if (!week) return;
+    const idx = week.rows.findIndex(function (r) { return r.id === rowId; });
+    if (idx < 0) return;
+    const dishCount = (week.rows[idx].dishes || []).filter(Boolean).length;
+    const ok = await confirmDialog({
+      title: 'Delete Group ' + (idx + 1) + '?',
+      message: 'This removes the group' + (dishCount ? ' and its ' + dishCount + (dishCount === 1 ? ' dish' : ' dishes') : '') + ' from ' + rangeLabel(week) + '. Recipes in your Recipe Library are unaffected.',
+      confirmLabel: 'Delete group',
+      danger: true
+    });
+    if (!ok) return;
     let removedIndex = -1;
-    let removedDishes = 0;
-    const ok = commitRows(weekId, function (week) {
-      const idx = week.rows.findIndex(function (r) { return r.id === rowId; });
-      if (idx < 0) return false;
-      removedIndex = idx;
-      removedDishes = (week.rows[idx].dishes || []).filter(Boolean).length;
-      week.rows.splice(idx, 1);
+    const done = commitRows(weekId, function (w) {
+      const i = w.rows.findIndex(function (r) { return r.id === rowId; });
+      if (i < 0) return false;
+      removedIndex = i;
+      w.rows.splice(i, 1);
       return true;
     }, {
-      message: function () { return '已删除第 ' + (removedIndex + 1) + ' 组'; },
-      undoMessage: '已恢复分组',
+      message: function () { return 'Deleted group ' + (removedIndex + 1); },
+      undoMessage: 'Group restored',
       afterUndo: null
     });
-    if (!ok) return;
     // 撤销时 commitRows 的快照就是删除前的 rows，已经能完整恢复
-    void removedDishes;
+    void done;
   }
 
-  function removeDish(weekId, rowId, slot) {
-    let removedName = '';
-    const ok = commitRows(weekId, function (week) {
-      const row = week.rows.find(function (r) { return r.id === rowId; });
-      if (!row || !Array.isArray(row.dishes) || !row.dishes[slot]) return false;
-      removedName = dishDisplayName(row.dishes[slot]);
-      row.dishes.splice(slot, 1);
-      return true;
-    }, {
-      message: function () { return '已把「' + removedName + '」移出计划'; },
-      undoMessage: function () { return '已恢复「' + removedName + '」'; }
+  async function removeDish(weekId, rowId, slot) {
+    const week = getWeek(weekId);
+    if (!week) return;
+    const rowIdx = (week.rows || []).findIndex(function (r) { return r.id === rowId; });
+    const row = week.rows[rowIdx];
+    const dish = row && Array.isArray(row.dishes) ? row.dishes[slot] : null;
+    if (!dish) return;
+    const ok = await confirmDialog({
+      title: 'Remove "' + dishDisplayName(dish) + '"?',
+      message: 'It will be removed from Group ' + (rowIdx + 1) + ' in ' + rangeLabel(week) + '. Recipes in your Recipe Library are unaffected.',
+      confirmLabel: 'Remove dish',
+      danger: true
     });
     if (!ok) return;
+    let removedName = '';
+    const done = commitRows(weekId, function (w) {
+      const r = w.rows.find(function (x) { return x.id === rowId; });
+      if (!r || !Array.isArray(r.dishes) || !r.dishes[slot]) return false;
+      removedName = dishDisplayName(r.dishes[slot]);
+      r.dishes.splice(slot, 1);
+      return true;
+    }, {
+      message: function () { return 'Removed "' + removedName + '" from the plan'; },
+      undoMessage: function () { return 'Restored "' + removedName + '"'; }
+    });
+    void done;
   }
 
   function focusRowHandle(rowId) {
@@ -7251,8 +7305,8 @@ button.drop-zone:active { background: var(--card); }
     const from = week.rows.findIndex(function (r) { return r.id === rowId; });
     if (from < 0) return;
     const to = from + delta;
-    if (to < 0) { showToast('已经是第一组了', { tone: 'info', duration: 1600 }); return; }
-    if (to >= week.rows.length) { showToast('已经是最后一组了', { tone: 'info', duration: 1600 }); return; }
+    if (to < 0) { showToast('Already the first group', { tone: 'info', duration: 1600 }); return; }
+    if (to >= week.rows.length) { showToast('Already the last group', { tone: 'info', duration: 1600 }); return; }
     commitRows(weekId, function (w) {
       const i = w.rows.findIndex(function (r) { return r.id === rowId; });
       if (i < 0 || i + delta < 0 || i + delta >= w.rows.length) return false;
@@ -7260,8 +7314,8 @@ button.drop-zone:active { background: var(--card); }
       w.rows.splice(i + delta, 0, moved);
       return true;
     }, {
-      message: '已' + (delta < 0 ? '上移' : '下移') + '到第 ' + (to + 1) + ' 组',
-      undoMessage: '已撤销移动',
+      message: (delta < 0 ? 'Moved up to ' : 'Moved down to ') + 'Group ' + (to + 1),
+      undoMessage: 'Move undone',
       afterRender: function () { focusRowHandle(rowId); }
     });
   }
@@ -7279,16 +7333,16 @@ button.drop-zone:active { background: var(--card); }
     let targetRowIdx = fromRowIdx;
     let targetSlot = slot;
     if (key === 'ArrowLeft') {
-      if (slot <= 0) { showToast('已经是这一组的第一个菜了', { tone: 'info', duration: 1600 }); return; }
+      if (slot <= 0) { showToast('Already the first dish in this group', { tone: 'info', duration: 1600 }); return; }
       targetSlot = slot - 1;
     } else if (key === 'ArrowRight') {
-      if (slot >= fromDishes.length - 1) { showToast('已经是这一组的最后一个菜了', { tone: 'info', duration: 1600 }); return; }
+      if (slot >= fromDishes.length - 1) { showToast('Already the last dish in this group', { tone: 'info', duration: 1600 }); return; }
       targetSlot = slot + 1;
     } else if (key === 'ArrowUp') {
-      if (fromRowIdx === 0) { showToast('已经是第一组了，不能再往上', { tone: 'info', duration: 1600 }); return; }
+      if (fromRowIdx === 0) { showToast('Already in the first group; cannot move up', { tone: 'info', duration: 1600 }); return; }
       targetRowIdx = fromRowIdx - 1;
     } else if (key === 'ArrowDown') {
-      if (fromRowIdx === week.rows.length - 1) { showToast('已经是最后一组了，不能再往下', { tone: 'info', duration: 1600 }); return; }
+      if (fromRowIdx === week.rows.length - 1) { showToast('Already in the last group; cannot move down', { tone: 'info', duration: 1600 }); return; }
       targetRowIdx = fromRowIdx + 1;
     } else {
       return;
@@ -7330,9 +7384,9 @@ button.drop-zone:active { background: var(--card); }
       beforeRender: function () { ui.pendingFocusDishId = movedId; },
       afterRender: function () { focusDishHandle(movedId); },
       message: targetDish
-        ? '已交换「' + movedName + '」和「' + targetName + '」的位置'
-        : (targetRowIdx === fromRowIdx ? '已调整「' + movedName + '」的位置' : '已把「' + movedName + '」移到第 ' + (targetRowIdx + 1) + ' 组'),
-      undoMessage: '已撤销换位'
+        ? 'Swapped "' + movedName + '" and "' + targetName + '"'
+        : (targetRowIdx === fromRowIdx ? 'Adjusted the position of "' + movedName + '"' : 'Moved "' + movedName + '" to Group ' + (targetRowIdx + 1)),
+      undoMessage: 'Move undone'
     });
   }
 
@@ -7378,12 +7432,12 @@ button.drop-zone:active { background: var(--card); }
     const isCreate = item.type === 'create';
     const cls = 'picker-option action ' + (isCreate ? 'create' : 'plain') + (on ? ' active' : '');
     const title = isCreate
-      ? '新增食谱「' + esc(item.name) + '」'
-      : '保存为普通文本「' + esc(item.name) + '」';
+      ? 'New recipe "' + esc(item.name) + '"'
+      : 'Save as plain text "' + esc(item.name) + '"';
     const sub = isCreate
-      ? '去新建食谱页，填好食材和步骤；保存后自动排进这一组'
-      : '只把菜名记进这一组，不关联食谱；之后点它还能补建食谱';
-    const pill = isCreate ? '<span class="pill accent">新建</span>' : '<span class="pill">普通文本</span>';
+      ? 'Open the new recipe page, fill in ingredients and steps; it joins this group after saving'
+      : 'Just adds the dish name to this group without linking a recipe; tap it later to add a recipe';
+    const pill = isCreate ? '<span class="pill accent">New</span>' : '<span class="pill">Plain text</span>';
     return '<button type="button" class="' + cls + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '" data-picker-idx="' + idx + '" onclick="pickDishAt(' + idx + ')" onmouseenter="setPickerActive(' + idx + ', false)">' +
       '<span class="mini-tile">' + icon(isCreate ? 'plus' : 'edit') + '</span>' +
       '<span class="po-main"><span class="po-name">' + title + '</span><span class="po-sub">' + sub + '</span></span>' +
@@ -7398,24 +7452,24 @@ button.drop-zone:active { background: var(--card); }
     const q = model.queryName;
     const items = pickerFlatItems();
     if (!items.length) {
-      return '<div class="picker-empty">食谱库还是空的。<br>在上方输入菜名，匹配不到时可以 <b>新增食谱</b>，或直接 <b>保存为普通文本</b>。</div>';
+      return '<div class="picker-empty">Your Recipe Library is empty.<br>Type a dish name above; if nothing matches, you can <b>add a new recipe</b> or <b>save as plain text</b>.</div>';
     }
     const active = Math.max(0, Math.min(p.activeIndex || 0, items.length - 1));
     let html = '';
     if (!q) {
-      html += '<div class="picker-group-label" aria-hidden="true">从食谱库里选</div>';
+      html += '<div class="picker-group-label" aria-hidden="true">From your recipes</div>';
     } else if (model.recipes.length) {
-      html += '<div class="picker-group-label" aria-hidden="true">匹配到的食谱 · ' + model.recipes.length + '</div>';
+      html += '<div class="picker-group-label" aria-hidden="true">Matches · ' + model.recipes.length + '</div>';
     } else {
-      html += '<div class="picker-empty match-empty">没有找到和「<b>' + esc(q) + '</b>」匹配的食谱。<br>可以新增食谱，或先保存为普通文本记进计划。</div>';
+      html += '<div class="picker-empty match-empty">No recipes match "<b>' + esc(q) + '</b>".<br>You can add a new recipe, or save it as plain text for now.</div>';
     }
     model.recipes.forEach(function (r, idx) {
       const on = idx === active;
       const sub = [];
       if (r.time) sub.push(r.time);
       if (r.servings) sub.push(r.servings);
-      if (r.ingredients && r.ingredients.length) sub.push(r.ingredients.length + ' 样食材');
-      if (!sub.length) sub.push('点击加入这一组');
+      if (r.ingredients && r.ingredients.length) sub.push(r.ingredients.length + (r.ingredients.length === 1 ? ' ingredient' : ' ingredients'));
+      if (!sub.length) sub.push('Click to add to this group');
       html += '<button type="button" class="picker-option' + (on ? ' active' : '') + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '" data-picker-idx="' + idx + '" onclick="pickDishAt(' + idx + ')" onmouseenter="setPickerActive(' + idx + ', false)">' +
         '<span class="mini-tile ' + recipeToneClass(r) + '">' + esc(recipeGlyphChar(r.name)) + '</span>' +
         '<span class="po-main"><span class="po-name">' + (q ? highlightText(r.name, q) : esc(r.name)) + '</span><span class="po-sub">' + esc(sub.join(' · ')) + '</span></span>' +
@@ -7424,7 +7478,7 @@ button.drop-zone:active { background: var(--card); }
     });
     if (model.actions.length) {
       if (model.recipes.length) {
-        html += '<div class="picker-group-label action-sep" aria-hidden="true">没有想要的？</div>';
+        html += '<div class="picker-group-label action-sep" aria-hidden="true">None of these?</div>';
       }
       model.actions.forEach(function (a, i) {
         const idx = model.recipes.length + i;
@@ -7437,7 +7491,7 @@ button.drop-zone:active { background: var(--card); }
   function pickerContextText() {
     const ctx = pickerWeekContext(ui.picker);
     if (!ctx) return '';
-    return '添加到 ' + rangeLabel(ctx.week) + ' · 第 ' + (ctx.rowIndex + 1) + ' 组';
+    return 'Add to ' + rangeLabel(ctx.week) + ' · Group ' + (ctx.rowIndex + 1);
   }
 
   function updatePickerList() {
@@ -7465,21 +7519,21 @@ button.drop-zone:active { background: var(--card); }
           '<div class="modal-head">' +
             '<div class="modal-head-main">' +
               '<div class="modal-kicker">Add a Dish</div>' +
-              '<h3 class="modal-title" id="pickerTitle">添加一道菜</h3>' +
-              '<p class="modal-sub">直接输入菜名，会自动模糊匹配食谱库；匹配不到时，可以新增食谱，或保存为普通文本。</p>' +
+              '<h3 class="modal-title" id="pickerTitle">Add a dish</h3>' +
+              '<p class="modal-sub">Type a dish name and we will fuzzy-match your Recipe Library; if nothing matches, you can add a new recipe or save it as plain text.</p>' +
             '</div>' +
-            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭">' + icon('x') + '</button>' +
+            '<button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">' + icon('x') + '</button>' +
           '</div>' +
           '<div class="modal-body">' +
             '<div class="picker-search">' +
               icon('search') +
-              '<input type="text" id="pickerInput" placeholder="输入菜名，例如：番茄炒蛋、红烧肉…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="done" aria-label="输入菜名，自动模糊匹配食谱" aria-controls="pickerList" oninput="onPickerInput(this.value)" onkeydown="onPickerKeydown(event)">' +
-              '<button type="button" class="picker-clear" id="pickerClear" onclick="clearPickerSearch()" aria-label="清空输入" title="清空输入">' + icon('x') + '</button>' +
+              '<input type="text" id="pickerInput" placeholder="Type a dish name, e.g. 番茄炒蛋…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="done" aria-label="Type a dish name to fuzzy-match recipes" aria-controls="pickerList" oninput="onPickerInput(this.value)" onkeydown="onPickerKeydown(event)">' +
+              '<button type="button" class="picker-clear" id="pickerClear" onclick="clearPickerSearch()" aria-label="Clear input" title="Clear input">' + icon('x') + '</button>' +
             '</div>' +
-            '<div class="picker-list" id="pickerList" role="listbox" aria-label="匹配到的食谱和操作">' + pickerListHtml() + '</div>' +
+            '<div class="picker-list" id="pickerList" role="listbox" aria-label="Matching recipes and actions">' + pickerListHtml() + '</div>' +
             '<div class="picker-foot">' +
               '<span class="picker-context" id="pickerContext"><span class="dot"></span>' + esc(pickerContextText()) + '</span>' +
-              '<span class="picker-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 确认 <kbd>Esc</kbd> 关闭</span>' +
+              '<span class="picker-keys"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>Enter</kbd> Confirm <kbd>Esc</kbd> Close</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -7565,7 +7619,7 @@ button.drop-zone:active { background: var(--card); }
       return;
     }
     const ctx = pickerWeekContext(p);
-    if (!ctx) { closeModal(); showToast('这个位置已经不存在了，请重新打开加菜面板', { tone: 'error' }); return; }
+    if (!ctx) { closeModal(); showToast('This spot no longer exists; reopen the Add dish panel', { tone: 'error' }); return; }
     const recipe = item.recipe;
     const dish = { id: uid('d'), name: recipe.name, recipeId: recipe.id };
     if (!Array.isArray(ctx.row.dishes)) ctx.row.dishes = [];
@@ -7575,9 +7629,9 @@ button.drop-zone:active { background: var(--card); }
     saveData();
     ui.pendingFocusDishId = dish.id;
     renderRoute({ keepScroll: true, animate: false });
-    showToast('已把「' + recipe.name + '」排进 ' + rangeLabel(ctx.week) + ' 第 ' + (ctx.rowIndex + 1) + ' 组', {
+    showToast('Added "' + recipe.name + '" to ' + rangeLabel(ctx.week) + ' · Group ' + (ctx.rowIndex + 1), {
       tone: 'success',
-      actionLabel: '看食谱',
+      actionLabel: 'View recipe',
       onAction: function () { navigate('#/recipe/' + recipe.id); }
     });
   }
@@ -7602,7 +7656,7 @@ button.drop-zone:active { background: var(--card); }
     const name = pickerQueryName(p);
     if (!name) return;
     const ctx = pickerWeekContext(p);
-    if (!ctx) { closeModal(); showToast('这个位置已经不存在了，请重新打开加菜面板', { tone: 'error' }); return; }
+    if (!ctx) { closeModal(); showToast('This spot no longer exists; reopen the Add dish panel', { tone: 'error' }); return; }
     const dish = { id: uid('d'), name: name.slice(0, 60), recipeId: null };
     if (!Array.isArray(ctx.row.dishes)) ctx.row.dishes = [];
     ctx.row.dishes.push(dish);
@@ -7611,7 +7665,7 @@ button.drop-zone:active { background: var(--card); }
     saveData();
     ui.pendingFocusDishId = dish.id;
     renderRoute({ keepScroll: true, animate: false });
-    showToast('已把「' + dish.name + '」作为普通文本排进 ' + rangeLabel(ctx.week) + ' 第 ' + (ctx.rowIndex + 1) + ' 组', { tone: 'success' });
+    showToast('Added "' + dish.name + '" as plain text to ' + rangeLabel(ctx.week) + ' · Group ' + (ctx.rowIndex + 1), { tone: 'success' });
   }
 
   /* ============================================================
@@ -7732,7 +7786,7 @@ button.drop-zone:active { background: var(--card); }
 
     const badge = document.createElement('span');
     badge.className = 'ghost-badge';
-    badge.textContent = st.type === 'row' ? '移动分组' : '移动菜名';
+    badge.textContent = st.type === 'row' ? 'Moving group' : 'Moving dish';
 
     const clone = st.sourceEl.cloneNode(true);
     clone.removeAttribute('data-dish-id');
@@ -7912,8 +7966,8 @@ button.drop-zone:active { background: var(--card); }
         week.rows.splice(insertAt, 0, moved);
         return true;
       }, {
-        message: '已调整分组顺序',
-        undoMessage: '已撤销排序',
+        message: 'Group order updated',
+        undoMessage: 'Reorder undone',
         afterRender: function () { focusRowHandle(info.rowId); }
       });
       return;
@@ -7951,8 +8005,8 @@ button.drop-zone:active { background: var(--card); }
       }, {
         beforeRender: function () { ui.pendingFocusDishId = movedId; },
         afterRender: function () { focusDishHandle(movedId); },
-        message: sameRow ? '已把「' + movedName + '」移到这一组末尾' : '已把「' + movedName + '」移到第 ' + (targetRowIdx + 1) + ' 组',
-        undoMessage: '已撤销移动'
+        message: sameRow ? 'Moved "' + movedName + '" to the end of this group' : 'Moved "' + movedName + '" to Group ' + (targetRowIdx + 1),
+        undoMessage: 'Move undone'
       });
       return;
     }
@@ -7976,9 +8030,9 @@ button.drop-zone:active { background: var(--card); }
       beforeRender: function () { ui.pendingFocusDishId = movedId; },
       afterRender: function () { focusDishHandle(movedId); },
       message: dstDish
-        ? '已交换「' + movedName + '」和「' + dstName + '」的位置'
-        : '已把「' + movedName + '」移到新位置',
-      undoMessage: '已撤销换位'
+        ? 'Swapped "' + movedName + '" and "' + dstName + '"'
+        : 'Moved "' + movedName + '" to the new position',
+      undoMessage: 'Move undone'
     });
   }
 
@@ -7991,15 +8045,15 @@ button.drop-zone:active { background: var(--card); }
     const nq = normText(query);
     if (!nq) return '';
     const ing = (recipe.ingredients || []).find(function (i) { return normText(i.name).indexOf(nq) >= 0; });
-    if (ing) return '用到「' + ing.name + '」';
+    if (ing) return 'Uses "' + ing.name + '"';
     const tag = (recipe.tags || []).find(function (t) { return normText(t).indexOf(nq) >= 0; });
-    if (tag) return '标签「' + tag + '」';
+    if (tag) return 'Tag: "' + tag + '"';
     const step = (recipe.steps || []).find(function (s) {
       return normText(richTextToPlain(s.text)).indexOf(nq) >= 0 || (s.substeps || []).some(function (x) { return normText(richTextToPlain(x)).indexOf(nq) >= 0; });
     });
-    if (step) return '步骤里提到';
-    if (normText(recipe.description).indexOf(nq) >= 0) return '简介里提到';
-    return '相关内容';
+    if (step) return 'Mentioned in steps';
+    if (normText(recipe.description).indexOf(nq) >= 0) return 'Mentioned in description';
+    return 'Related content';
   }
 
   function computeSearchResults(query) {
@@ -8014,7 +8068,7 @@ button.drop-zone:active { background: var(--card); }
       matchedIds[entry.recipe.id] = true;
       return { type: 'recipe', recipe: entry.recipe, score: entry.score };
     });
-    if (recipeItems.length) out.groups.push({ key: 'recipes', title: '食谱', items: recipeItems });
+    if (recipeItems.length) out.groups.push({ key: 'recipes', title: 'Recipes', items: recipeItems });
 
     // 2) 没命中菜名，但食材 / 标签 / 步骤 / 简介里提到的相关食谱
     const nq = normText(q);
@@ -8038,7 +8092,7 @@ button.drop-zone:active { background: var(--card); }
       const bi = state.recipes.indexOf(b.recipe);
       return ai - bi;
     });
-    if (related.length) out.groups.push({ key: 'related', title: '相关食谱（食材 / 标签）', items: related.slice(0, 5) });
+    if (related.length) out.groups.push({ key: 'related', title: 'Related recipes (ingredients / tags)', items: related.slice(0, 5) });
 
     // 3) 计划里出现过的菜（含归档）：菜名快照随食谱改名同步
     const occ = [];
@@ -8072,7 +8126,7 @@ button.drop-zone:active { background: var(--card); }
       if (a.rowIndex !== b.rowIndex) return a.rowIndex - b.rowIndex;
       return a.slot - b.slot;
     });
-    if (occ.length) out.groups.push({ key: 'plan', title: '计划中的菜', items: occ.slice(0, 12) });
+    if (occ.length) out.groups.push({ key: 'plan', title: 'Dishes in plans', items: occ.slice(0, 12) });
 
     out.groups.forEach(function (g) {
       g.items.forEach(function (item) { out.flat.push(item); });
@@ -8090,7 +8144,7 @@ button.drop-zone:active { background: var(--card); }
         const parts = [];
         if (r.time) parts.push(r.time);
         if (r.servings) parts.push(r.servings);
-        parts.push((r.ingredients || []).length + ' 样食材');
+        parts.push((r.ingredients || []).length + ((r.ingredients || []).length === 1 ? ' ingredient' : ' ingredients'));
         meta = parts.join(' · ');
       }
       return '<button type="button" id="search-item-' + idx + '" class="search-item' + (active ? ' active' : '') + '" role="option" aria-selected="' + (active ? 'true' : 'false') + '" data-search-idx="' + idx + '" onclick="pickSearchAt(' + idx + ')" onmouseenter="setSearchActive(' + idx + ', false)">' +
@@ -8099,15 +8153,15 @@ button.drop-zone:active { background: var(--card); }
           '<span class="si-name">' + highlightText(r.name, q) + '</span>' +
           '<span class="si-meta">' + esc(meta) + '</span>' +
         '</span>' +
-        '<span class="si-side">' + (item.type === 'related' ? '<span class="pill">相关</span>' : '') + icon('arrowRight') + '</span>' +
+        '<span class="si-side">' + (item.type === 'related' ? '<span class="pill">Related</span>' : '') + icon('arrowRight') + '</span>' +
       '</button>';
     }
 
     const w = item.week;
     const archived = isArchivedWeek(w);
-    const badge = archived ? { text: '已归档', cls: 'archived' } : weekBadgeInfo(w);
+    const badge = archived ? { text: 'Archived', cls: 'archived' } : weekBadgeInfo(w);
     const linked = linkedRecipeOf(item.dish);
-    const pos = '第 ' + (item.rowIndex + 1) + ' 组 · 第 ' + (item.slot + 1) + ' 道菜';
+    const pos = 'Group ' + (item.rowIndex + 1) + ' · Dish ' + (item.slot + 1);
     const meta = badge.text + ' · ' + rangeLabel(w) + ' · ' + pos;
     return '<button type="button" id="search-item-' + idx + '" class="search-item' + (active ? ' active' : '') + '" role="option" aria-selected="' + (active ? 'true' : 'false') + '" data-search-idx="' + idx + '" onclick="pickSearchAt(' + idx + ')" onmouseenter="setSearchActive(' + idx + ', false)">' +
       '<span class="mini-tile' + (linked ? ' ' + recipeToneClass(linked) : '') + '">' + (linked ? esc(recipeGlyphChar(item.name)) : icon('utensils')) + '</span>' +
@@ -8125,30 +8179,30 @@ button.drop-zone:active { background: var(--card); }
     const q = s.query.trim();
     if (!q) {
       return '<div class="search-empty">' +
-          '<span class="big">今天想吃什么？</span>' +
-          '输入菜名、食材或关键词，食谱和计划里的菜会一起出现。' +
+          '<span class="big">What are you in the mood for?</span>' +
+          'Type a dish name, ingredient, or keyword to see matching recipes and planned dishes together.' +
         '</div>' +
         '<div class="search-tip">' + icon('sparkles') +
-          '<span>支持模糊搜索：漏字、错字、只打一个字也能找到。试试 ' +
-            '<button type="button" class="text-link" onclick="setSearchQuery(\'番茄\')">番茄</button>、' +
-            '<button type="button" class="text-link" onclick="setSearchQuery(\'蛋\')">蛋</button>、' +
+          '<span>Fuzzy search is supported: missing or extra characters, typos, or a single character will still find matches. Try ' +
+            '<button type="button" class="text-link" onclick="setSearchQuery(\'番茄\')">番茄</button>, ' +
+            '<button type="button" class="text-link" onclick="setSearchQuery(\'蛋\')">蛋</button>, or ' +
             '<button type="button" class="text-link" onclick="setSearchQuery(\'西蓝花\')">西蓝花</button>' +
-          '（故意写错一个字）。</span>' +
+          ' (intentionally misspelled).</span>' +
         '</div>' +
         '<div class="search-tip">' + icon('utensils') +
-          '<span>也可以搜食材，比如 ' +
-            '<button type="button" class="text-link" onclick="setSearchQuery(\'鸡翅\')">鸡翅</button>、' +
-            '<button type="button" class="text-link" onclick="setSearchQuery(\'土豆\')">土豆</button>，会列出用到它的食谱。</span>' +
+          '<span>You can also search ingredients, such as ' +
+            '<button type="button" class="text-link" onclick="setSearchQuery(\'鸡翅\')">鸡翅</button> or ' +
+            '<button type="button" class="text-link" onclick="setSearchQuery(\'土豆\')">土豆</button>, to list recipes that use them.</span>' +
         '</div>';
     }
 
     const res = s.results || computeSearchResults(q);
     if (!res.flat.length) {
       return '<div class="search-empty">' +
-        '<span class="big">没有找到「' + esc(q) + '」</span>' +
-        '换个关键词试试，或者直接为它新建一道食谱。' +
+        '<span class="big">No results for "' + esc(q) + '"</span>' +
+        'Try another keyword, or create a new recipe for it.' +
         '<div style="margin-top:14px;">' +
-          '<button type="button" class="btn btn-primary btn-sm" onclick="createRecipeFromSearch()">' + icon('plus') + '新建食谱「' + esc(q) + '」</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="createRecipeFromSearch()">' + icon('plus') + 'New recipe "' + esc(q) + '"</button>' +
         '</div>' +
       '</div>';
     }
@@ -8157,7 +8211,7 @@ button.drop-zone:active { background: var(--card); }
     let flatIdx = 0;
     const active = Math.max(0, Math.min(s.activeIndex || 0, res.flat.length - 1));
     res.groups.forEach(function (g) {
-      html += '<div class="search-group-title">' + esc(g.title) + '<span>' + g.items.length + ' 条</span></div>';
+      html += '<div class="search-group-title">' + esc(g.title) + '<span>' + g.items.length + (g.items.length === 1 ? ' item' : ' items') + '</span></div>';
       g.items.forEach(function (item) {
         html += searchItemHtml(item, flatIdx, flatIdx === active, q);
         flatIdx++;
@@ -8165,7 +8219,7 @@ button.drop-zone:active { background: var(--card); }
     });
     if (res.flat.length) {
       html += '<div class="search-tip">' + icon('info') +
-        '<span>点食谱直接打开食谱页；点计划里的菜会跳到对应周期并高亮那道菜。搜索不到想要的菜？可以 <button type="button" class="text-link" onclick="createRecipeFromSearch()">新建食谱</button>。</span>' +
+        '<span>Click a recipe to open it; click a planned dish to jump to its period and highlight it. Cannot find the dish you want? You can <button type="button" class="text-link" onclick="createRecipeFromSearch()">create a new recipe</button>.</span>' +
       '</div>';
     }
     return html;
@@ -8213,18 +8267,18 @@ button.drop-zone:active { background: var(--card); }
     };
     root.innerHTML =
       '<div class="modal-overlay search-overlay" id="searchOverlay" onclick="if(event.target===this) closeSearch()">' +
-        '<div class="search-box" role="dialog" aria-modal="true" aria-label="全局搜索">' +
+        '<div class="search-box" role="dialog" aria-modal="true" aria-label="Search everything">' +
           '<div class="search-head">' +
             icon('search') +
-            '<input type="text" id="searchInput" placeholder="搜菜名、食材或关键词…" autocomplete="off" spellcheck="false" aria-label="全局搜索" aria-controls="searchResults" value="' + escAttr(q) + '" oninput="onSearchInput(this.value)" onkeydown="onSearchKeydown(event)">' +
-            '<button type="button" class="search-esc" onclick="closeSearch()" aria-label="关闭搜索">Esc</button>' +
+            '<input type="text" id="searchInput" placeholder="Search dishes, ingredients, keywords…" autocomplete="off" spellcheck="false" aria-label="Search everything" aria-controls="searchResults" value="' + escAttr(q) + '" oninput="onSearchInput(this.value)" onkeydown="onSearchKeydown(event)">' +
+            '<button type="button" class="search-esc" onclick="closeSearch()" aria-label="Close search">Esc</button>' +
           '</div>' +
-          '<div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></div>' +
+          '<div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>' +
           '<div class="search-foot">' +
-            '<span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>' +
-            '<span><kbd>Enter</kbd> 打开</span>' +
-            '<span><kbd>Esc</kbd> 关闭</span>' +
-            '<span>支持菜名、食材、标签与计划记录</span>' +
+            '<span><kbd>↑</kbd><kbd>↓</kbd> Select</span>' +
+            '<span><kbd>Enter</kbd> Open</span>' +
+            '<span><kbd>Esc</kbd> Close</span>' +
+            '<span>Searches dish names, ingredients, tags, and plan entries</span>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -8321,7 +8375,7 @@ button.drop-zone:active { background: var(--card); }
     const week = getWeek(item.week.id);
     const ctx = findDishContext(item.dish.id);
     if (!week || !ctx) {
-      showToast('这个周期的排菜刚刚发生了变化，请再搜一次', { tone: 'info' });
+      showToast('The dishes in this period just changed. Please search again', { tone: 'info' });
       return;
     }
     ui.pendingFocusWeekId = ctx.week.id;
@@ -8360,7 +8414,7 @@ button.drop-zone:active { background: var(--card); }
 
   const PASTE_SAMPLES = {
     A: {
-      label: '示例 A · 分节式',
+      label: 'Sample A · Sectioned',
       text: `食材（约 2 人份）
 
   • 苦瓜 1 根（约 160–250g，偏翠绿偏白、纹路清晰的口感更脆嫩）
@@ -8377,7 +8431,7 @@ button.drop-zone:active { background: var(--card); }
   	• 煎饼式：苦瓜先干炒去多余水汽备用；锅中放油倒蛋液，微凝时铺上苦瓜，中小火煎定型后翻面熟透即可。`
     },
     B: {
-      label: '示例 B · 下厨房式',
+      label: 'Sample B · Numbered steps',
       text: `苦瓜是百搭的好食材，那么如何在保证苦瓜不苦情况下又能炒出嫩滑的鸡蛋呢？
   用料
   苦瓜 一根（300克）
@@ -8410,7 +8464,7 @@ button.drop-zone:active { background: var(--card); }
   3、鸡蛋加点水，热锅冷油滑炒都是为了让鸡蛋炒出来的口感嫩滑些`
     },
     C: {
-      label: '示例 C · 分组步骤式',
+      label: 'Sample C · Grouped steps',
       text: `## 蚂蚁上树
   1. 备料
   \t1. 蒜末，姜末，红泡椒15g切碎，小葱切葱花，芹菜切段
@@ -8499,16 +8553,16 @@ button.drop-zone:active { background: var(--card); }
     const meta = [];
     if (recipe.time) meta.push('<span>' + icon('clock') + esc(recipe.time) + '</span>');
     if (recipe.servings) meta.push('<span>' + icon('users') + esc(recipe.servings) + '</span>');
-    meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' 样食材</span>' + '<span>' + icon('utensils') + (recipe.steps || []).length + ' 步做法</span>');
+    meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' ingredients</span>' + '<span>' + icon('utensils') + (recipe.steps || []).length + ' steps</span>');
 
-    return '<a class="recipe-card ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="查看食谱 ' + escAttr(recipe.name) + '">' +
+    return '<a class="recipe-card ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="View recipe ' + escAttr(recipe.name) + '">' +
       '<div class="recipe-cover">' +
         '<span class="recipe-no">RECIPE · ' + no + '</span>' +
         '<span class="recipe-glyph" aria-hidden="true">' + esc(recipeGlyphChar(recipe.name)) + '</span>' +
       '</div>' +
       '<div class="recipe-card-body">' +
         '<h3 class="recipe-name">' + (q ? highlightText(recipe.name, q) : esc(recipe.name)) + '</h3>' +
-        '<p class="recipe-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : '还没有写简介，点开看看做法。') + '</p>' +
+        '<p class="recipe-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : 'No description yet. Open to see how it is made.') + '</p>' +
         '<div class="recipe-meta">' + meta.join('') + '</div>' +
         '<div class="recipe-card-foot">' +
           '<div class="recipe-tags">' + tags.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</div>' +
@@ -8525,17 +8579,17 @@ button.drop-zone:active { background: var(--card); }
     const meta = [];
     if (recipe.time) meta.push('<span>' + icon('clock') + esc(recipe.time) + '</span>');
     if (recipe.servings) meta.push('<span>' + icon('users') + esc(recipe.servings) + '</span>');
-    meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' 样食材</span>');
-    meta.push('<span>' + icon('utensils') + (recipe.steps || []).length + ' 步做法</span>');
+    meta.push('<span>' + icon('list') + (recipe.ingredients || []).length + ' ingredients</span>');
+    meta.push('<span>' + icon('utensils') + (recipe.steps || []).length + ' steps</span>');
 
-    return '<a class="recipe-row ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="查看食谱 ' + escAttr(recipe.name) + '">' +
+    return '<a class="recipe-row ' + recipeToneClass(recipe) + '" href="#/recipe/' + encodeURIComponent(recipe.id) + '" aria-label="View recipe ' + escAttr(recipe.name) + '">' +
       '<span class="recipe-row-glyph" aria-hidden="true">' + esc(recipeGlyphChar(recipe.name)) + '</span>' +
       '<span class="recipe-row-main">' +
         '<span class="recipe-row-title">' +
           '<span class="recipe-row-name">' + (q ? highlightText(recipe.name, q) : esc(recipe.name)) + '</span>' +
           (tags.length ? '<span class="recipe-row-tags">' + tags.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</span>' : '') +
         '</span>' +
-        '<span class="recipe-row-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : '还没有写简介') + '</span>' +
+        '<span class="recipe-row-desc' + (desc ? '' : ' placeholder') + '">' + (desc ? esc(desc) : 'No description yet') + '</span>' +
       '</span>' +
       '<span class="recipe-row-meta">' + meta.join('') + '</span>' +
       '<span class="recipe-arrow" aria-hidden="true">' + icon('arrowRight') + '</span>' +
@@ -8546,11 +8600,11 @@ button.drop-zone:active { background: var(--card); }
     if (!state.recipes.length) {
       return '<div class="empty-state">' +
         '<div class="empty-ic">' + icon('book') + '</div>' +
-        '<h3>食谱库还是空的</h3>' +
-        '<p>把下厨房、公众号或备忘录里的食谱整段粘贴进来，自动识别成食材、步骤和小贴士；也可以从空白开始手动填写。</p>' +
+        '<h3>No recipes yet</h3>' +
+        '<p>Paste a whole recipe from Xiachufang, WeChat or your notes app and it is auto-detected into ingredients, steps and tips. Or start from a blank form and fill it in manually.</p>' +
         '<div class="empty-actions">' +
-          '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +
-          '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + '手动新建</button>' +
+          '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + 'Paste & parse</button>' +
+          '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + 'Manual entry</button>' +
         '</div>' +
       '</div>';
     }
@@ -8561,7 +8615,7 @@ button.drop-zone:active { background: var(--card); }
   }
 
   function libraryCountHtml() {
-    return '共 <b>' + state.recipes.length + '</b> 道食谱';
+    return '<b>' + state.recipes.length + '</b> recipes';
   }
 
   function viewRecipes() {
@@ -8569,23 +8623,23 @@ button.drop-zone:active { background: var(--card); }
     return '<section aria-labelledby="recipesTitle">' +
       '<div class="page-hero">' +
         '<div class="page-hero-main">' +
-          '<div class="eyebrow">Recipe Library · 离线食谱本</div>' +
+          '<div class="eyebrow">Recipe Library · Offline cookbook</div>' +
           // '<h1 class="page-title" id="recipesTitle">我的<span class="title-mark">快手菜</span>食谱</h1>' +
         '</div>' +
         '<div class="hero-actions">' +
-          '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + '粘贴文本新建</button>' +
-          '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + '手动新建</button>' +
+          '<button type="button" class="btn btn-primary" onclick="startNewRecipe(\'paste\')">' + icon('clipboard') + 'Paste & parse</button>' +
+          '<button type="button" class="btn btn-secondary" onclick="startNewRecipe(\'manual\')">' + icon('plus') + 'Manual entry</button>' +
         '</div>' +
       '</div>' +
       '<div class="library-bar">' +
         '<div class="library-count" id="libraryCount" aria-live="polite">' + libraryCountHtml() + '</div>' +
-        '<div class="view-toggle" role="group" aria-label="排列方式">' +
-          '<button type="button" class="view-toggle-btn' + (view === 'cards' ? ' active' : '') + '" data-view="cards" aria-pressed="' + (view === 'cards' ? 'true' : 'false') + '" onclick="setLibraryView(\'cards\')" title="卡片排列">' + icon('grid') + '<span>卡片排列</span></button>' +
-          '<button type="button" class="view-toggle-btn' + (view === 'list' ? ' active' : '') + '" data-view="list" aria-pressed="' + (view === 'list' ? 'true' : 'false') + '" onclick="setLibraryView(\'list\')" title="紧凑列表">' + icon('list') + '<span>紧凑列表</span></button>' +
+        '<div class="view-toggle" role="group" aria-label="Layout">' +
+          '<button type="button" class="view-toggle-btn' + (view === 'cards' ? ' active' : '') + '" data-view="cards" aria-pressed="' + (view === 'cards' ? 'true' : 'false') + '" onclick="setLibraryView(\'cards\')" title="Card layout">' + icon('grid') + '<span>Cards</span></button>' +
+          '<button type="button" class="view-toggle-btn' + (view === 'list' ? ' active' : '') + '" data-view="list" aria-pressed="' + (view === 'list' ? 'true' : 'false') + '" onclick="setLibraryView(\'list\')" title="Compact list">' + icon('list') + '<span>Compact</span></button>' +
         '</div>' +
       '</div>' +
       '<div id="recipeGridWrap">' + libraryResultsHtml() + '</div>' +
-      '<p class="local-note">' + icon('sparkles') + '<span>点击任意食谱查看完整食谱与步骤；需要找食谱时，用顶栏搜索或按 /、Ctrl+K 打开全局搜索。</span></p>' +
+      '<p class="local-note">' + icon('sparkles') + '<span>Tap any recipe to see the full recipe and steps. To find a recipe, use the top search bar or press / or Ctrl+K to open global search.</span></p>' +
     '</section>';
   }
 
@@ -8599,11 +8653,11 @@ button.drop-zone:active { background: var(--card); }
     if (!ctx) return '';
     const rowNo = (ctx.week.rows || []).indexOf(ctx.row) + 1;
     const dishNo = (ctx.row.dishes || []).indexOf(ctx.dish) + 1;
-    const pos = dishNo > 0 ? '第 ' + dishNo + ' 道菜' : '';
+    const pos = dishNo > 0 ? 'Dish ' + dishNo : '';
     const archived = isArchivedWeek(ctx.week);
     return '<div class="plan-added-banner">' +
-      '<span>' + icon('check') + ' 已加入「' + esc((archived ? '归档周期 ' : '') + rangeLabel(ctx.week)) + '」第 ' + rowNo + ' 组' + (pos ? ' · ' + pos : '') + '。想再排一次，可以再点一次「加入本周计划」。</span>' +
-      '<button type="button" class="text-link" onclick="goPlanAdded()">去计划里看看' + icon('arrowRight') + '</button>' +
+      '<span>' + icon('check') + ' Added to "' + esc((archived ? 'archived period ' : '') + rangeLabel(ctx.week)) + '" · Group ' + rowNo + (pos ? ' · ' + pos : '') + '. Want it again? Tap "Add to week plan" once more.</span>' +
+      '<button type="button" class="text-link" onclick="goPlanAdded()">View in plan' + icon('arrowRight') + '</button>' +
     '</div>';
   }
 
@@ -8625,7 +8679,7 @@ button.drop-zone:active { background: var(--card); }
   function addRecipeToCurrentWeek(recipeId) {
     const recipe = getRecipe(recipeId);
     if (!recipe) {
-      showToast('这道食谱已经不存在了', { tone: 'error' });
+      showToast('This recipe no longer exists', { tone: 'error' });
       return;
     }
     const now = Date.now();
@@ -8668,7 +8722,7 @@ button.drop-zone:active { background: var(--card); }
 
     const rowIndex = week.rows.indexOf(targetRow);
     const dishNo = targetRow.dishes.length;
-    const pos = '第 ' + dishNo + ' 道菜';
+    const pos = 'Dish ' + dishNo;
     const badge = weekBadgeInfo(week).text;
     const label = badge + ' ' + rangeLabel(week);
     ui.planAdded = { recipeId: recipe.id, weekId: week.id, dishId: dish.id };
@@ -8681,9 +8735,9 @@ button.drop-zone:active { background: var(--card); }
       navigate('#/plan');
     }
 
-    showToast('已加入' + label + ' · 第 ' + (rowIndex + 1) + ' 组 · ' + pos, {
+    showToast('Added to "' + label + '" · Group ' + (rowIndex + 1) + ' · ' + pos, {
       tone: 'success',
-      actionLabel: '查看计划',
+      actionLabel: 'View plan',
       onAction: function () {
         ui.planAdded = null;
         ui.pendingFocusWeekId = week.id;
@@ -8696,7 +8750,7 @@ button.drop-zone:active { background: var(--card); }
   function viewRecipeDetail(id) {
     const r = getRecipe(id);
     if (!r) {
-      return viewNotFound('没有找到这道食谱', '它可能已经被删除，或者链接不对。', '#/recipes', '返回食谱库');
+      return viewNotFound('Recipe not found', 'It may have been deleted, or the link is wrong.', '#/recipes', 'Back to Recipes');
     }
     const tone = recipeToneClass(r);
     const ings = r.ingredients || [];
@@ -8705,11 +8759,11 @@ button.drop-zone:active { background: var(--card); }
 
     let html = '<div class="detail-wrap">';
     html += '<div class="detail-topbar">' +
-      '<a class="back-link" href="#/recipes">' + icon('arrowLeft') + '全部食谱</a>' +
+      '<a class="back-link" href="#/recipes">' + icon('arrowLeft') + 'All recipes</a>' +
       '<div class="detail-actions">' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="addRecipeToCurrentWeek(\'' + escAttr(r.id) + '\')">' + icon('calendarDays') + '加入本周计划</button>' +
-        '<a class="btn btn-secondary btn-sm" href="#/recipes/' + encodeURIComponent(r.id) + '/edit">' + icon('edit') + '编辑</a>' +
-        '<button type="button" class="icon-btn danger" onclick="deleteRecipe(\'' + escAttr(r.id) + '\')" title="删除食谱" aria-label="删除食谱">' + icon('trash') + '</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" onclick="addRecipeToCurrentWeek(\'' + escAttr(r.id) + '\')">' + icon('calendarDays') + 'Add to week plan</button>' +
+        '<a class="btn btn-secondary btn-sm" href="#/recipes/' + encodeURIComponent(r.id) + '/edit">' + icon('edit') + 'Edit</a>' +
+        '<button type="button" class="icon-btn danger" onclick="deleteRecipe(\'' + escAttr(r.id) + '\')" title="Delete recipe" aria-label="Delete recipe">' + icon('trash') + '</button>' +
       '</div>' +
     '</div>';
 
@@ -8718,14 +8772,14 @@ button.drop-zone:active { background: var(--card); }
     const chips = [];
     if (r.time) chips.push('<span class="meta-chip">' + icon('clock') + esc(r.time) + '</span>');
     if (r.servings) chips.push('<span class="meta-chip">' + icon('users') + esc(r.servings) + '</span>');
-    chips.push('<span class="meta-chip">' + icon('list') + ings.length + ' 样食材</span>');
-    chips.push('<span class="meta-chip">' + icon('utensils') + steps.length + ' 步做法</span>');
+    chips.push('<span class="meta-chip">' + icon('list') + ings.length + ' ingredients</span>');
+    chips.push('<span class="meta-chip">' + icon('utensils') + steps.length + ' steps</span>');
     (r.tags || []).forEach(function (t) { chips.push('<span class="meta-chip tag">#' + esc(t) + '</span>'); });
 
     html += '<section class="recipe-hero ' + tone + '" aria-labelledby="recipeTitle">' +
       '<span class="recipe-hero-glyph" aria-hidden="true">' + esc(recipeGlyphChar(r.name)) + '</span>' +
       '<div class="recipe-hero-main">' +
-        '<div class="eyebrow no-line">Recipe · 家常快手</div>' +
+        '<div class="eyebrow no-line">Recipe · Quick &amp; home-style</div>' +
         '<h1 class="recipe-hero-title" id="recipeTitle">' + esc(r.name) + '</h1>' +
         (r.description ? '<p class="recipe-hero-desc">' + esc(r.description) + '</p>' : '') +
         '<div class="meta-chips">' + chips.join('') + '</div>' +
@@ -8734,19 +8788,19 @@ button.drop-zone:active { background: var(--card); }
 
     html += '<div class="recipe-layout">';
 
-    html += '<aside class="ingredients-panel" aria-label="食材">' +
-      '<div class="panel-head"><h2>食材</h2><span class="panel-note">' + esc(r.servings || (ings.length + ' 样')) + '</span></div>';
+    html += '<aside class="ingredients-panel" aria-label="Ingredients">' +
+      '<div class="panel-head"><h2>Ingredients</h2><span class="panel-note">' + esc(r.servings || (ings.length + ' items')) + '</span></div>';
     if (ings.length) {
       html += '<ul class="ing-list">' + ings.map(function (ing) {
         return '<li><span class="ing-name">' + esc(ing.name) + '</span><span class="ing-amount">' + esc(ing.amount || '') + '</span></li>';
       }).join('') + '</ul>';
     } else {
-      html += '<p class="ing-empty">还没有食材。点右上角「编辑」补充。</p>';
+      html += '<p class="ing-empty">No ingredients yet. Tap "Edit" at the top right to add them.</p>';
     }
     html += '</aside>';
 
     html += '<div class="recipe-main">';
-    html += '<div class="section-head"><h2 class="section-title">做法<small>Steps · ' + steps.length + ' 步</small></h2></div>';
+    html += '<div class="section-head"><h2 class="section-title">Steps<small>' + steps.length + ' total</small></h2></div>';
     if (steps.length) {
       html += '<ol class="step-list">' + steps.map(function (s, i) {
         const subs = s.substeps || [];
@@ -8759,19 +8813,19 @@ button.drop-zone:active { background: var(--card); }
         '</li>';
       }).join('') + '</ol>';
     } else {
-      html += '<p class="ing-empty">还没有做法步骤。点右上角「编辑」补充。</p>';
+      html += '<p class="ing-empty">No steps yet. Tap "Edit" at the top right to add them.</p>';
     }
 
     if (tips.length) {
       html += '<div class="tips-card">' +
-        '<div class="tips-head">' + icon('tip') + '小贴士</div>' +
+        '<div class="tips-head">' + icon('tip') + 'Tips</div>' +
         '<ol>' + tips.map(function (t) { return '<li>' + esc(t).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ol>' +
       '</div>';
     }
 
     if (r.sourceText) {
       html += '<details class="source-box">' +
-        '<summary>查看导入的原始文本</summary>' +
+        '<summary>View imported source text</summary>' +
         '<pre>' + esc(r.sourceText) + '</pre>' +
       '</details>';
     }
@@ -8790,10 +8844,10 @@ button.drop-zone:active { background: var(--card); }
       });
     });
     const ok = await confirmDialog({
-      title: '删除「' + recipe.name + '」？',
-      message: '食谱会从食谱库里移除，删除后无法撤销。' +
-        (used ? '计划中有 ' + used + ' 处用到了它，删除后会保留菜名，但不再关联食谱。' : '目前没有计划用到它。'),
-      confirmLabel: '删除食谱',
+      title: 'Delete "' + recipe.name + '"?',
+      message: 'This recipe will be removed from the Recipe Library. This cannot be undone.' +
+        (used ? ' It is used in ' + used + (used === 1 ? ' planned dish' : ' planned dishes') + '; those dishes keep their names but will no longer link to a recipe.' : ' No planned meals use it right now.'),
+      confirmLabel: 'Delete recipe',
       danger: true
     });
     if (!ok) return;
@@ -8821,7 +8875,7 @@ button.drop-zone:active { background: var(--card); }
     }
     saveData();
     navigate('#/recipes');
-    showToast('已删除食谱「' + recipe.name + '」' + (used ? '，计划里的菜名已保留为自定义菜' : ''), { tone: 'info' });
+    showToast('Deleted recipe "' + recipe.name + '"' + (used ? '. Planned dishes kept as custom dishes.' : ''), { tone: 'info' });
   }
 
   /* ============================================================
@@ -8951,12 +9005,12 @@ button.drop-zone:active { background: var(--card); }
     let result;
     try {
       if (!window.RecipeParser || typeof window.RecipeParser.parseRecipeText !== 'function') {
-        result = { ok: false, error: '文本解析器没有加载成功，请刷新页面后重试。' };
+        result = { ok: false, error: 'The text parser failed to load. Please refresh the page and try again.' };
       } else {
         result = window.RecipeParser.parseRecipeText(e.pasteText, { name: e.pasteName.trim() });
       }
     } catch (err) {
-      result = { ok: false, error: '解析时出错：' + (err && err.message ? err.message : '未知错误') };
+      result = { ok: false, error: 'Parsing error: ' + (err && err.message ? err.message : 'Unknown error') };
     }
     return { empty: false, result: result };
   }
@@ -8965,15 +9019,15 @@ button.drop-zone:active { background: var(--card); }
     const info = parseEditorPaste();
     if (info.empty) {
       return '<div class="preview-empty">' + icon('clipboard') +
-        '<b>粘贴后实时预览</b>' +
-        '<span>把整段食谱文本粘贴到左边，这里会马上显示识别到的菜名、食材、步骤和小贴士。<br>支持「食材 / 做法步骤」分节式、「用料 / 步骤 N」的下厨房式，以及「1. 备料 / 2. 过程」加缩进子步骤的分组步骤式。</span>' +
+        '<b>Live preview as you paste</b>' +
+        '<span>Paste a whole recipe on the left and the detected dish name, ingredients, steps and tips will show up here right away.<br>Supports sectioned text with headings like "食材" and "做法步骤", Xiachufang-style "用料" / "步骤 N", and grouped steps such as "1. 备料" / "2. 过程" with indented substeps.</span>' +
       '</div>';
     }
     const res = info.result;
     if (!res || !res.ok) {
-      return '<div class="preview-head"><span class="preview-format fail">' + icon('alert') + '未识别</span></div>' +
-        '<div class="preview-error">' + esc((res && res.error) || '无法识别这段文本') + '</div>' +
-        '<div class="preview-warnings"><span>分节式通常有「食材」「做法步骤」「小贴士」等小标题；步骤编号式通常有「步骤 1」这类编号；分组步骤式通常有「1. 备料」「2. 过程」这类主步骤，下面用 Tab 或空格缩进写子步骤。也可以切到「手动填写」，或点左下角「直接手动填写」。</span></div>';
+      return '<div class="preview-head"><span class="preview-format fail">' + icon('alert') + 'Not recognized</span></div>' +
+        '<div class="preview-error">' + esc((res && res.error) || 'Could not parse this text') + '</div>' +
+        '<div class="preview-warnings"><span>Sectioned recipes usually have headings like "食材", "做法步骤" and "小贴士". Numbered-step recipes usually have markers like "步骤 1". Grouped-step recipes have main steps like "1. 备料" and "2. 过程", with substeps indented below using Tab or spaces. You can also switch to "Manual", or tap "Fill in manually" at the bottom left.</span></div>';
     }
 
     const e = ui.editor;
@@ -8982,17 +9036,17 @@ button.drop-zone:active { background: var(--card); }
     if (res.name) {
       title = '<h4 class="preview-title">' + esc(res.name) + '</h4>';
     } else if (e && e.form.name.trim()) {
-      title = '<h4 class="preview-title missing">未识别到菜名，将沿用表单菜名「' + esc(clipText(e.form.name.trim(), 18)) + '」</h4>';
+      title = '<h4 class="preview-title missing">No dish name detected. Using the form name "' + esc(clipText(e.form.name.trim(), 18)) + '"</h4>';
     } else {
-      title = '<h4 class="preview-title missing">未识别到菜名，请在上方填写</h4>';
+      title = '<h4 class="preview-title missing">No dish name detected. Please enter it above.</h4>';
     }
 
     const ings = res.ingredients || [];
     const steps = res.steps || [];
     const tips = res.tips || [];
     let html = '<div class="preview-head">' +
-      '<span class="preview-format">' + icon('sparkles') + esc(res.formatLabel || '已识别') + '</span>' +
-      '<span class="pill herb">实时预览</span>' +
+      '<span class="preview-format">' + icon('sparkles') + esc(res.formatLabel || 'Recognized') + '</span>' +
+      '<span class="pill herb">Live preview</span>' +
     '</div>' + title;
 
     if (res.description) {
@@ -9000,30 +9054,30 @@ button.drop-zone:active { background: var(--card); }
     }
 
     html += '<div class="preview-stats">' +
-      '<span class="pill herb">' + ings.length + ' 样食材</span>' +
-      '<span class="pill accent">' + steps.length + ' 步做法</span>' +
-      (tips.length ? '<span class="pill gold">' + tips.length + ' 条小贴士</span>' : '') +
+      '<span class="pill herb">' + ings.length + ' ingredients</span>' +
+      '<span class="pill accent">' + steps.length + ' steps</span>' +
+      (tips.length ? '<span class="pill gold">' + tips.length + ' tips</span>' : '') +
       (res.servings ? '<span class="pill">' + esc(res.servings) + '</span>' : '') +
     '</div>';
 
     if (ings.length) {
-      html += '<div class="preview-section-label">食材预览</div><ul class="preview-list">' +
+      html += '<div class="preview-section-label">Ingredients preview</div><ul class="preview-list">' +
         ings.slice(0, 4).map(function (ing, i) {
-          return '<li><span class="n">' + pad2(i + 1) + '</span><span class="t"><b>' + esc(ing.name || '（未命名）') + '</b>' + (ing.amount ? ' · ' + esc(clipText(ing.amount, 34)) : '') + '</span></li>';
+          return '<li><span class="n">' + pad2(i + 1) + '</span><span class="t"><b>' + esc(ing.name || '(Untitled)') + '</b>' + (ing.amount ? ' · ' + esc(clipText(ing.amount, 34)) : '') + '</span></li>';
         }).join('') +
-        (ings.length > 4 ? '<li><span class="t preview-more">还有 ' + (ings.length - 4) + ' 样食材，填入表单后可查看全部</span></li>' : '') +
+        (ings.length > 4 ? '<li><span class="t preview-more">' + (ings.length - 4) + ' more ingredients. Apply to the form to see them all.</span></li>' : '') +
       '</ul>';
     }
 
     if (steps.length) {
-      html += '<div class="preview-section-label">做法预览</div><ul class="preview-list">' +
+      html += '<div class="preview-section-label">Steps preview</div><ul class="preview-list">' +
         steps.slice(0, 4).map(function (s, i) {
           const subs = s.substeps || [];
-          const stepText = richTextToPlain(s.text || '') || '（这一步只有子步骤）';
+          const stepText = richTextToPlain(s.text || '') || '(This step has substeps only)';
           return '<li><span class="n">' + pad2(i + 1) + '</span><span class="t">' + esc(clipText(stepText, 46)) +
-            (subs.length ? ' <span class="pill">含 ' + subs.length + ' 条子步骤</span>' : '') + '</span></li>';
+            (subs.length ? ' <span class="pill">' + subs.length + ' substeps</span>' : '') + '</span></li>';
         }).join('') +
-        (steps.length > 4 ? '<li><span class="t preview-more">还有 ' + (steps.length - 4) + ' 步，填入表单后可继续编辑</span></li>' : '') +
+        (steps.length > 4 ? '<li><span class="t preview-more">' + (steps.length - 4) + ' more steps. Apply to the form to keep editing.</span></li>' : '') +
       '</ul>';
     }
 
@@ -9087,13 +9141,13 @@ button.drop-zone:active { background: var(--card); }
     if (!e) return;
     const info = parseEditorPaste();
     if (info.empty) {
-      showToast('请先粘贴食谱文本', { tone: 'error' });
+      showToast('Paste recipe text first', { tone: 'error' });
       return;
     }
     const res = info.result;
     if (!res || !res.ok) {
       updatePastePreviewUI();
-      showToast((res && res.error) || '没有识别到食材或做法步骤', { tone: 'error' });
+      showToast((res && res.error) || 'No ingredients or steps detected', { tone: 'error' });
       return;
     }
 
@@ -9116,8 +9170,8 @@ button.drop-zone:active { background: var(--card); }
     markEditorDirty();
     renderRoute({ keepScroll: true, animate: false });
 
-    const hint = res.name ? '' : '；菜名没识别到，请补一下';
-    showToast('已识别为「' + (res.formatLabel || '食谱') + '」：' + res.ingredients.length + ' 样食材、' + res.steps.length + ' 步做法' + hint, { tone: 'success' });
+    const hint = res.name ? '' : '; no dish name detected, please add one';
+    showToast('Parsed as "' + (res.formatLabel || 'Recipe') + '": ' + res.ingredients.length + ' ingredients, ' + res.steps.length + ' steps' + hint, { tone: 'success' });
     try { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
     if (!f.name.trim()) {
       const ni = $('#recipeNameInput');
@@ -9137,12 +9191,12 @@ button.drop-zone:active { background: var(--card); }
 
   function ingredientRowsHtml(e) {
     const list = e.form.ingredients;
-    if (!list.length) return '<div class="edit-empty">还没有食材，点右上角「添加食材」。</div>';
+    if (!list.length) return '<div class="edit-empty">No ingredients yet. Tap "Add ingredient" at the top right.</div>';
     return list.map(function (ing, i) {
       return '<div class="ing-edit-row">' +
-        '<input type="text" class="form-input" placeholder="食材，如：鸡蛋" autocomplete="off" value="' + escAttr(ing.name) + '" oninput="onIngredientInput(' + i + ',\'name\',this.value)" aria-label="食材 ' + (i + 1) + ' 名称">' +
-        '<input type="text" class="form-input ing-amount-input" placeholder="用量，如：3 个 / 适量" autocomplete="off" value="' + escAttr(ing.amount) + '" oninput="onIngredientInput(' + i + ',\'amount\',this.value)" aria-label="食材 ' + (i + 1) + ' 用量">' +
-        '<button type="button" class="edit-remove" onclick="removeIngredientRow(' + i + ')" aria-label="删除食材 ' + (i + 1) + '" title="删除这一行">' + icon('x') + '</button>' +
+        '<input type="text" class="form-input" placeholder="Ingredient, e.g. 鸡蛋" autocomplete="off" value="' + escAttr(ing.name) + '" oninput="onIngredientInput(' + i + ',\'name\',this.value)" aria-label="Ingredient ' + (i + 1) + ' name">' +
+        '<input type="text" class="form-input ing-amount-input" placeholder="Amount, e.g. 3 个 / 适量" autocomplete="off" value="' + escAttr(ing.amount) + '" oninput="onIngredientInput(' + i + ',\'amount\',this.value)" aria-label="Ingredient ' + (i + 1) + ' amount">' +
+        '<button type="button" class="edit-remove" onclick="removeIngredientRow(' + i + ')" aria-label="Delete ingredient ' + (i + 1) + '" title="Delete this row">' + icon('x') + '</button>' +
       '</div>';
     }).join('');
   }
@@ -9153,7 +9207,7 @@ button.drop-zone:active { background: var(--card); }
     const wrap = $('#ingredientEditList');
     const count = $('#ingredientCount');
     if (wrap) wrap.innerHTML = ingredientRowsHtml(e);
-    if (count) count.textContent = 'Ingredients · ' + e.form.ingredients.length;
+    if (count) count.textContent = e.form.ingredients.length + ' total';
   }
 
   function onIngredientInput(index, field, value) {
@@ -9178,10 +9232,21 @@ button.drop-zone:active { background: var(--card); }
     }
   }
 
-  function removeIngredientRow(index) {
+  async function removeIngredientRow(index) {
     const e = ui.editor;
-    if (!e || !e.form.ingredients[index]) return;
-    e.form.ingredients.splice(index, 1);
+    const ing = e && e.form.ingredients[index];
+    if (!ing) return;
+    const name = String(ing.name || '').trim();
+    const ok = await confirmDialog({
+      title: name ? 'Delete "' + name + '"?' : 'Delete this ingredient?',
+      message: 'It will be removed from the ingredient list. Save the recipe to keep this change.',
+      confirmLabel: 'Delete ingredient',
+      danger: true
+    });
+    if (!ok) return;
+    const cur = ui.editor;
+    if (!cur || !cur.form.ingredients[index] || cur.form.ingredients[index] !== ing) return;
+    cur.form.ingredients.splice(index, 1);
     markEditorDirty();
     refreshIngredientEditor();
   }
@@ -9198,7 +9263,7 @@ button.drop-zone:active { background: var(--card); }
     if (btn) {
       btn.setAttribute('aria-expanded', s.openSub ? 'true' : 'false');
       const span = btn.querySelector('span');
-      if (span) span.textContent = (s.openSub ? '收起' : '展开') + '子步骤（' + countSubsteps(s.substeps) + '）';
+      if (span) span.textContent = (s.openSub ? 'Hide' : 'Show') + ' substeps (' + countSubsteps(s.substeps) + ')';
     }
   }
 
@@ -9294,33 +9359,33 @@ button.drop-zone:active { background: var(--card); }
 
   function stepCardsHtml(e) {
     const list = e.form.steps;
-    if (!list.length) return '<div class="edit-empty">还没有做法步骤，点右上角「添加步骤」。</div>';
+    if (!list.length) return '<div class="edit-empty">No steps yet. Tap "Add step" at the top right.</div>';
     const hlColor = getHighlightColor();
     return list.map(function (s, i) {
       const n = countSubsteps(s.substeps);
       return '<div class="step-edit-card" data-step-idx="' + i + '" data-active-field="text">' +
         '<div class="step-edit-side">' +
           '<button type="button" class="step-drag-handle" data-drag-step="1"' +
-            ' aria-label="步骤 ' + (i + 1) + '，拖动或按上下方向键调整顺序"' +
-            ' title="拖动排序 · 聚焦后按 ↑ ↓ 移动">' + icon('grip') + '</button>' +
+            ' aria-label="Step ' + (i + 1) + '. Drag or use the up and down arrow keys to reorder"' +
+            ' title="Drag to reorder · focus and press ↑ ↓ to move">' + icon('grip') + '</button>' +
           '<div class="step-edit-no" aria-hidden="true">' + (i + 1) + '</div>' +
         '</div>' +
         '<div class="step-edit-main">' +
-          '<div class="step-fmt-bar" role="toolbar" aria-label="步骤 ' + (i + 1) + ' 文字格式" title="先选中文字再点格式；不选中会直接插入格式标记，作用于当前输入框">' +
-            '<button type="button" class="fmt-btn" title="加粗选中文字（Ctrl+B）；未选中时插入加粗标记" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'bold\')"><span class="fmt-b-mark" aria-hidden="true">B</span>加粗</button>' +
-            '<button type="button" class="fmt-btn" title="用当前颜色高亮选中文字；未选中时插入高亮标记" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'highlight\')"><span class="fmt-hl-dot" aria-hidden="true" style="background:' + escAttr(hlColor) + '"></span>高亮</button>' +
-            '<label class="fmt-color" title="自定义高亮颜色（选中文字后改颜色会直接应用）"><input type="color" class="fmt-color-input" value="' + escAttr(hlColor) + '" aria-label="自定义高亮颜色" onchange="onStepHighlightColor(' + i + ',this.value)" oninput="onStepHighlightColor(' + i + ',this.value)"><span>颜色</span></label>' +
+          '<div class="step-fmt-bar" role="toolbar" aria-label="Step ' + (i + 1) + ' text formatting" title="Select text first, then tap a format; with no selection, format marks are inserted into the current field">' +
+            '<button type="button" class="fmt-btn" title="Bold selected text (Ctrl+B); inserts bold marks when nothing is selected" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'bold\')"><span class="fmt-b-mark" aria-hidden="true">B</span>Bold</button>' +
+            '<button type="button" class="fmt-btn" title="Highlight selected text with the current color; inserts highlight marks when nothing is selected" onmousedown="event.preventDefault()" onclick="applyStepFormat(' + i + ',\'highlight\')"><span class="fmt-hl-dot" aria-hidden="true" style="background:' + escAttr(hlColor) + '"></span>Highlight</button>' +
+            '<label class="fmt-color" title="Custom highlight color (changing it with text selected applies right away)"><input type="color" class="fmt-color-input" value="' + escAttr(hlColor) + '" aria-label="Custom highlight color" onchange="onStepHighlightColor(' + i + ',this.value)" oninput="onStepHighlightColor(' + i + ',this.value)"><span>Color</span></label>' +
           '</div>' +
-          '<textarea class="form-textarea" rows="2" data-step-field="text" placeholder="描述这一步怎么做…" aria-label="步骤 ' + (i + 1) + '" onfocus="setStepActiveField(' + i + ',\'text\')" onblur="rememberStepSelection(' + i + ',\'text\',this)" onselect="rememberStepSelection(' + i + ',\'text\',this)" onkeyup="rememberStepSelection(' + i + ',\'text\',this)" onmouseup="rememberStepSelection(' + i + ',\'text\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'text\')" oninput="onStepInput(' + i + ',\'text\',this.value,this)">' + esc(s.text) + '</textarea>' +
+          '<textarea class="form-textarea" rows="2" data-step-field="text" placeholder="Describe this step…" aria-label="Step ' + (i + 1) + '" onfocus="setStepActiveField(' + i + ',\'text\')" onblur="rememberStepSelection(' + i + ',\'text\',this)" onselect="rememberStepSelection(' + i + ',\'text\',this)" onkeyup="rememberStepSelection(' + i + ',\'text\',this)" onmouseup="rememberStepSelection(' + i + ',\'text\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'text\')" oninput="onStepInput(' + i + ',\'text\',this.value,this)">' + esc(s.text) + '</textarea>' +
           '<div class="step-edit-tools">' +
             '<button type="button" class="substep-toggle" id="substepToggle' + i + '" aria-expanded="' + (s.openSub ? 'true' : 'false') + '" onclick="toggleSubsteps(' + i + ')">' +
-              icon('chevronDown') + '<span>' + (s.openSub ? '收起' : '展开') + '子步骤（' + n + '）</span>' +
+              icon('chevronDown') + '<span>' + (s.openSub ? 'Hide' : 'Show') + ' substeps (' + n + ')</span>' +
             '</button>' +
-            '<button type="button" class="edit-remove" onclick="removeStepRow(' + i + ')" aria-label="删除步骤 ' + (i + 1) + '" title="删除这一步">' + icon('trash') + '</button>' +
+            '<button type="button" class="edit-remove" onclick="removeStepRow(' + i + ')" aria-label="Delete step ' + (i + 1) + '" title="Delete this step">' + icon('trash') + '</button>' +
           '</div>' +
           '<div class="substep-box' + (s.openSub ? ' open' : '') + '" id="substepBox' + i + '">' +
-            '<label for="substepInput' + i + '">子步骤 / 二选一做法（每行一条，同样支持加粗 / 高亮）</label>' +
-            '<textarea class="form-textarea" id="substepInput' + i + '" rows="2" data-step-field="substeps" placeholder="每行写一条子步骤，例如两种炒法…" onfocus="setStepActiveField(' + i + ',\'substeps\')" onblur="rememberStepSelection(' + i + ',\'substeps\',this)" onselect="rememberStepSelection(' + i + ',\'substeps\',this)" onkeyup="rememberStepSelection(' + i + ',\'substeps\',this)" onmouseup="rememberStepSelection(' + i + ',\'substeps\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'substeps\')" oninput="onStepInput(' + i + ',\'substeps\',this.value,this)">' + esc(s.substeps) + '</textarea>' +
+            '<label for="substepInput' + i + '">Substeps / alternative method (one per line; bold and highlight work here too)</label>' +
+            '<textarea class="form-textarea" id="substepInput' + i + '" rows="2" data-step-field="substeps" placeholder="One substep per line, e.g. two ways to stir-fry…" onfocus="setStepActiveField(' + i + ',\'substeps\')" onblur="rememberStepSelection(' + i + ',\'substeps\',this)" onselect="rememberStepSelection(' + i + ',\'substeps\',this)" onkeyup="rememberStepSelection(' + i + ',\'substeps\',this)" onmouseup="rememberStepSelection(' + i + ',\'substeps\',this)" onkeydown="onStepTextareaKeydown(event,' + i + ',\'substeps\')" oninput="onStepInput(' + i + ',\'substeps\',this.value,this)">' + esc(s.substeps) + '</textarea>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -9334,7 +9399,7 @@ button.drop-zone:active { background: var(--card); }
     const wrap = $('#stepEditList');
     const count = $('#stepCount');
     if (wrap) wrap.innerHTML = stepCardsHtml(e);
-    if (count) count.textContent = 'Steps · ' + e.form.steps.length;
+    if (count) count.textContent = e.form.steps.length + ' total';
   }
 
   function onStepInput(index, field, value, ta) {
@@ -9375,10 +9440,24 @@ button.drop-zone:active { background: var(--card); }
     }
   }
 
-  function removeStepRow(index) {
+  async function removeStepRow(index) {
     const e = ui.editor;
-    if (!e || !e.form.steps[index]) return;
-    e.form.steps.splice(index, 1);
+    const step = e && e.form.steps[index];
+    if (!step) return;
+    const subCount = countSubsteps(step.substeps);
+    const hasText = !!(String(step.text || '').trim() || subCount);
+    const ok = await confirmDialog({
+      title: 'Delete Step ' + (index + 1) + '?',
+      message: hasText
+        ? 'This step' + (subCount ? ' and its ' + subCount + (subCount === 1 ? ' substep' : ' substeps') : '') + ' will be removed from the recipe form. Save the recipe to keep this change.'
+        : 'This empty step will be removed from the recipe form.',
+      confirmLabel: 'Delete step',
+      danger: true
+    });
+    if (!ok) return;
+    const cur = ui.editor;
+    if (!cur || !cur.form.steps[index] || cur.form.steps[index] !== step) return;
+    cur.form.steps.splice(index, 1);
     markEditorDirty();
     refreshStepEditor();
   }
@@ -9439,7 +9518,7 @@ button.drop-zone:active { background: var(--card); }
 
     const badge = document.createElement('span');
     badge.className = 'ghost-badge';
-    badge.textContent = '移动步骤';
+    badge.textContent = 'Move step';
 
     const clone = st.sourceEl.cloneNode(true);
     clone.removeAttribute('data-step-idx');
@@ -9657,8 +9736,8 @@ button.drop-zone:active { background: var(--card); }
     const from = Number(index);
     if (!(from >= 0 && from < list.length)) return;
     const to = from + delta;
-    if (to < 0) { showToast('已经是第一步了，不能再往上', { tone: 'info', duration: 1600 }); return; }
-    if (to >= list.length) { showToast('已经是最后一步了，不能再往下', { tone: 'info', duration: 1600 }); return; }
+    if (to < 0) { showToast('Already the first step, cannot move up', { tone: 'info', duration: 1600 }); return; }
+    if (to >= list.length) { showToast('Already the last step, cannot move down', { tone: 'info', duration: 1600 }); return; }
     const moved = list.splice(from, 1)[0];
     list.splice(to, 0, moved);
     markEditorDirty();
@@ -9668,11 +9747,11 @@ button.drop-zone:active { background: var(--card); }
 
   function tipRowsHtml(e) {
     const list = e.form.tips;
-    if (!list.length) return '<div class="edit-empty">还没有小贴士，点右上角「添加小贴士」。</div>';
+    if (!list.length) return '<div class="edit-empty">No tips yet. Tap "Add tip" at the top right.</div>';
     return list.map(function (tip, i) {
       return '<div class="tip-edit-row">' +
-        '<textarea class="form-textarea" rows="2" placeholder="一条小贴士，例如：鸡蛋刚凝固就盛出，回锅后不会变老…" aria-label="小贴士 ' + (i + 1) + '" oninput="onTipInput(' + i + ',this.value)">' + esc(tip) + '</textarea>' +
-        '<button type="button" class="edit-remove" onclick="removeTipRow(' + i + ')" aria-label="删除小贴士 ' + (i + 1) + '" title="删除这一条">' + icon('x') + '</button>' +
+        '<textarea class="form-textarea" rows="2" placeholder="A tip, e.g. 鸡蛋刚凝固就盛出，回锅后不会变老…" aria-label="Tip ' + (i + 1) + '" oninput="onTipInput(' + i + ',this.value)">' + esc(tip) + '</textarea>' +
+        '<button type="button" class="edit-remove" onclick="removeTipRow(' + i + ')" aria-label="Delete tip ' + (i + 1) + '" title="Delete this tip">' + icon('x') + '</button>' +
       '</div>';
     }).join('');
   }
@@ -9683,7 +9762,7 @@ button.drop-zone:active { background: var(--card); }
     const wrap = $('#tipEditList');
     const count = $('#tipCount');
     if (wrap) wrap.innerHTML = tipRowsHtml(e);
-    if (count) count.textContent = 'Tips · ' + e.form.tips.length;
+    if (count) count.textContent = e.form.tips.length + ' total';
   }
 
   function onTipInput(index, value) {
@@ -9708,10 +9787,23 @@ button.drop-zone:active { background: var(--card); }
     }
   }
 
-  function removeTipRow(index) {
+  async function removeTipRow(index) {
     const e = ui.editor;
     if (!e || typeof e.form.tips[index] === 'undefined') return;
-    e.form.tips.splice(index, 1);
+    const tip = e.form.tips[index];
+    const hasText = !!String(tip || '').trim();
+    const ok = await confirmDialog({
+      title: 'Delete this tip?',
+      message: hasText
+        ? 'It will be removed from the tips list. Save the recipe to keep this change.'
+        : 'This empty tip will be removed from the tips list.',
+      confirmLabel: 'Delete tip',
+      danger: true
+    });
+    if (!ok) return;
+    const cur = ui.editor;
+    if (!cur || typeof cur.form.tips[index] === 'undefined' || cur.form.tips[index] !== tip) return;
+    cur.form.tips.splice(index, 1);
     markEditorDirty();
     refreshTipEditor();
   }
@@ -9719,60 +9811,60 @@ button.drop-zone:active { background: var(--card); }
   /* ---------- 编辑器渲染 ---------- */
   function manualPanelHtml(e, isNew, backHref) {
     const f = e.form;
-    const html = '<div class="editor-panel" role="tabpanel" aria-label="手动填写">' +
+    const html = '<div class="editor-panel" role="tabpanel" aria-label="Manual">' +
       '<div class="form-grid">' +
         '<div class="field span-2">' +
-          '<label for="recipeNameInput">菜名 <span class="opt">必填</span></label>' +
-          '<input type="text" class="form-input" id="recipeNameInput" maxlength="60" autocomplete="off" placeholder="例如：番茄炒蛋" value="' + escAttr(f.name) + '" oninput="onManualField(\'name\', this.value)" aria-describedby="nameError">' +
+          '<label for="recipeNameInput">Dish name <span class="opt">Required</span></label>' +
+          '<input type="text" class="form-input" id="recipeNameInput" maxlength="60" autocomplete="off" placeholder="e.g. 番茄炒蛋" value="' + escAttr(f.name) + '" oninput="onManualField(\'name\', this.value)" aria-describedby="nameError">' +
           '<p class="field-error" id="nameError" role="alert"></p>' +
         '</div>' +
         '<div class="field span-2">' +
-          '<label for="recipeDescInput">一句话简介 <span class="opt">选填</span></label>' +
-          '<textarea class="form-textarea" id="recipeDescInput" rows="2" placeholder="口感、适合的场景，或者家人爱吃的理由…" oninput="onManualField(\'description\', this.value)">' + esc(f.description) + '</textarea>' +
+          '<label for="recipeDescInput">Short description <span class="opt">Optional</span></label>' +
+          '<textarea class="form-textarea" id="recipeDescInput" rows="2" placeholder="Texture, when to serve it, or why the family loves it…" oninput="onManualField(\'description\', this.value)">' + esc(f.description) + '</textarea>' +
         '</div>' +
         '<div class="field">' +
-          '<label for="recipeTimeInput">用时 <span class="opt">选填</span></label>' +
-          '<input type="text" class="form-input" id="recipeTimeInput" maxlength="30" autocomplete="off" placeholder="例如：15 分钟" value="' + escAttr(f.time) + '" oninput="onManualField(\'time\', this.value)">' +
+          '<label for="recipeTimeInput">Time <span class="opt">Optional</span></label>' +
+          '<input type="text" class="form-input" id="recipeTimeInput" maxlength="30" autocomplete="off" placeholder="e.g. 15 分钟" value="' + escAttr(f.time) + '" oninput="onManualField(\'time\', this.value)">' +
         '</div>' +
         '<div class="field">' +
-          '<label for="recipeServingsInput">份量 <span class="opt">选填</span></label>' +
-          '<input type="text" class="form-input" id="recipeServingsInput" maxlength="30" autocomplete="off" placeholder="例如：2 人份" value="' + escAttr(f.servings) + '" oninput="onManualField(\'servings\', this.value)">' +
+          '<label for="recipeServingsInput">Servings <span class="opt">Optional</span></label>' +
+          '<input type="text" class="form-input" id="recipeServingsInput" maxlength="30" autocomplete="off" placeholder="e.g. 2 人份" value="' + escAttr(f.servings) + '" oninput="onManualField(\'servings\', this.value)">' +
         '</div>' +
         '<div class="field span-2">' +
-          '<label for="recipeTagsInput">标签 <span class="opt">选填，用顿号、逗号或空格分隔</span></label>' +
-          '<input type="text" class="form-input" id="recipeTagsInput" autocomplete="off" placeholder="例如：下饭、快手、家常" value="' + escAttr(f.tagsText) + '" oninput="onManualField(\'tagsText\', this.value)">' +
+          '<label for="recipeTagsInput">Tags <span class="opt">Optional, separate with commas or spaces</span></label>' +
+          '<input type="text" class="form-input" id="recipeTagsInput" autocomplete="off" placeholder="e.g. 下饭、快手、家常" value="' + escAttr(f.tagsText) + '" oninput="onManualField(\'tagsText\', this.value)">' +
         '</div>' +
       '</div>' +
 
       '<div class="form-block">' +
         '<div class="form-block-head">' +
-          '<h2 class="form-block-title">食材 <small id="ingredientCount">Ingredients · ' + f.ingredients.length + '</small></h2>' +
-          '<button type="button" class="form-add-btn" onclick="addIngredientRow()">' + icon('plus') + '添加食材</button>' +
+          '<h2 class="form-block-title">Ingredients <small id="ingredientCount">' + f.ingredients.length + ' total</small></h2>' +
+          '<button type="button" class="form-add-btn" onclick="addIngredientRow()">' + icon('plus') + 'Add ingredient</button>' +
         '</div>' +
         '<div class="edit-list" id="ingredientEditList">' + ingredientRowsHtml(e) + '</div>' +
       '</div>' +
 
       '<div class="form-block">' +
         '<div class="form-block-head">' +
-          '<h2 class="form-block-title">做法 <small id="stepCount">Steps · ' + f.steps.length + '</small></h2>' +
-          '<button type="button" class="form-add-btn" onclick="addStepRow()">' + icon('plus') + '添加步骤</button>' +
+          '<h2 class="form-block-title">Steps <small id="stepCount">' + f.steps.length + ' total</small></h2>' +
+          '<button type="button" class="form-add-btn" onclick="addStepRow()">' + icon('plus') + 'Add step</button>' +
         '</div>' +
         '<div class="edit-list" id="stepEditList">' + stepCardsHtml(e) + '</div>' +
       '</div>' +
 
       '<div class="form-block">' +
         '<div class="form-block-head">' +
-          '<h2 class="form-block-title">小贴士 <small id="tipCount">Tips · ' + f.tips.length + '</small></h2>' +
-          '<button type="button" class="form-add-btn" onclick="addTipRow()">' + icon('plus') + '添加小贴士</button>' +
+          '<h2 class="form-block-title">Tips <small id="tipCount">' + f.tips.length + ' total</small></h2>' +
+          '<button type="button" class="form-add-btn" onclick="addTipRow()">' + icon('plus') + 'Add tip</button>' +
         '</div>' +
         '<div class="edit-list" id="tipEditList">' + tipRowsHtml(e) + '</div>' +
       '</div>' +
 
       '<div class="editor-actions">' +
-        '<span class="editor-unsaved" id="editorUnsaved"' + (ui.editorDirty ? '' : ' hidden') + '><span class="dot"></span><span>有未保存的更改</span></span>' +
+        '<span class="editor-unsaved" id="editorUnsaved"' + (ui.editorDirty ? '' : ' hidden') + '><span class="dot"></span><span>Unsaved changes</span></span>' +
         '<div class="right">' +
-          '<a class="btn btn-ghost" href="' + backHref + '">取消</a>' +
-          '<button type="button" class="btn btn-primary" id="editorSaveBtn" onclick="saveEditor()">' + icon('check') + (isNew ? '保存食谱' : '保存修改') + '</button>' +
+          '<a class="btn btn-ghost" href="' + backHref + '">Cancel</a>' +
+          '<button type="button" class="btn btn-primary" id="editorSaveBtn" onclick="saveEditor()">' + icon('check') + (isNew ? 'Save recipe' : 'Save changes') + '</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -9782,26 +9874,26 @@ button.drop-zone:active { background: var(--card); }
   function pastePanelHtml(e) {
     const info = parseEditorPaste();
     const canApply = !!(info.result && info.result.ok);
-    return '<div class="editor-panel" role="tabpanel" aria-label="粘贴文本识别">' +
+    return '<div class="editor-panel" role="tabpanel" aria-label="Paste & parse">' +
       '<div class="paste-grid">' +
         '<div class="paste-left">' +
-          '<label class="field-label" for="pasteTextInput">粘贴食谱文本 <span class="opt">支持分节式、下厨房步骤编号式与分组步骤式</span></label>' +
-          '<textarea class="paste-textarea" id="pasteTextInput" spellcheck="false" placeholder="把下厨房、公众号或备忘录里的食谱整段粘贴到这里…&#10;&#10;例如：&#10;食材（约 2 人份）&#10;• 苦瓜 1 根&#10;• 鸡蛋 3 个&#10;&#10;做法步骤&#10;1. 处理苦瓜…" oninput="onPasteInput(this.value)">' + esc(e.pasteText) + '</textarea>' +
+          '<label class="field-label" for="pasteTextInput">Paste recipe text <span class="opt">Supports sectioned, Xiachufang numbered-step and grouped-step formats</span></label>' +
+          '<textarea class="paste-textarea" id="pasteTextInput" spellcheck="false" placeholder="Paste a whole recipe from Xiachufang, WeChat or Notes here…&#10;&#10;Example:&#10;食材（约 2 人份）&#10;• 苦瓜 1 根&#10;• 鸡蛋 3 个&#10;&#10;做法步骤&#10;1. 处理苦瓜…" oninput="onPasteInput(this.value)">' + esc(e.pasteText) + '</textarea>' +
           '<div class="field">' +
-            '<label for="pasteNameInput">菜名 <span class="opt">选填，填写后会覆盖文本里识别到的菜名</span></label>' +
-            '<input type="text" class="paste-name" id="pasteNameInput" maxlength="60" autocomplete="off" placeholder="识别不到菜名时在这里填写" value="' + escAttr(e.pasteName) + '" oninput="onPasteNameInput(this.value)">' +
+            '<label for="pasteNameInput">Dish name <span class="opt">Optional, overrides the name detected in the text</span></label>' +
+            '<input type="text" class="paste-name" id="pasteNameInput" maxlength="60" autocomplete="off" placeholder="Enter the dish name if none is detected" value="' + escAttr(e.pasteName) + '" oninput="onPasteNameInput(this.value)">' +
           '</div>' +
           '<div class="paste-tools">' +
-            '<span class="label">没想好粘贴什么？试试</span>' +
+            '<span class="label">Not sure what to paste? Try</span>' +
             '<button type="button" class="sample-chip" onclick="fillPasteSample(\'A\')">' + esc(PASTE_SAMPLES.A.label) + '</button>' +
             '<button type="button" class="sample-chip" onclick="fillPasteSample(\'B\')">' + esc(PASTE_SAMPLES.B.label) + '</button>' +
             '<button type="button" class="sample-chip" onclick="fillPasteSample(\'C\')">' + esc(PASTE_SAMPLES.C.label) + '</button>' +
           '</div>' +
           '<div class="paste-actions">' +
-            '<button type="button" class="btn btn-primary" id="applyParseBtn" onclick="applyParsedToForm()"' + (canApply ? '' : ' disabled') + '>' + icon('wand') + '识别并填入表单</button>' +
-            '<button type="button" class="btn btn-ghost" onclick="setEditorTab(\'manual\')">直接手动填写</button>' +
+            '<button type="button" class="btn btn-primary" id="applyParseBtn" onclick="applyParsedToForm()"' + (canApply ? '' : ' disabled') + '>' + icon('wand') + 'Parse & fill form</button>' +
+            '<button type="button" class="btn btn-ghost" onclick="setEditorTab(\'manual\')">Fill in manually</button>' +
           '</div>' +
-          '<p class="field-hint">流程：粘贴文本 → 核对右侧预览 → 点「识别并填入表单」→ 在手动表单里检查修改 → 保存食谱。原始文本会一起保留，之后可在食谱页展开查看。</p>' +
+          '<p class="field-hint">How it works: paste text → check the preview on the right → tap "Parse & fill form" → review and edit in the Manual form → save the recipe. The source text is kept too, and can be expanded on the recipe page later.</p>' +
         '</div>' +
         '<aside class="paste-preview" id="pastePreview" aria-live="polite">' + pastePreviewHtml() + '</aside>' +
       '</div>' +
@@ -9833,14 +9925,14 @@ button.drop-zone:active { background: var(--card); }
     }
     let html = '<div class="editor-context" id="editorContext">' + icon('info');
     if (target && target.mode === 'fill') {
-      html += '<span>正在为 <b>' + esc(rangeLabel(target.week)) + '</b> 第 ' + (target.rowIndex + 1) + ' 组新建' +
-        (presetName ? '「<b>' + esc(clipText(presetName, 24)) + '</b>」' : '食谱') +
-        '，保存后会自动排进这一组。</span>';
+      html += '<span>Creating ' + (presetName ? '"<b>' + esc(clipText(presetName, 24)) + '</b>"' : 'a new recipe') +
+        ' for <b>' + esc(rangeLabel(target.week)) + '</b> · Group ' + (target.rowIndex + 1) +
+        '. Saving will add it to this group automatically.</span>';
     } else if (target && target.mode === 'link') {
-      html += '<span>正在为 <b>' + esc(rangeLabel(target.week)) + '</b> 第 ' + (target.rowIndex + 1) + ' 组已有的「<b>' + esc(clipText(target.existingName, 24)) + '</b>」补全食谱，保存后会自动关联并保留在这一组。</span>';
+      html += '<span>Filling in the recipe for "<b>' + esc(clipText(target.existingName, 24)) + '</b>" in <b>' + esc(rangeLabel(target.week)) + '</b> · Group ' + (target.rowIndex + 1) + '. Saving will link it automatically and keep it in this group.</span>';
     } else if (presetName) {
-      html += '<span>菜名已预填为「<b>' + esc(clipText(presetName, 24)) + '</b>」' +
-        (e.link ? '；原来要排入的位置已不可用，保存后只加入食谱库。' : '，保存后加入食谱库。') + '</span>';
+      html += '<span>Dish name is pre-filled as "<b>' + esc(clipText(presetName, 24)) + '</b>"' +
+        (e.link ? '. The original plan spot is no longer available, so saving will only add it to the Recipe Library.' : '. Saving will add it to the Recipe Library.') + '</span>';
     } else {
       return '';
     }
@@ -9852,31 +9944,31 @@ button.drop-zone:active { background: var(--card); }
     const isNew = route.mode !== 'edit';
     if (!isNew) {
       if (!getRecipe(route.id)) {
-        return viewNotFound('没有找到要编辑的食谱', '它可能已经被删除，或者链接不对。', '#/recipes', '返回食谱库');
+        return viewNotFound('Recipe not found', 'It may have been deleted, or the link is wrong.', '#/recipes', 'Back to Recipes');
       }
     }
     const e = ensureEditorForRoute(route);
     if (!e) {
-      return viewNotFound('没有找到要编辑的食谱', '它可能已经被删除，或者链接不对。', '#/recipes', '返回食谱库');
+      return viewNotFound('Recipe not found', 'It may have been deleted, or the link is wrong.', '#/recipes', 'Back to Recipes');
     }
     const backHref = isNew ? '#/recipes' : '#/recipe/' + encodeURIComponent(route.id);
     const tab = e.activeTab === 'paste' ? 'paste' : 'manual';
 
     let html = '<div class="editor-wrap">' +
       '<div class="editor-top">' +
-        '<a class="back-link" href="' + backHref + '">' + icon('arrowLeft') + (isNew ? '全部食谱' : '返回食谱页') + '</a>' +
-        '<span class="drag-hint">' + icon('lock') + '修改会自动暂存在本页，点「' + (isNew ? '保存食谱' : '保存修改') + '」后才写入本地数据</span>' +
+        '<a class="back-link" href="' + backHref + '">' + icon('arrowLeft') + (isNew ? 'All recipes' : 'Back to recipe') + '</a>' +
+        '<span class="drag-hint">' + icon('lock') + 'Changes are held on this page for now. Tap "' + (isNew ? 'Save recipe' : 'Save changes') + '" to write them to your local data.</span>' +
       '</div>' +
       '<div class="editor-title-row">' +
         '<div>' +
-          '<div class="eyebrow">' + (isNew ? 'New Recipe · 新食谱' : 'Edit Recipe · 修改食谱') + '</div>' +
-          '<h1 class="editor-title">' + (isNew ? '新建食谱' : '编辑「' + esc(clipText(e.form.name || '未命名', 22)) + '」') + '</h1>' +
+          '<div class="eyebrow">' + (isNew ? 'New Recipe' : 'Edit Recipe') + '</div>' +
+          '<h1 class="editor-title">' + (isNew ? 'New recipe' : 'Edit "' + esc(clipText(e.form.name || 'Untitled', 22)) + '"') + '</h1>' +
         '</div>' +
       '</div>' +
       editorContextHtml(e, isNew) +
-      '<div class="editor-tabs" role="tablist" aria-label="编辑方式">' +
-        '<button type="button" role="tab" aria-selected="' + (tab === 'manual' ? 'true' : 'false') + '" class="' + (tab === 'manual' ? 'active' : '') + '" onclick="setEditorTab(\'manual\')">' + icon('edit') + '手动填写</button>' +
-        '<button type="button" role="tab" aria-selected="' + (tab === 'paste' ? 'true' : 'false') + '" class="' + (tab === 'paste' ? 'active' : '') + '" onclick="setEditorTab(\'paste\')">' + icon('clipboard') + '粘贴文本识别</button>' +
+      '<div class="editor-tabs" role="tablist" aria-label="Edit mode">' +
+        '<button type="button" role="tab" aria-selected="' + (tab === 'manual' ? 'true' : 'false') + '" class="' + (tab === 'manual' ? 'active' : '') + '" onclick="setEditorTab(\'manual\')">' + icon('edit') + 'Manual</button>' +
+        '<button type="button" role="tab" aria-selected="' + (tab === 'paste' ? 'true' : 'false') + '" class="' + (tab === 'paste' ? 'active' : '') + '" onclick="setEditorTab(\'paste\')">' + icon('clipboard') + 'Paste & parse</button>' +
       '</div>' +
       (tab === 'paste' ? pastePanelHtml(e) : manualPanelHtml(e, isNew, backHref)) +
     '</div>';
@@ -9909,7 +10001,7 @@ button.drop-zone:active { background: var(--card); }
         e.activeTab = 'manual';
         renderRoute({ keepScroll: true, animate: false });
       }
-      showEditorNameError('请先填写菜名');
+      showEditorNameError('Please enter a dish name');
       return;
     }
 
@@ -9919,7 +10011,7 @@ button.drop-zone:active { background: var(--card); }
         e.activeTab = 'manual';
         renderRoute({ keepScroll: true, animate: false });
       }
-      showEditorNameError('已经有一道叫「' + dup.name + '」的食谱了，换个名字吧');
+      showEditorNameError('A recipe named "' + dup.name + '" already exists. Try another name.');
       return;
     }
 
@@ -9944,7 +10036,7 @@ button.drop-zone:active { background: var(--card); }
         try { first.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (err) { /* ignore */ }
         try { first.focus({ preventScroll: true }); } catch (err2) { first.focus(); }
       }
-      showToast('至少填写一样食材或一个步骤，再保存食谱', { tone: 'error' });
+      showToast('Add at least one ingredient or step before saving', { tone: 'error' });
       return;
     }
 
@@ -9976,7 +10068,7 @@ button.drop-zone:active { background: var(--card); }
     } else {
       recipe = getRecipe(e.id);
       if (!recipe) {
-        showToast('这道食谱已经不存在了，可能刚刚被删除', { tone: 'error' });
+        showToast('This recipe no longer exists. It may have just been deleted.', { tone: 'error' });
         return;
       }
       recipe.name = name;
@@ -10027,12 +10119,12 @@ button.drop-zone:active { background: var(--card); }
       ui.pendingFocusWeekId = linkedCtx.week.id;
       ui.pendingFocusDishId = linkedCtx.dish.id;
       navigate('#/plan');
-      showToast('食谱「' + recipe.name + '」已保存，并排进了 ' + rangeLabel(linkedCtx.week), { tone: 'success' });
+      showToast('Recipe "' + recipe.name + '" saved and added to ' + rangeLabel(linkedCtx.week), { tone: 'success' });
       return;
     }
 
     navigate('#/recipe/' + recipe.id);
-    showToast(isNew ? '食谱「' + recipe.name + '」已创建' : '已保存「' + recipe.name + '」的修改', { tone: 'success' });
+    showToast(isNew ? 'Recipe "' + recipe.name + '" created' : 'Saved changes to "' + recipe.name + '"', { tone: 'success' });
   }
 
   function startNewRecipe(tab) {
@@ -10080,11 +10172,11 @@ button.drop-zone:active { background: var(--card); }
     return '<div class="detail-wrap">' +
       '<div class="empty-state" style="margin-top:24px;">' +
         '<div class="empty-ic">' + icon('search') + '</div>' +
-        '<h3>' + esc(title || '没有找到这个页面') + '</h3>' +
-        '<p>' + esc(text || '链接可能写错了，或者内容已经被移动。') + '</p>' +
+        '<h3>' + esc(title || 'Page not found') + '</h3>' +
+        '<p>' + esc(text || 'The link may be wrong, or the content has been moved.') + '</p>' +
         '<div class="empty-actions">' +
-          '<a class="btn btn-primary" href="#/plan">' + icon('calendarDays') + '回到本周计划</a>' +
-          '<a class="btn btn-secondary" href="' + escAttr(backHref || '#/recipes') + '">' + esc(backLabel || '返回食谱库') + '</a>' +
+          '<a class="btn btn-primary" href="#/plan">' + icon('calendarDays') + 'Back to Week Plan</a>' +
+          '<a class="btn btn-secondary" href="' + escAttr(backHref || '#/recipes') + '">' + esc(backLabel || 'Back to Recipes') + '</a>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -10162,32 +10254,32 @@ button.drop-zone:active { background: var(--card); }
     let html = '';
     switch (route.name) {
       case 'plan':
-        document.title = '本周计划 · ' + APP_NAME;
+        document.title = 'Week Plan · ' + APP_NAME;
         html = viewPlan();
         break;
       case 'archive':
-        document.title = (route.weekId ? '归档周期 · ' : '归档时间轴 · ') + APP_NAME;
+        document.title = (route.weekId ? 'Archive Period · ' : 'Archive Timeline · ') + APP_NAME;
         html = viewArchive(route.weekId || null);
         break;
       case 'recipes':
-        document.title = '食谱库 · ' + APP_NAME;
+        document.title = 'Recipes · ' + APP_NAME;
         html = viewRecipes();
         break;
       case 'recipe-detail': {
         const recipe = getRecipe(route.id);
-        document.title = (recipe ? recipe.name : '没找到食谱') + ' · ' + APP_NAME;
+        document.title = (recipe ? recipe.name : 'Recipe not found') + ' · ' + APP_NAME;
         html = viewRecipeDetail(route.id);
         break;
       }
       case 'recipe-editor': {
         const editing = route.mode === 'edit' ? getRecipe(route.id) : null;
-        document.title = (route.mode === 'edit' ? (editing ? '编辑 ' + editing.name : '没找到食谱') : '新建食谱') + ' · ' + APP_NAME;
+        document.title = (route.mode === 'edit' ? (editing ? 'Edit ' + editing.name : 'Recipe not found') : 'New Recipe') + ' · ' + APP_NAME;
         html = viewRecipeEditor(route);
         break;
       }
       default:
-        document.title = '页面不存在 · ' + APP_NAME;
-        html = viewNotFound('这个页面不存在', '链接可能写错了，或者这个页面已经被移动。', '#/plan', '回到本周计划');
+        document.title = 'Page not found · ' + APP_NAME;
+        html = viewNotFound('Page not found', 'The link may be wrong, or this page has been moved.', '#/plan', 'Back to Week Plan');
     }
 
     app.innerHTML = o.animate === false ? html : '<div class="view-enter">' + html + '</div>';
@@ -10222,7 +10314,7 @@ button.drop-zone:active { background: var(--card); }
       if (!exists) {
         if (ui.lastWarnedArchiveId !== route.weekId) {
           ui.lastWarnedArchiveId = route.weekId;
-          showToast('没有找到这个归档周期，可能日期已经改回计划中，或已经被删除', { tone: 'info', duration: 3600 });
+          showToast('Archive period not found — it may have been moved back to the plan or deleted.', { tone: 'info', duration: 3600 });
         }
       } else if (ui.lastWarnedArchiveId === route.weekId) {
         ui.lastWarnedArchiveId = null;
@@ -10271,10 +10363,10 @@ button.drop-zone:active { background: var(--card); }
 
   function confirmDiscardChanges() {
     return confirmDialog({
-      title: '放弃未保存的修改？',
-      message: '这份食谱还没有保存，离开后刚才的修改会丢失。',
-      confirmLabel: '放弃修改',
-      cancelLabel: '继续编辑',
+      title: 'Discard unsaved changes?',
+      message: 'This recipe has not been saved. Your changes will be lost if you leave.',
+      confirmLabel: 'Discard',
+      cancelLabel: 'Keep Editing',
       danger: true
     });
   }
