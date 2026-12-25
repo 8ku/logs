@@ -68,6 +68,7 @@ function dishChipHtml(dish, week, row, rowIndex, slot, opts) {
   html += '<span class="dish-dot' + (linked ? '' : ' custom') + '" aria-hidden="true"></span>';
   html += '<button type="button" class="dish-name' + (linked ? '' : ' custom') + '"' +
     ' onclick="openDishFromPlan(\'' + wid + '\',\'' + rid + '\',' + slot + ')"' +
+    ' aria-label="' + escAttr((linked ? '查看「' + nameAttr + '」的食谱' : '为「' + nameAttr + '」创建食谱') + '，' + posLabel) + '"' +
     ' title="' + (linked ? '查看「' + nameAttr + '」的食谱' : '为「' + nameAttr + '」创建食谱') + '">' +
     esc(name) + '</button>';
 
@@ -114,15 +115,20 @@ function pairRowHtml(week, row, rowIndex, opts) {
   const no = pad2(rowIndex + 1);
   const checked = isRowChecked(week, row);
   const checkLabel = '第 ' + (rowIndex + 1) + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选');
+  const rows = Array.isArray(week.rows) ? week.rows : [];
+  const isFirst = rowIndex === 0;
+  const isLast = rowIndex === rows.length - 1;
 
-  let html = '<div class="pair-row' + (readonly ? ' readonly' : '') + (checked ? ' checked' : '') + '" data-week-id="' + wid + '" data-row-id="' + rid + '">';
+  let html = '<div class="pair-row' + (readonly ? ' readonly' : ' is-editable') + (checked ? ' checked' : '') + '" data-week-id="' + wid + '" data-row-id="' + rid + '">';
 
   if (readonly) {
-    html += '<div class="row-handle static" aria-hidden="true">' + icon('grip') + '<span class="row-no">' + no + '</span></div>';
+    // 展示模式只保留清晰的组序号，不显示不可操作的拖动手柄
+    html += '<div class="row-index" aria-hidden="true"><span class="row-no">' + no + '</span></div>';
   } else {
     html += '<button type="button" class="row-handle" data-drag-row="1" data-week-id="' + wid + '" data-row-id="' + rid + '"' +
       ' aria-label="第 ' + (rowIndex + 1) + ' 组，拖动或按上下方向键调整顺序" title="拖动排序 · 聚焦后按 ↑ ↓ 移动">' +
-      icon('grip') + '<span class="row-no">' + no + '</span></button>';
+      icon('grip') + '<span class="row-no">' + no + '</span></button>' +
+      '<div class="row-edit-label" aria-hidden="true">第 ' + (rowIndex + 1) + ' 组</div>';
   }
 
   const dishes = Array.isArray(row.dishes) ? row.dishes : [];
@@ -143,7 +149,12 @@ function pairRowHtml(week, row, rowIndex, opts) {
     ' aria-label="' + checkLabel + '" title="' + (checked ? '取消勾选这一组' : '勾选这一组（已做）') + '" data-row-index="' + rowIndex + '"' +
     ' onclick="toggleRowChecked(\'' + wid + '\',\'' + rid + '\')"><span class="row-check-circle">' + icon('check') + '</span></button>';
   if (!readonly) {
-    html += '<button type="button" class="row-del" onclick="removeRow(\'' + wid + '\',\'' + rid + '\')"' +
+    // 手机端的上下移动按钮（桌面端隐藏，仍可用拖动 / 方向键）
+    html += '<button type="button" class="row-move row-up" onclick="moveRowBy(\'' + wid + '\',\'' + rid + '\',-1)"' +
+      ' aria-label="第 ' + (rowIndex + 1) + ' 组上移" title="上移这一组"' + (isFirst ? ' disabled' : '') + '>' + icon('arrowUp') + '</button>' +
+      '<button type="button" class="row-move row-down" onclick="moveRowBy(\'' + wid + '\',\'' + rid + '\',1)"' +
+      ' aria-label="第 ' + (rowIndex + 1) + ' 组下移" title="下移这一组"' + (isLast ? ' disabled' : '') + '>' + icon('arrowDown') + '</button>' +
+      '<button type="button" class="row-del" onclick="removeRow(\'' + wid + '\',\'' + rid + '\')"' +
       ' aria-label="删除第 ' + (rowIndex + 1) + ' 组" title="删除这一组">' + icon('trash') + '</button>';
   }
   html += '</div>';
@@ -153,17 +164,48 @@ function pairRowHtml(week, row, rowIndex, opts) {
 }
 
 function syncRowCheckedUI(weekId, rowId, checked) {
+  let weekCheckedCount = 0;
   $$('.pair-row').forEach(function (rowEl) {
-    if (rowEl.dataset.weekId !== weekId || rowEl.dataset.rowId !== rowId) return;
-    rowEl.classList.toggle('checked', checked);
-    const btn = $('.row-check', rowEl);
-    if (!btn || btn.tagName !== 'BUTTON') return;
-    const idx = Number(btn.dataset.rowIndex) + 1;
-    btn.classList.toggle('checked', checked);
-    btn.setAttribute('aria-checked', checked ? 'true' : 'false');
-    btn.setAttribute('aria-label', '第 ' + idx + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选'));
-    btn.title = checked ? '取消勾选这一组' : '勾选这一组（已做）';
+    if (rowEl.dataset.weekId !== weekId) return;
+    if (rowEl.dataset.rowId === rowId) {
+      rowEl.classList.toggle('checked', checked);
+      const btn = $('.row-check', rowEl);
+      if (btn && btn.tagName === 'BUTTON') {
+        const idx = Number(btn.dataset.rowIndex) + 1;
+        btn.classList.toggle('checked', checked);
+        btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+        btn.setAttribute('aria-label', '第 ' + idx + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选'));
+        btn.title = checked ? '取消勾选这一组' : '勾选这一组（已做）';
+      }
+    }
+    if (rowEl.classList.contains('checked')) weekCheckedCount++;
   });
+  // 同步卡片标题下的「已做 N 组」，勾选后不必整页重绘
+  const card = findWeekCardEl(weekId);
+  const sub = card && $('.week-sub', card);
+  if (!sub) return;
+  let done = $('.week-done-count', sub);
+  let sep = $('.week-done-sep', sub);
+  if (weekCheckedCount > 0) {
+    if (!done) {
+      if (!sep) {
+        sep = document.createElement('span');
+        sep.className = 'week-sub-sep week-done-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        sub.appendChild(sep);
+      }
+      done = document.createElement('span');
+      done.className = 'week-done-count';
+      done.innerHTML = icon('check') + '<span class="week-done-text"></span>';
+      sub.appendChild(done);
+    }
+    const text = $('.week-done-text', done);
+    if (text) text.textContent = '已做 ' + weekCheckedCount + ' 组';
+  } else {
+    if (done) done.remove();
+    if (sep) sep.remove();
+  }
 }
 
 function toggleRowChecked(weekId, rowId) {
@@ -189,12 +231,15 @@ function weekCardHtml(week, opts) {
   const rows = Array.isArray(week.rows) ? week.rows : [];
   const badge = archived ? { text: '已归档', cls: 'archived' } : weekBadgeInfo(week);
   const count = weekDishCount(week);
+  const checkedCount = rows.filter(function (r) { return isRowChecked(week, r); }).length;
   const wid = escAttr(week.id);
+  const hasEditDock = !readonly && !!o.editDock;
   const cls = ['week-card'];
   if (o.fresh) cls.push('is-fresh');
   if (o.focus) cls.push('is-focus');
   if (archived) cls.push('is-archived');
   if (editing) cls.push('is-editing');
+  if (hasEditDock) cls.push('has-edit-dock');
 
   let html = '<article class="' + cls.join(' ') + '" data-week-card="' + wid + '" aria-label="' + escAttr(rangeLabel(week)) + (archived ? ' 归档记录' : ' 周计划') + '">';
 
@@ -206,16 +251,20 @@ function weekCardHtml(week, opts) {
         (editing ? '<span class="week-badge editing">编辑中</span>' : '') +
       '</div>' +
       '<h2 class="week-range">' + esc(rangeLabel(week)) + '</h2>' +
+      '<div class="week-sub">' +
+        '<span class="week-count">共 <b>' + count + '</b> 道菜</span>' +
+        (rows.length ? '<span class="week-sub-sep" aria-hidden="true">·</span><span class="week-group-count">' + rows.length + ' 组</span>' : '') +
+        (checkedCount ? '<span class="week-sub-sep week-done-sep" aria-hidden="true">·</span><span class="week-done-count">' + icon('check') + '<span class="week-done-text">已做 ' + checkedCount + ' 组</span></span>' : '') +
+      '</div>' +
     '</div>' +
-    '<div class="week-tools">' +
-      '<span class="week-count">共 <b>' + count + '</b> 道菜</span>';
+    '<div class="week-tools">';
 
   if (readonly) {
     if (archived) {
       html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="编辑这条归档记录" aria-label="编辑这条归档记录">' + icon('edit') + '编辑</button>' +
         '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>';
     } else {
-      html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '</button>' +
+      html += '<button type="button" class="btn btn-secondary btn-sm week-edit-btn" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '编辑</button>' +
         '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这个周期" aria-label="删除这个周期">' + icon('trash') + '</button>';
     }
   } else if (archived) {
@@ -232,7 +281,7 @@ function weekCardHtml(week, opts) {
 
   html += '<div class="week-body">';
   if (rows.length) {
-    html += '<div class="pair-list">' + rows.map(function (row, i) {
+    html += '<div class="pair-list' + (readonly ? ' is-readonly' : '') + '">' + rows.map(function (row, i) {
       return pairRowHtml(week, row, i, o);
     }).join('') + '</div>';
   } else {
@@ -248,20 +297,32 @@ function weekCardHtml(week, opts) {
   html += '</div>';
 
   if (readonly) {
-    html += '<div class="week-body" style="padding-top:0;">' +
+    html += '<div class="week-body week-foot-wrap">' +
       '<div class="week-foot">' +
         (archived
           ? '<span class="drag-hint">' + icon('archive') + '归档记录 · 可补录、编辑、删除或复用到新周期</span>' +
             '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + '复用到新周期</button>'
-          : '<span class="drag-hint">' + icon('edit') + '展示模式 · 可直接勾选，点右上角「编辑」可添加分组、加菜或调整顺序</span>' +
+          : '<span class="drag-hint">' + icon('check') + '点右侧圆圈标记已做，点菜名看食谱；右上角「编辑」可调整本周安排</span>' +
             '<button type="button" class="add-row-btn" onclick="duplicateWeek(\'' + wid + '\')" title="复制这个周期为下一周期">' + icon('clipboard') + '复制为下一周期</button>') +
       '</div></div>';
   } else {
-    html += '<div class="week-body" style="padding-top:0;">' +
+    html += '<div class="week-body week-foot-wrap">' +
       '<div class="week-foot">' +
         '<button type="button" class="add-row-btn" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
-        '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点右上角「完成」</span>' +
+        '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点「完成」</span>' +
       '</div></div>';
+    if (hasEditDock) {
+      // 手机端编辑时固定在底部导航上方，随手加组、随时完成
+      html += '<div class="plan-edit-dock" role="region" aria-label="编辑操作栏">' +
+        '<div class="plan-edit-dock-inner">' +
+          '<span class="plan-edit-dock-note">' + icon('check') + '修改自动保存</span>' +
+          '<div class="plan-edit-dock-actions">' +
+            '<button type="button" class="btn btn-secondary" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
+            '<button type="button" class="btn btn-primary" onclick="finishPlanEdit()">' + icon('check') + '完成</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
   }
 
   html += '</article>';
@@ -279,12 +340,11 @@ function viewPlan() {
   const editingId = ui.planEditId;
   const archivedCount = archivedWeeks().length;
 
-  let html = '<section aria-labelledby="planTitle">' +
-    '<div class="page-hero">' +
+  let html = '<section aria-label="本周计划">' +
+    '<div class="page-hero plan-hero">' +
       '<div class="page-hero-main">' +
         '<div class="eyebrow">Weekly Kitchen · 每周灵活配菜</div>' +
-        // '<h1 class="page-title" id="planTitle">本周<span class="title-mark">快手菜</span>计划</h1>' +
-        // '<p class="page-lead">把一周的晚餐按组安排好：每组可以放一道或多道菜，荤素或口味自由搭配。周期结束日期一过，会自动收进归档时间轴。</p>' +
+        '<p class="page-lead plan-lead">按组排好一周晚餐，做好一组就勾一下；周期结束会自动收进归档。</p>' +
       '</div>' +
       '<div class="hero-stamp" aria-hidden="true"><span>好好<br>吃饭</span></div>' +
       '<div class="hero-actions">' +
@@ -295,7 +355,7 @@ function viewPlan() {
 
   if (weeks.length) {
     html += weeks.map(function (w) {
-      return weekCardHtml(w, { readonly: editingId !== w.id });
+      return weekCardHtml(w, { readonly: editingId !== w.id, editDock: true });
     }).join('');
   } else {
     html += '<div class="empty-state">' +
@@ -918,9 +978,18 @@ function addRow(weekId) {
   const rowEl = $$('.pair-row').find(function (el) { return el.dataset.rowId === row.id; });
   if (rowEl) {
     const btn = $('.slot-add', rowEl);
-    try { rowEl.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { /* ignore */ }
+    // 手机端有固定在底部的编辑操作栏：把新分组滚到操作栏上方，避免「加菜」被挡住
+    const dock = $('.plan-edit-dock');
+    const dockRect = dock ? dock.getBoundingClientRect() : null;
+    const visibleBottom = dockRect && dockRect.height > 0 ? dockRect.top : window.innerHeight;
+    const rect = rowEl.getBoundingClientRect();
+    if (rect.bottom > visibleBottom - 12) {
+      try { window.scrollBy({ top: rect.bottom - visibleBottom + 12, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { window.scrollBy(0, rect.bottom - visibleBottom + 12); }
+    } else if (rect.top < 72) {
+      try { window.scrollBy({ top: rect.top - 84, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e2) { window.scrollBy(0, rect.top - 84); }
+    }
     if (btn) {
-      try { btn.focus({ preventScroll: true }); } catch (e2) { btn.focus(); }
+      try { btn.focus({ preventScroll: true }); } catch (e3) { btn.focus(); }
     }
   }
 }

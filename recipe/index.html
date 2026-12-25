@@ -866,6 +866,9 @@ html[data-theme="dark"] .tone-3 { --tone: #D589A7; --tone-soft: #38222C; --tone-
 html[data-theme="dark"] .tone-4 { --tone: #79B5B1; --tone-soft: #1B3030; --tone-ink: #C3E7E4; }
 html[data-theme="dark"] .tone-5 { --tone: #95A3D4; --tone-soft: #242B42; --tone-ink: #D4DBF5; }
 
+:root { --row-checked-line: rgba(79, 111, 74, .26); }
+html[data-theme="dark"] { --row-checked-line: rgba(143, 180, 138, .24); }
+
 /* ---------- 周期卡片 ---------- */
 .week-card {
   position: relative;
@@ -882,17 +885,16 @@ html[data-theme="dark"] .tone-5 { --tone: #95A3D4; --tone-soft: #242B42; --tone-
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px 20px;
-  padding: 24px 26px 16px;
+  padding: 22px 24px 14px;
 }
-.week-title-wrap { min-width: 0; }
+.week-title-wrap { min-width: 0; flex: 1 1 auto; }
 .week-kicker {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 7px;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 650;
@@ -926,57 +928,71 @@ html[data-theme="dark"] .tone-5 { --tone: #95A3D4; --tone-soft: #242B42; --tone-
 .week-range {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(25px, 3vw, 32px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -.01em;
   color: var(--text);
 }
-.week-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; flex: none; }
-.week-tools .btn.btn-sm { min-height: 34px; padding: 0 10px; border: none;}
-.week-tools .btn.btn-sm .icon { width: 14px; height: 14px; }
-.week-count {
-  margin-right: 4px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+.week-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 6px;
   color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.week-count { margin: 0; color: inherit; white-space: nowrap; }
+.week-count b { color: var(--text); font-family: var(--mono); font-weight: 700; }
+.week-sub-sep { color: var(--line-strong); }
+.week-group-count { white-space: nowrap; }
+.week-done-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--herb-ink);
+  font-weight: 650;
   white-space: nowrap;
 }
-.week-count b { color: var(--text); font-weight: 700; }
-.week-tools .icon-btn { border-color: transparent; background: transparent; color: var(--text-dim); }
+.week-done-count .icon { width: 12px; height: 12px; stroke-width: 2.4; }
+
+.week-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; flex: none; padding-top: 2px; }
+.week-tools .btn.btn-sm { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); box-shadow: none; }
+.week-tools .btn.btn-sm:hover { background: var(--card); border-color: var(--line-strong); }
+.week-tools .btn.btn-sm .icon { width: 14px; height: 14px; }
+.week-tools .btn.btn-primary.btn-sm { background: var(--accent); border-color: var(--accent); color: #FFF8F0; }
+.week-tools .btn.btn-primary.btn-sm:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+html[data-theme="dark"] .week-tools .btn.btn-primary.btn-sm { color: #2A130C; }
+.week-tools .icon-btn { width: 36px; height: 36px; border-color: transparent; background: transparent; color: var(--text-dim); }
 .week-tools .icon-btn:hover { background: var(--hover); color: var(--text); border-color: var(--line); }
-.week-tools .icon-btn.danger {color: var(--rose);}
+.week-tools .icon-btn.danger { color: var(--rose); }
 .week-tools .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
 
-.week-body { padding: 0 26px 22px; }
-.pair-list { display: flex; flex-direction: column; gap: 9px; }
+.week-body { padding: 0 24px 16px; }
+.week-body.week-foot-wrap { padding-top: 0; padding-bottom: 18px; }
+.pair-list { display: flex; flex-direction: column; gap: 8px; }
 
 .pair-row {
   position: relative;
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) auto;
-  align-items: stretch;
-  gap: 6px;
-  padding: 6px 6px 6px 3px;
-  border: 1px solid transparent;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 6px 6px 6px 0;
+  border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--row-bg);
-  transition: background .16s, border-color .16s, opacity .16s;
+  transition: background .16s, border-color .16s, box-shadow .16s, opacity .16s;
 }
-.pair-row.readonly {
-  background-color: transparent;
-  border: none;
-}
-.pair-row:hover { border-color: var(--line); }
-.pair-row.checked { background: var(--herb-soft); }
-.pair-row.checked .dish-chip { box-shadow: none; background: var(--herb-soft); border-color: var(--herb-soft); }
-html[data-theme="dark"] .pair-row.checked .dish-chip {
-  background: var(--herb-soft);
-  border-color: var(--herb-soft);
-}
-.pair-row.checked .dish-name { color: var(--text-soft); }
-.pair-row.checked .dish-chip .dish-dot { background: var(--herb); box-shadow: 0 0 0 3px var(--herb-soft); }
-.pair-row.checked .dish-chip .dish-dot.custom { background: transparent; box-shadow: none; }
+.pair-row:hover { border-color: var(--line-strong); }
+.pair-row.checked { background: var(--herb-soft); border-color: var(--row-checked-line); }
+.pair-row.checked:hover { border-color: var(--row-checked-line); }
+.pair-row.checked .dish-name { color: var(--text-dim); }
+.pair-row.checked .dish-dot { background: var(--herb); box-shadow: 0 0 0 3px var(--herb-soft); }
+.pair-row.checked .dish-dot.custom { background: transparent; box-shadow: none; }
 .pair-row.dragging { opacity: .3; }
 .pair-row.drop-before::before,
 .pair-row.drop-after::after {
@@ -991,19 +1007,53 @@ html[data-theme="dark"] .pair-row.checked .dish-chip {
   z-index: 4;
   pointer-events: none;
 }
-.pair-row.drop-before::before { top: -6px; }
-.pair-row.drop-after::after { bottom: -6px; }
+.pair-row.drop-before::before { top: -7px; }
+.pair-row.drop-after::after { bottom: -7px; }
 
+/* 展示模式的组序号：不再是拖动手柄 */
+.row-index {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.row-no {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: color .16s, background .16s, border-color .16s;
+}
+.pair-row.checked .row-no { color: var(--herb-ink); background: rgba(255, 255, 255, .5); border-color: transparent; }
+html[data-theme="dark"] .pair-row.checked .row-no { background: rgba(0, 0, 0, .16); }
+
+/* 编辑模式的拖动手柄 */
 .row-handle {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  gap: 1px;
   min-width: 0;
+  min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 11px;
   background: transparent;
   color: var(--text-dim);
   cursor: grab;
@@ -1012,26 +1062,32 @@ html[data-theme="dark"] .pair-row.checked .dish-chip {
   -webkit-user-select: none;
   transition: color .16s, background .16s;
 }
-.row-handle:hover { color: var(--accent); background: rgba(0, 0, 0, .035); }
-html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04); }
-.row-handle .icon { width: 15px; height: 15px; }
-.row-no {
-  font-family: var(--mono);
+.row-handle:hover { color: var(--accent); background: rgba(0, 0, 0, .04); }
+html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .05); }
+.row-handle .icon { width: 16px; height: 16px; }
+.row-handle .row-no {
+  display: inline;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
   font-size: 10px;
   font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: .02em;
   opacity: .85;
 }
+.row-edit-label { display: none; }
 
 .row-slots {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 7px;
+  gap: 3px 6px;
   min-width: 0;
 }
-.slot { display: flex; flex: 1 1 158px; max-width: calc(50% - 3.5px); min-width: 0; border-radius: 13px; transition: background .14s, outline-color .14s; }
+.slot { display: flex; flex: 1 1 150px; max-width: calc(50% - 3px); min-width: 0; border-radius: 12px; transition: background .14s, outline-color .14s; }
 .row-slots.is-empty .slot { flex: 1 1 100%; max-width: none; }
 .slot.add-slot { flex: 0 1 104px; max-width: none; margin-left: auto; }
 .slot.add-slot .slot-add { width: 100%; }
@@ -1048,14 +1104,16 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   align-items: center;
   gap: 4px;
   min-width: 0;
-  padding: 4px 4px 4px 6px;
+  padding: 3px 3px 3px 5px;
   border: 1px solid var(--line);
   border-radius: 11px;
   background: var(--card);
-  box-shadow: var(--shadow-sm);
-  transition: border-color .16s, box-shadow .16s, transform .16s, opacity .16s;
+  transition: border-color .16s, background .16s, color .16s, opacity .16s;
 }
-.dish-chip:hover { border-color: var(--line-strong); box-shadow: 0 4px 12px -8px rgba(58, 38, 18, .35); }
+.dish-chip:hover { border-color: var(--line-strong); background: var(--card); }
+.pair-row.checked .dish-chip:not(.readonly) { background: rgba(255, 255, 255, .46); border-color: transparent; }
+html[data-theme="dark"] .pair-row.checked .dish-chip:not(.readonly) { background: rgba(0, 0, 0, .14); border-color: transparent; }
+.pair-row.checked .dish-chip:not(.readonly):hover { border-color: var(--row-checked-line); }
 .dish-chip.drag-source { opacity: .28; border-style: dashed; box-shadow: none; }
 .dish-chip.flash { animation: dishFlash 1.8s ease both; }
 .dish-chip.flash-tone { border-color: var(--accent); }
@@ -1064,11 +1122,11 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   flex: none;
   display: grid;
   place-items: center;
-  width: 21px;
-  height: 34px;
+  width: 24px;
+  height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
   color: var(--text-dim);
   cursor: grab;
@@ -1078,16 +1136,15 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   transition: color .15s, background .15s;
 }
 .dish-handle:hover { color: var(--accent); background: var(--row-bg); }
-.dish-handle .icon { width: 13px; height: 13px; }
+.dish-handle .icon { width: 14px; height: 14px; }
 
 .dish-dot {
   flex: none;
   width: 7px;
   height: 7px;
-  margin: 0 2px 0 0;
+  margin: 0 3px 0 0;
   border-radius: 50%;
   background: var(--tone, var(--herb));
-  box-shadow: 0 0 0 3px var(--herb-soft);
   --dot-soft: var(--tone-soft, var(--herb-soft));
   box-shadow: 0 0 0 3px var(--dot-soft);
 }
@@ -1096,8 +1153,8 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
 .dish-name {
   flex: 1;
   min-width: 0;
-  min-height: 34px;
-  padding: 5px 2px;
+  min-height: 36px;
+  padding: 6px 2px;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -1105,34 +1162,35 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.4;
   text-align: left;
   overflow-wrap: anywhere;
   cursor: pointer;
   transition: color .15s;
-  text-decoration: underline solid var(--text-dim);
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 .dish-name:hover { color: var(--accent); }
-.dish-name.custom { font-weight: 500; color: var(--text-soft); text-decoration: none;}
+.dish-chip.readonly .dish-name:hover,
+.dish-chip.readonly .dish-name:focus-visible { text-decoration: underline dotted var(--text-dim); text-underline-offset: 4px; }
+.dish-name.custom { font-weight: 500; color: var(--text-soft); }
 .dish-name.custom:hover { color: var(--accent); }
 
 .dish-remove {
   flex: none;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 30px;
+  width: 32px;
+  height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
   color: var(--text-dim);
   cursor: pointer;
   transition: background .15s, color .15s;
 }
 .dish-remove:hover { background: var(--rose-soft); color: var(--rose); }
-.dish-remove .icon { width: 13px; height: 13px; }
+.dish-remove .icon { width: 14px; height: 14px; }
 
 .slot-add {
   flex: 1;
@@ -1145,9 +1203,9 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   border: 1px dashed var(--line-strong);
   border-radius: 11px;
   background: transparent;
-  color: var(--text-dim);
+  color: var(--text-soft);
   font-size: 12.5px;
-  font-weight: 550;
+  font-weight: 600;
   cursor: pointer;
   transition: border-color .16s, color .16s, background .16s;
 }
@@ -1159,18 +1217,18 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   flex: none;
 }
 .row-check {
   flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 34px;
+  width: 38px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 11px;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -1178,13 +1236,13 @@ html[data-theme="dark"] .row-handle:hover { background: rgba(255, 255, 255, .04)
   -webkit-tap-highlight-color: transparent;
   transition: background .15s;
 }
-.row-check:hover { background: rgba(0, 0, 0, .035); }
-html[data-theme="dark"] .row-check:hover { background: rgba(255, 255, 255, .04); }
+.row-check:hover { background: rgba(0, 0, 0, .04); }
+html[data-theme="dark"] .row-check:hover { background: rgba(255, 255, 255, .05); }
 .row-check-circle {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 25px;
+  height: 25px;
   border: 1.5px solid var(--line-strong);
   border-radius: 50%;
   background: var(--card);
@@ -1198,19 +1256,20 @@ html[data-theme="dark"] .row-check:hover { background: rgba(255, 255, 255, .04);
 html[data-theme="dark"] .row-check.checked .row-check-circle { color: #1E2A1C; }
 .row-check:active .row-check-circle { transform: scale(.92); }
 
+.row-move { display: none; }
 .row-del {
   align-self: center;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 32px;
+  width: 34px;
+  height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-dim);
   cursor: pointer;
-  opacity: .6;
+  opacity: .55;
   transition: opacity .15s, background .15s, color .15s;
 }
 .pair-row:hover .row-del, .row-del:focus-visible { opacity: 1; }
@@ -1223,7 +1282,7 @@ html[data-theme="dark"] .row-check.checked .row-check-circle { color: #1E2A1C; }
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 26px 14px;
+  padding: 22px 14px;
   border: 1px dashed var(--line-strong);
   border-radius: 15px;
   color: var(--text-soft);
@@ -1238,13 +1297,13 @@ html[data-theme="dark"] .row-check.checked .row-check-circle { color: #1E2A1C; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
-  margin-top: 16px;
+  margin-top: 0;
 }
 .add-row-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 38px;
   padding: 0 13px;
   border: 1px dashed var(--line-strong);
   border-radius: 999px;
@@ -1422,83 +1481,213 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
 .tl-item .week-body { padding: 0 22px 18px; }
 .tl-item .week-range { font-size: clamp(22px, 2.6vw, 28px); }
 
-/* 只读的已归档分组 */
+/* 只读列表：不要卡片边框和底色，像清单一样紧凑排列 */
+.pair-list.is-readonly { gap: 0; }
+.pair-list.is-readonly .pair-row + .pair-row { border-top: 1px solid var(--line); }
 .pair-row.readonly {
-  grid-template-columns: 38px minmax(0, 1fr) auto;
-  padding: 6px 7px 6px 3px;
-  /* background: var(--card-2); */
-  background: var(--card);
-  border-color: var(--line);
+  grid-template-columns: 36px minmax(0, 1fr) 40px;
+  gap: 2px;
+  min-height: 40px;
+  padding: 0 2px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.pair-row.readonly:hover { border-color: var(--line); }
-.pair-row.readonly.checked { background: var(--herb-soft); border-color: transparent; }
-.pair-row.readonly.checked:hover { border-color: var(--line); }
-.row-handle.static { cursor: default; pointer-events: none; }
-.dish-chip.readonly { box-shadow: none; background: var(--card); border: none;}
-.dish-chip.readonly:hover { box-shadow: none; }
-.dish-chip.readonly .dish-name { cursor: pointer; }
+.pair-row.readonly:hover,
+.pair-row.readonly.checked,
+.pair-row.readonly.checked:hover { background: transparent; border-color: transparent; }
+.pair-row.readonly .row-index { justify-content: flex-start; padding-left: 2px; }
+.pair-row.readonly .row-no {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.pair-row.readonly.checked .row-no { color: var(--herb-ink); background: transparent; }
+.pair-row.readonly .row-slots { gap: 0 4px; align-items: center; }
+.pair-row.readonly .row-actions { gap: 0; }
+.pair-row.readonly .row-check { width: 40px; height: 40px; }
+.pair-row.readonly.checked .dish-dot { box-shadow: none; }
+.dish-chip.readonly { box-shadow: none; background: transparent; border-color: transparent; padding: 0; gap: 4px; }
+.dish-chip.readonly:hover { box-shadow: none; background: transparent; border-color: transparent; }
+.dish-chip.readonly .dish-name { cursor: pointer; padding: 4px 0; min-height: 34px; line-height: 1.35; }
 .slot-empty-ro {
   flex: 1 1 100%;
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  border: 1px dashed var(--line);
-  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 2px;
   color: var(--text-dim);
   font-size: 12.5px;
-  opacity: .7;
+  opacity: .75;
 }
 .archive-empty-card { margin-top: 10px; }
+
+/* ---------- 手机端编辑操作栏 ---------- */
+.plan-edit-dock { display: none; }
 
 /* ---------- 计划页响应式 ---------- */
 @media (max-width: 760px) {
   .page-hero { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 22px; }
   .page-title { font-size: clamp(32px, 10vw, 42px); margin: 8px 0 10px; }
-  .page-lead { font-size: 14px; margin-top: 6px;}
+  .page-lead { font-size: 14px; margin-top: 6px; }
   .hero-actions { width: 100%; }
   .hero-stamp { display: none; }
 
+  /* 本周页：无标题，双列操作直接置顶 */
+  .page-hero.plan-hero { gap: 10px; margin: 0 0 16px; }
+  .plan-hero .eyebrow, .plan-hero .plan-lead { display: none; }
+  .plan-hero .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .plan-hero .hero-actions .btn { min-height: 44px; padding: 0 10px; font-size: 13.5px; }
+
   .week-card { border-radius: 19px; margin-bottom: 18px; }
-  .week-head { padding: 18px 16px 13px; gap: 10px 12px; }
-  .week-range { font-size: clamp(23px, 7.2vw, 29px); }
-  .week-kicker { font-size: 10.5px; margin-bottom: 6px; }
-  .week-count { font-size: 10.5px; }
-  .week-tools { gap: 4px; }
-  .week-tools .btn.btn-sm { min-height: 34px; padding: 0 9px; font-size: 12px;}
-  .week-body { padding: 0 13px 15px; }
-  .pair-list { gap: 7px; }
-
-  .pair-row {
-    grid-template-columns: 23px minmax(0, 1fr) auto;
-    gap: 3px;
-    padding: 5px 4px 5px 1px;
-    border-radius: 13px;
+  .week-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "kicker tools" "range range" "sub sub";
+    align-items: center;
+    gap: 2px 10px;
+    padding: 12px 14px 10px;
   }
-  .row-no { display: none; }
-  .row-handle { border-radius: 8px; }
-  .row-handle .icon { width: 14px; height: 14px; }
-  .row-slots { gap: 5px; }
-  .slot { flex-basis: 96px; max-width: calc(50% - 2.5px); }
-  .row-slots.is-empty .slot { max-width: none; }
-  .slot.add-slot { flex: 1 1 100%; max-width: none; margin-left: 0; }
-  .slot.add-slot .slot-add { min-height: 36px; padding: 2px 4px; }
-  .row-actions { gap: 0; }
-  .row-check { width: 26px; height: 38px; }
-  .row-check-circle { width: 22px; height: 22px; }
-  .row-check .icon { width: 13px; height: 13px; }
-  .row-del { width: 26px; height: 34px; opacity: .75; }
-  .dish-chip { padding: 3px 2px 3px 1px; gap: 1px; border-radius: 10px; }
-  .dish-handle { width: 18px; height: 36px; border-radius: 6px; }
-  .dish-handle .icon { width: 12px; height: 12px; }
-  .dish-dot { display: none; }
-  .dish-name { font-size: 13.5px; line-height: 1.4; padding: 5px 1px; min-height: 36px; }
-  .dish-remove { width: 23px; height: 34px; border-radius: 7px; }
-  .slot-add { min-height: 44px; padding: 4px; font-size: 12px; border-radius: 10px; gap: 3px; }
-  .slot-add .icon { width: 13px; height: 13px; }
+  .week-head .week-title-wrap { display: contents; }
+  .week-kicker { grid-area: kicker; margin: 0; min-height: 32px; align-content: center; gap: 5px; font-size: 10px; letter-spacing: .09em; }
+  .week-card.is-editing .week-kicker .week-badge:not(.editing),
+  .week-card.is-editing .week-kicker .wk-sep,
+  .week-card.is-editing .week-kicker .wk-year { display: none; }
+  .week-range { grid-area: range; font-size: clamp(24px, 7.4vw, 29px); }
+  .week-sub { grid-area: sub; margin-top: 0; font-size: 11.5px; gap: 3px 5px; }
+  .week-tools { grid-area: tools; gap: 4px; padding-top: 0; align-self: center; }
+  .week-tools .btn.btn-sm { min-height: 36px; padding: 0 10px; font-size: 12px; gap: 4px; }
+  .week-tools .icon-btn { width: 36px; height: 36px; }
+  .week-body { padding: 0 12px 13px; }
+  .week-body.week-foot-wrap { padding-bottom: 14px; }
+  .pair-list { gap: 7px; }
+  .pair-list.is-readonly { gap: 0; }
 
-  .week-foot { margin-top: 13px; gap: 8px; }
+  .pair-row.readonly {
+    grid-template-columns: 32px minmax(0, 1fr) 40px;
+    gap: 2px;
+    min-height: 40px;
+    padding: 0 2px 0 0;
+  }
+  .pair-row.readonly .row-index { padding-left: 3px; }
+  .pair-row.readonly .row-no { font-size: 11px; }
+  .row-slots { gap: 2px 4px; align-items: center; }
+  .slot { flex-basis: 96px; max-width: calc(50% - 2px); }
+  .row-slots.is-empty .slot { max-width: none; }
+  .dish-dot { display: block; width: 7px; height: 7px; margin-right: 3px; }
+  .dish-chip.readonly { padding: 0; gap: 4px; }
+  .dish-chip.readonly .dish-name { font-size: 14px; line-height: 1.3; padding: 4px 0; min-height: 34px; }
+  .dish-name { font-size: 14px; line-height: 1.4; }
+  .pair-row.readonly .row-actions { gap: 0; }
+  .pair-row.readonly .row-check { width: 40px; height: 40px; }
+  .row-check { width: 42px; height: 44px; }
+  .row-check-circle { width: 25px; height: 25px; }
+  .slot-empty-ro { min-height: 34px; padding: 0 2px; font-size: 12px; }
+
+  /* 编辑中的分组：顶部是序号 + 排序/删除/勾选，下面整行放菜，触控目标更大 */
+  .pair-row.is-editable {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas: "rail label actions" "slots slots slots";
+    gap: 3px 4px;
+    padding: 2px 3px 6px 1px;
+  }
+  .pair-row.is-editable .row-handle { grid-area: rail; }
+  .row-edit-label {
+    grid-area: label;
+    display: block;
+    align-self: center;
+    min-width: 0;
+    color: var(--text-soft);
+    font-size: 12.5px;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 菜名恢复一行两道，行高更矮、一屏能看到更多组 */
+  .pair-row.is-editable .row-slots { grid-area: slots; flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: 5px 4px; padding: 0 1px 0 2px; }
+  .pair-row.is-editable .slot { flex: 0 1 calc(50% - 2px); max-width: calc(50% - 2px); }
+  .pair-row.is-editable .slot.add-slot { flex: 1 1 100%; max-width: none; margin-left: 0; }
+  .pair-row.is-editable .row-actions { grid-area: actions; }
+  .row-move {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-soft);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .row-move:active { background: var(--hover); color: var(--text); }
+  .row-move[disabled] { opacity: .24; pointer-events: none; }
+  .row-move .icon { width: 16px; height: 16px; }
+  .pair-row.is-editable .row-check { order: 4; width: 40px; height: 40px; }
+  .pair-row.is-editable .row-up { order: 1; }
+  .pair-row.is-editable .row-down { order: 2; }
+  .pair-row.is-editable .row-del { order: 3; width: 38px; height: 40px; opacity: .72; }
+  .pair-row.is-editable .dish-chip { padding: 3px 2px 3px 4px; gap: 2px; border-radius: 10px; }
+  .pair-row.is-editable .dish-dot { display: none; }
+  .pair-row.is-editable .dish-handle { width: 22px; height: 42px; border-radius: 8px; }
+  .pair-row.is-editable .dish-handle .icon { width: 13px; height: 13px; }
+  .pair-row.is-editable .dish-name { font-size: 14px; line-height: 1.4; min-height: 42px; padding: 6px 1px; }
+  .pair-row.is-editable .dish-remove { width: 28px; height: 42px; border-radius: 8px; color: var(--text-soft); }
+  .pair-row.is-editable .slot-add { min-height: 42px; padding: 4px; font-size: 13px; border-radius: 11px; gap: 5px; }
+  .slot-add .icon { width: 14px; height: 14px; }
+
+  .week-foot { margin-top: 0; gap: 8px; }
   .drag-hint { display: none; }
-  .add-row-btn { flex: 1; justify-content: center; min-height: 40px; }
+  .add-row-btn { flex: 1; justify-content: center; min-height: 44px; padding: 0 10px; }
+
+  /* 固定在底部导航上方的编辑栏 */
+  .plan-edit-dock {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(62px + var(--safe-bottom));
+    z-index: 85;
+    border-top: 1px solid var(--line);
+    background: var(--topbar-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 -14px 28px -24px rgba(40, 25, 10, .45);
+  }
+  .plan-edit-dock-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 8px 14px;
+  }
+  .plan-edit-dock-note {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-soft);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .plan-edit-dock-note .icon { flex: none; width: 13px; height: 13px; color: var(--herb); stroke-width: 2.2; }
+  .plan-edit-dock-actions { flex: none; display: flex; align-items: center; gap: 8px; }
+  .plan-edit-dock-actions .btn { min-height: 44px; padding: 0 14px; border-radius: 13px; font-size: 13.5px; }
+  .plan-edit-dock-actions .btn .icon { width: 16px; height: 16px; }
+  .week-card.has-edit-dock .week-foot-wrap { display: none; }
+  body:has(.plan-edit-dock) .toast-root { bottom: calc(146px + var(--safe-bottom)); }
+  .app:has(.plan-edit-dock) { padding-bottom: calc(100px + 68px + var(--safe-bottom)); }
 
   .archive-callout { flex-direction: column; align-items: stretch; padding: 18px; gap: 14px; }
   .archive-callout .btn { align-self: flex-start; }
@@ -1509,24 +1698,37 @@ html[data-theme="dark"] .ghost-badge { color: #2A130C; }
   .tl-year { margin: 22px 0 12px; }
   .tl-year::before { left: -27px; width: 15px; height: 15px; }
   .tl-item::before { left: -25px; top: 24px; width: 9px; height: 9px; }
-  .tl-item .week-head { padding: 16px 14px 10px; }
-  .tl-item .week-body { padding: 0 11px 14px; }
+  .tl-item .week-head { padding: 14px 12px 10px; }
+  .tl-item .week-body { padding: 0 10px 13px; }
+  .tl-item .week-body.week-foot-wrap { padding-top: 0; padding-bottom: 14px; }
   .tl-item .week-range { font-size: 22px; }
-  .pair-row.readonly { grid-template-columns: 22px minmax(0, 1fr) auto; padding: 5px 4px 5px 1px; gap: 2px; }
-  .pair-row.readonly .row-no { display: block; font-size: 9.5px; }
-  .slot-empty-ro { min-height: 44px; font-size: 11.5px; }
 }
 
 @media (max-width: 380px) {
-  .week-body { padding: 0 9px 13px; }
-  .week-head { padding: 16px 12px 12px; }
-  .pair-row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px; }
-  .row-slots { gap: 4px; }
-  .slot { flex-basis: 84px; max-width: calc(50% - 2px); }
-  .dish-name { font-size: 13px; }
-  .dish-handle { width: 16px; }
-  .dish-remove { width: 21px; }
-  .pair-row.readonly { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  .week-head { padding: 13px 12px 10px; }
+  .week-range { font-size: 23px; }
+  .week-kicker { gap: 4px; letter-spacing: .07em; }
+  .week-tools .btn.btn-sm { padding: 0 9px; }
+  .week-tools .icon-btn { width: 34px; height: 34px; }
+  .week-body { padding: 0 9px 12px; }
+  .week-body.week-foot-wrap { padding-bottom: 12px; }
+  .pair-row.readonly { grid-template-columns: 28px minmax(0, 1fr) 38px; }
+  .pair-row.readonly .row-no { font-size: 10.5px; }
+  .pair-row.readonly .row-check { width: 38px; height: 38px; }
+  .slot { flex-basis: 84px; }
+  .dish-chip.readonly .dish-name { font-size: 13.5px; }
+  .pair-row.is-editable { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 3px 2px; }
+  .row-edit-label { font-size: 12px; }
+  .row-move { width: 34px; }
+  .pair-row.is-editable .row-check,
+  .pair-row.is-editable .row-del { width: 36px; }
+  .pair-row.is-editable .dish-handle { width: 20px; }
+  .pair-row.is-editable .dish-remove { width: 26px; }
+  .pair-row.is-editable .dish-name { font-size: 13.5px; }
+  .plan-edit-dock-inner { gap: 6px; padding: 8px 10px; }
+  .plan-edit-dock-actions { gap: 6px; }
+  .plan-edit-dock-actions .btn { padding: 0 11px; }
+  .plan-edit-dock-note { font-size: 10.5px; }
 }
 
 /* ===== css/recipes.css ===== */
@@ -6041,6 +6243,7 @@ button.drop-zone:active { background: var(--card); }
     html += '<span class="dish-dot' + (linked ? '' : ' custom') + '" aria-hidden="true"></span>';
     html += '<button type="button" class="dish-name' + (linked ? '' : ' custom') + '"' +
       ' onclick="openDishFromPlan(\'' + wid + '\',\'' + rid + '\',' + slot + ')"' +
+      ' aria-label="' + escAttr((linked ? '查看「' + nameAttr + '」的食谱' : '为「' + nameAttr + '」创建食谱') + '，' + posLabel) + '"' +
       ' title="' + (linked ? '查看「' + nameAttr + '」的食谱' : '为「' + nameAttr + '」创建食谱') + '">' +
       esc(name) + '</button>';
 
@@ -6087,15 +6290,20 @@ button.drop-zone:active { background: var(--card); }
     const no = pad2(rowIndex + 1);
     const checked = isRowChecked(week, row);
     const checkLabel = '第 ' + (rowIndex + 1) + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选');
+    const rows = Array.isArray(week.rows) ? week.rows : [];
+    const isFirst = rowIndex === 0;
+    const isLast = rowIndex === rows.length - 1;
 
-    let html = '<div class="pair-row' + (readonly ? ' readonly' : '') + (checked ? ' checked' : '') + '" data-week-id="' + wid + '" data-row-id="' + rid + '">';
+    let html = '<div class="pair-row' + (readonly ? ' readonly' : ' is-editable') + (checked ? ' checked' : '') + '" data-week-id="' + wid + '" data-row-id="' + rid + '">';
 
     if (readonly) {
-      html += '<div class="row-handle static" aria-hidden="true">' + icon('grip') + '<span class="row-no">' + no + '</span></div>';
+      // 展示模式只保留清晰的组序号，不显示不可操作的拖动手柄
+      html += '<div class="row-index" aria-hidden="true"><span class="row-no">' + no + '</span></div>';
     } else {
       html += '<button type="button" class="row-handle" data-drag-row="1" data-week-id="' + wid + '" data-row-id="' + rid + '"' +
         ' aria-label="第 ' + (rowIndex + 1) + ' 组，拖动或按上下方向键调整顺序" title="拖动排序 · 聚焦后按 ↑ ↓ 移动">' +
-        icon('grip') + '<span class="row-no">' + no + '</span></button>';
+        icon('grip') + '<span class="row-no">' + no + '</span></button>' +
+        '<div class="row-edit-label" aria-hidden="true">第 ' + (rowIndex + 1) + ' 组</div>';
     }
 
     const dishes = Array.isArray(row.dishes) ? row.dishes : [];
@@ -6116,7 +6324,12 @@ button.drop-zone:active { background: var(--card); }
       ' aria-label="' + checkLabel + '" title="' + (checked ? '取消勾选这一组' : '勾选这一组（已做）') + '" data-row-index="' + rowIndex + '"' +
       ' onclick="toggleRowChecked(\'' + wid + '\',\'' + rid + '\')"><span class="row-check-circle">' + icon('check') + '</span></button>';
     if (!readonly) {
-      html += '<button type="button" class="row-del" onclick="removeRow(\'' + wid + '\',\'' + rid + '\')"' +
+      // 手机端的上下移动按钮（桌面端隐藏，仍可用拖动 / 方向键）
+      html += '<button type="button" class="row-move row-up" onclick="moveRowBy(\'' + wid + '\',\'' + rid + '\',-1)"' +
+        ' aria-label="第 ' + (rowIndex + 1) + ' 组上移" title="上移这一组"' + (isFirst ? ' disabled' : '') + '>' + icon('arrowUp') + '</button>' +
+        '<button type="button" class="row-move row-down" onclick="moveRowBy(\'' + wid + '\',\'' + rid + '\',1)"' +
+        ' aria-label="第 ' + (rowIndex + 1) + ' 组下移" title="下移这一组"' + (isLast ? ' disabled' : '') + '>' + icon('arrowDown') + '</button>' +
+        '<button type="button" class="row-del" onclick="removeRow(\'' + wid + '\',\'' + rid + '\')"' +
         ' aria-label="删除第 ' + (rowIndex + 1) + ' 组" title="删除这一组">' + icon('trash') + '</button>';
     }
     html += '</div>';
@@ -6126,17 +6339,48 @@ button.drop-zone:active { background: var(--card); }
   }
 
   function syncRowCheckedUI(weekId, rowId, checked) {
+    let weekCheckedCount = 0;
     $$('.pair-row').forEach(function (rowEl) {
-      if (rowEl.dataset.weekId !== weekId || rowEl.dataset.rowId !== rowId) return;
-      rowEl.classList.toggle('checked', checked);
-      const btn = $('.row-check', rowEl);
-      if (!btn || btn.tagName !== 'BUTTON') return;
-      const idx = Number(btn.dataset.rowIndex) + 1;
-      btn.classList.toggle('checked', checked);
-      btn.setAttribute('aria-checked', checked ? 'true' : 'false');
-      btn.setAttribute('aria-label', '第 ' + idx + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选'));
-      btn.title = checked ? '取消勾选这一组' : '勾选这一组（已做）';
+      if (rowEl.dataset.weekId !== weekId) return;
+      if (rowEl.dataset.rowId === rowId) {
+        rowEl.classList.toggle('checked', checked);
+        const btn = $('.row-check', rowEl);
+        if (btn && btn.tagName === 'BUTTON') {
+          const idx = Number(btn.dataset.rowIndex) + 1;
+          btn.classList.toggle('checked', checked);
+          btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+          btn.setAttribute('aria-label', '第 ' + idx + ' 组，' + (checked ? '已勾选，点击取消勾选' : '未勾选，点击勾选'));
+          btn.title = checked ? '取消勾选这一组' : '勾选这一组（已做）';
+        }
+      }
+      if (rowEl.classList.contains('checked')) weekCheckedCount++;
     });
+    // 同步卡片标题下的「已做 N 组」，勾选后不必整页重绘
+    const card = findWeekCardEl(weekId);
+    const sub = card && $('.week-sub', card);
+    if (!sub) return;
+    let done = $('.week-done-count', sub);
+    let sep = $('.week-done-sep', sub);
+    if (weekCheckedCount > 0) {
+      if (!done) {
+        if (!sep) {
+          sep = document.createElement('span');
+          sep.className = 'week-sub-sep week-done-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+          sub.appendChild(sep);
+        }
+        done = document.createElement('span');
+        done.className = 'week-done-count';
+        done.innerHTML = icon('check') + '<span class="week-done-text"></span>';
+        sub.appendChild(done);
+      }
+      const text = $('.week-done-text', done);
+      if (text) text.textContent = '已做 ' + weekCheckedCount + ' 组';
+    } else {
+      if (done) done.remove();
+      if (sep) sep.remove();
+    }
   }
 
   function toggleRowChecked(weekId, rowId) {
@@ -6162,12 +6406,15 @@ button.drop-zone:active { background: var(--card); }
     const rows = Array.isArray(week.rows) ? week.rows : [];
     const badge = archived ? { text: '已归档', cls: 'archived' } : weekBadgeInfo(week);
     const count = weekDishCount(week);
+    const checkedCount = rows.filter(function (r) { return isRowChecked(week, r); }).length;
     const wid = escAttr(week.id);
+    const hasEditDock = !readonly && !!o.editDock;
     const cls = ['week-card'];
     if (o.fresh) cls.push('is-fresh');
     if (o.focus) cls.push('is-focus');
     if (archived) cls.push('is-archived');
     if (editing) cls.push('is-editing');
+    if (hasEditDock) cls.push('has-edit-dock');
 
     let html = '<article class="' + cls.join(' ') + '" data-week-card="' + wid + '" aria-label="' + escAttr(rangeLabel(week)) + (archived ? ' 归档记录' : ' 周计划') + '">';
 
@@ -6179,16 +6426,20 @@ button.drop-zone:active { background: var(--card); }
           (editing ? '<span class="week-badge editing">编辑中</span>' : '') +
         '</div>' +
         '<h2 class="week-range">' + esc(rangeLabel(week)) + '</h2>' +
+        '<div class="week-sub">' +
+          '<span class="week-count">共 <b>' + count + '</b> 道菜</span>' +
+          (rows.length ? '<span class="week-sub-sep" aria-hidden="true">·</span><span class="week-group-count">' + rows.length + ' 组</span>' : '') +
+          (checkedCount ? '<span class="week-sub-sep week-done-sep" aria-hidden="true">·</span><span class="week-done-count">' + icon('check') + '<span class="week-done-text">已做 ' + checkedCount + ' 组</span></span>' : '') +
+        '</div>' +
       '</div>' +
-      '<div class="week-tools">' +
-        '<span class="week-count">共 <b>' + count + '</b> 道菜</span>';
+      '<div class="week-tools">';
 
     if (readonly) {
       if (archived) {
         html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startArchiveEdit(\'' + wid + '\')" title="编辑这条归档记录" aria-label="编辑这条归档记录">' + icon('edit') + '编辑</button>' +
           '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这条归档记录" aria-label="删除这条归档记录">' + icon('trash') + '</button>';
       } else {
-        html += '<button type="button" class="btn btn-secondary btn-sm" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '</button>' +
+        html += '<button type="button" class="btn btn-secondary btn-sm week-edit-btn" onclick="startPlanEdit(\'' + wid + '\')" title="编辑这个周期" aria-label="编辑这个周期">' + icon('edit') + '编辑</button>' +
           '<button type="button" class="icon-btn danger" onclick="deleteWeek(\'' + wid + '\')" title="删除这个周期" aria-label="删除这个周期">' + icon('trash') + '</button>';
       }
     } else if (archived) {
@@ -6205,7 +6456,7 @@ button.drop-zone:active { background: var(--card); }
 
     html += '<div class="week-body">';
     if (rows.length) {
-      html += '<div class="pair-list">' + rows.map(function (row, i) {
+      html += '<div class="pair-list' + (readonly ? ' is-readonly' : '') + '">' + rows.map(function (row, i) {
         return pairRowHtml(week, row, i, o);
       }).join('') + '</div>';
     } else {
@@ -6221,20 +6472,32 @@ button.drop-zone:active { background: var(--card); }
     html += '</div>';
 
     if (readonly) {
-      html += '<div class="week-body" style="padding-top:0;">' +
+      html += '<div class="week-body week-foot-wrap">' +
         '<div class="week-foot">' +
           (archived
             ? '<span class="drag-hint">' + icon('archive') + '归档记录 · 可补录、编辑、删除或复用到新周期</span>' +
               '<button type="button" class="add-row-btn" onclick="reuseArchivedWeek(\'' + wid + '\')">' + icon('clipboard') + '复用到新周期</button>'
-            : '<span class="drag-hint">' + icon('edit') + '展示模式 · 可直接勾选，点右上角「编辑」可添加分组、加菜或调整顺序</span>' +
+            : '<span class="drag-hint">' + icon('check') + '点右侧圆圈标记已做，点菜名看食谱；右上角「编辑」可调整本周安排</span>' +
               '<button type="button" class="add-row-btn" onclick="duplicateWeek(\'' + wid + '\')" title="复制这个周期为下一周期">' + icon('clipboard') + '复制为下一周期</button>') +
         '</div></div>';
     } else {
-      html += '<div class="week-body" style="padding-top:0;">' +
+      html += '<div class="week-body week-foot-wrap">' +
         '<div class="week-foot">' +
           '<button type="button" class="add-row-btn" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
-          '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点右上角「完成」</span>' +
+          '<span class="drag-hint">' + icon('grip') + '修改会自动保存 · 完成后点「完成」</span>' +
         '</div></div>';
+      if (hasEditDock) {
+        // 手机端编辑时固定在底部导航上方，随手加组、随时完成
+        html += '<div class="plan-edit-dock" role="region" aria-label="编辑操作栏">' +
+          '<div class="plan-edit-dock-inner">' +
+            '<span class="plan-edit-dock-note">' + icon('check') + '修改自动保存</span>' +
+            '<div class="plan-edit-dock-actions">' +
+              '<button type="button" class="btn btn-secondary" onclick="addRow(\'' + wid + '\')">' + icon('plus') + '添加一组</button>' +
+              '<button type="button" class="btn btn-primary" onclick="finishPlanEdit()">' + icon('check') + '完成</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
     }
 
     html += '</article>';
@@ -6252,12 +6515,11 @@ button.drop-zone:active { background: var(--card); }
     const editingId = ui.planEditId;
     const archivedCount = archivedWeeks().length;
 
-    let html = '<section aria-labelledby="planTitle">' +
-      '<div class="page-hero">' +
+    let html = '<section aria-label="本周计划">' +
+      '<div class="page-hero plan-hero">' +
         '<div class="page-hero-main">' +
           '<div class="eyebrow">Weekly Kitchen · 每周灵活配菜</div>' +
-          // '<h1 class="page-title" id="planTitle">本周<span class="title-mark">快手菜</span>计划</h1>' +
-          // '<p class="page-lead">把一周的晚餐按组安排好：每组可以放一道或多道菜，荤素或口味自由搭配。周期结束日期一过，会自动收进归档时间轴。</p>' +
+          '<p class="page-lead plan-lead">按组排好一周晚餐，做好一组就勾一下；周期结束会自动收进归档。</p>' +
         '</div>' +
         '<div class="hero-stamp" aria-hidden="true"><span>好好<br>吃饭</span></div>' +
         '<div class="hero-actions">' +
@@ -6268,7 +6530,7 @@ button.drop-zone:active { background: var(--card); }
 
     if (weeks.length) {
       html += weeks.map(function (w) {
-        return weekCardHtml(w, { readonly: editingId !== w.id });
+        return weekCardHtml(w, { readonly: editingId !== w.id, editDock: true });
       }).join('');
     } else {
       html += '<div class="empty-state">' +
@@ -6891,9 +7153,18 @@ button.drop-zone:active { background: var(--card); }
     const rowEl = $$('.pair-row').find(function (el) { return el.dataset.rowId === row.id; });
     if (rowEl) {
       const btn = $('.slot-add', rowEl);
-      try { rowEl.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { /* ignore */ }
+      // 手机端有固定在底部的编辑操作栏：把新分组滚到操作栏上方，避免「加菜」被挡住
+      const dock = $('.plan-edit-dock');
+      const dockRect = dock ? dock.getBoundingClientRect() : null;
+      const visibleBottom = dockRect && dockRect.height > 0 ? dockRect.top : window.innerHeight;
+      const rect = rowEl.getBoundingClientRect();
+      if (rect.bottom > visibleBottom - 12) {
+        try { window.scrollBy({ top: rect.bottom - visibleBottom + 12, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e) { window.scrollBy(0, rect.bottom - visibleBottom + 12); }
+      } else if (rect.top < 72) {
+        try { window.scrollBy({ top: rect.top - 84, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch (e2) { window.scrollBy(0, rect.top - 84); }
+      }
       if (btn) {
-        try { btn.focus({ preventScroll: true }); } catch (e2) { btn.focus(); }
+        try { btn.focus({ preventScroll: true }); } catch (e3) { btn.focus(); }
       }
     }
   }
