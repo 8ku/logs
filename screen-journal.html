@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F0E8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Screen Journal</title>
@@ -3373,7 +3374,7 @@
 
       .ep-actions {
         grid-column: 1 / -1;
-        justify-content: flex-start;
+        justify-content: flex-end;
         padding-left: 46px;
       }
 
@@ -3507,40 +3508,4498 @@
       }
     }
   </style>
+  <style>
+    /* =====================================================================
+       Interface refresh — warm, editorial, mobile-first
+       ===================================================================== */
+    :root {
+      --paper: #F4F0E8;
+      --paper-2: #EAE4D8;
+      --card: #FFFDF8;
+      --ink: #211D18;
+      --ink-soft: #71685D;
+      --line: #E4DCCD;
+      --line-strong: #CFC4B0;
+      --accent: #1F5B46;
+      --accent-ink: #164232;
+      --accent-soft: #E4EFE9;
+      --gold: #AC7A2B;
+      --gold-soft: #F6ECD7;
+      --rose: #9E4640;
+      --rose-soft: #F8E7E3;
+      --orange: #D96B32;
+      --orange-dark: #9E4615;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --page-x: 24px;
+      --shadow-sm: 0 1px 2px rgba(33, 29, 24, .04), 0 6px 18px rgba(33, 29, 24, .05);
+      --shadow-md: 0 16px 44px rgba(33, 29, 24, .16);
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(1100px 520px at 50% -140px, rgba(255, 253, 248, .9) 0%, rgba(255, 253, 248, 0) 72%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--ink);
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Buttons and form controls ---------- */
+    button {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 14px;
+      min-height: 38px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
+    }
+
+    button:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(31, 91, 70, .25);
+    }
+
+    button.primary:hover {
+      background: var(--accent-ink);
+      border-color: var(--accent-ink);
+      color: #fff;
+    }
+
+    button.danger {
+      background: transparent;
+      border-color: rgba(158, 70, 64, .35);
+      color: var(--rose);
+    }
+
+    button.danger:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    button.ghost:hover {
+      background: rgba(33, 29, 24, .06);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    input,
+    textarea,
+    select {
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 91, 70, .12);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #938A7E;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: auto;
+      min-height: 0;
+      padding: 0;
+      accent-color: var(--accent);
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+      letter-spacing: .01em;
+    }
+
+    textarea {
+      font-family: var(--sys);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .hint {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    /* ---------- Top bar ---------- */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: block;
+      padding: 0;
+      background: rgba(244, 240, 232, .88);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+      border-bottom: 1px solid rgba(207, 196, 176, .55);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) var(--page-x) 12px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 22px;
+    }
+
+    header.topbar .brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(145deg, #276B53 0%, #154232 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 4px 10px rgba(31, 91, 70, .22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
+    header.topbar h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -.012em;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    header.topbar .sub {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      line-height: 1.3;
+      letter-spacing: 0;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-search {
+      justify-self: center;
+      width: 100%;
+      max-width: 520px;
+      min-width: 0;
+      flex: none;
+    }
+
+    .search-field input {
+      padding: 11px 42px 11px 40px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(33, 29, 24, .04);
+      font-size: 14px;
+    }
+
+    .search-field .search-icon {
+      left: 14px;
+      width: 17px;
+      height: 17px;
+      color: #857B6F;
+    }
+
+    .search-field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 91, 70, .12);
+    }
+
+    .search-kbd {
+      right: 12px;
+      font-size: 10px;
+      line-height: 1.6;
+      padding: 0 7px;
+      border-radius: 6px;
+      border-color: var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+    }
+
+    .io-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .io-buttons .add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .add-btn svg {
+      flex: 0 0 auto;
+    }
+
+    .menu-wrap {
+      position: relative;
+    }
+
+    .io-buttons .menu-toggle {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      min-height: 42px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(33, 29, 24, .04);
+    }
+
+    .io-buttons .menu-toggle:hover,
+    .io-buttons .menu-toggle[aria-expanded="true"] {
+      background: var(--card);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .menu-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #E07A3F;
+      box-shadow: 0 0 0 2px var(--card);
+    }
+
+    .more-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 60;
+      width: 262px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      animation: menuIn .16s ease-out;
+    }
+
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(-5px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .more-menu button {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .more-menu button:hover {
+      background: var(--paper);
+      border: none;
+    }
+
+    .mi-icon {
+      position: relative;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--accent-ink);
+    }
+
+    .mi-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .mi-text strong {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .mi-text small {
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    #exportBtn.has-unsaved::after {
+      display: none;
+    }
+
+    .more-menu button.has-unsaved .mi-icon::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E07A3F;
+      box-shadow: 0 0 0 2px var(--paper);
+    }
+
+    /* ---------- Search popup ---------- */
+    .search-popup {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      z-index: 55;
+    }
+
+    .search-popup-head {
+      padding: 10px 14px;
+      border-radius: 16px 16px 0 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .search-results-list {
+      padding: 8px;
+    }
+
+    .search-popup .result-row {
+      align-items: center;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 12px;
+    }
+
+    .search-popup .result-row.active {
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .result-cover {
+      width: 44px;
+      height: 64px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+  }
+
+    .result-main .title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .result-main .meta {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      margin-top: 3px;
+    }
+
+    .result-main .snippet {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .search-empty {
+      padding: 28px 18px;
+    }
+
+    /* ---------- Main layout ---------- */
+    main#view {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px var(--page-x) 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel h2 {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin: 0 0 14px;
+    }
+
+    .app-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2px var(--page-x) 28px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      text-align: center;
+      opacity: .9;
+    }
+
+    .app-footer a {
+      color: var(--accent-ink);
+      text-underline-offset: 2px;
+    }
+
+    /* ---------- Floating bottom navigation ---------- */
+    nav.tabbar {
+      position: fixed;
+      left: 50%;
+      right: auto;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 35;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(255, 253, 248, .92);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(33, 29, 24, .16), 0 2px 6px rgba(33, 29, 24, .06);
+    }
+
+    nav.tabbar button {
+      flex: 0 0 auto;
+      max-width: none;
+      min-width: 136px;
+      min-height: 44px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    nav.tabbar button .ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: inherit;
+      line-height: 1;
+    }
+
+    nav.tabbar button .ic svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    nav.tabbar button:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    nav.tabbar button.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(31, 91, 70, .28);
+    }
+
+    nav.tabbar button.active:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ---------- Continue watching (hero strip) ---------- */
+    .continue-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 22px 20px;
+      margin-bottom: 22px;
+      color: #F9F5EC;
+      border-color: rgba(255, 255, 255, .08);
+      background: linear-gradient(135deg, #1F5A44 0%, #123C2D 100%);
+      box-shadow: 0 16px 34px rgba(22, 66, 50, .24);
+      border-radius: 20px;
+    }
+
+    .continue-panel::after {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -90px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, 0) 68%);
+      pointer-events: none;
+    }
+
+    .continue-head {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .continue-head h2 {
+      color: #FFFDF8;
+      font-size: 21px;
+      letter-spacing: -.01em;
+      margin: 0;
+    }
+
+    .continue-head-right {
+      gap: 8px;
+    }
+
+    .continue-count {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 253, 248, .78);
+      background: rgba(255, 255, 255, .11);
+      border-radius: 999px;
+      padding: 4px 10px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .continue-all-btn {
+      min-height: 38px;
+      padding: 6px 15px;
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .24);
+      color: #FFFDF8;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .continue-all-btn:hover {
+      background: rgba(255, 255, 255, .2);
+      border-color: rgba(255, 255, 255, .4);
+      color: #fff;
+    }
+
+    .continue-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .continue-card {
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .09);
+      color: #FFFDF8;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .continue-card:hover {
+      border-color: rgba(255, 255, 255, .34);
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .continue-card .result-cover {
+      width: 50px;
+      height: 74px;
+      border-radius: 8px;
+      border-color: rgba(255, 255, 255, .2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .18);
+    }
+
+    .continue-main {
+      gap: 4px;
+    }
+
+    .continue-title {
+      color: #FFFDF8;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .continue-meta {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      color: rgba(255, 253, 248, .7);
+    }
+
+    .continue-card .progress {
+      height: 5px;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, .17);
+      border-radius: 999px;
+    }
+
+    .continue-card .progress > span {
+      background: #F0CE86;
+      border-radius: 999px;
+    }
+
+    .continue-next {
+      display: block;
+      color: rgba(255, 253, 248, .92);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .continue-next .air {
+      color: #F0D28E;
+    }
+
+    /* ---------- Shelf controls ---------- */
+    .shelf-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 11px 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .filter-pill:hover {
+      background: var(--card);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+      font-weight: 600;
+    }
+
+    .filter-pill.active:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+    }
+
+    .pill-count {
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      color: var(--ink-soft);
+    }
+
+    .filter-pill.active .pill-count {
+      background: rgba(255, 255, 255, .2);
+      color: var(--card);
+    }
+
+    .tags-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px dashed var(--line-strong);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .tags-open-btn:hover {
+      background: var(--card);
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .tags-open-btn.has-filter {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .tags-open-btn .count {
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      color: var(--ink-soft);
+    }
+
+    .tags-open-btn.has-filter .count {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .shelf-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+
+    .seg {
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 2px;
+      padding: 3px;
+      border: none;
+      border-radius: 12px;
+      background: var(--paper-2);
+      overflow: visible;
+    }
+
+    .seg button {
+      border: none;
+      border-right: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-soft);
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .seg button:hover {
+      background: rgba(255, 255, 255, .55);
+      color: var(--ink);
+    }
+
+    .seg button.active,
+    .seg button.active:hover {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(33, 29, 24, .14);
+    }
+
+    .sort-select {
+      width: auto;
+      min-height: 42px;
+      padding: 8px 32px 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--card);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2371685D' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-size: 11px 7px;
+      background-position: right 12px center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(33, 29, 24, .04);
+    }
+
+    .sort-select:hover {
+      border-color: var(--line-strong);
+    }
+
+    .shelf-summary {
+      margin: 2px 2px 14px;
+      min-height: 22px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .clear-filters {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent-ink);
+    }
+
+    .clear-filters:hover {
+      background: var(--accent-soft);
+    }
+
+    /* ---------- Shelf grid ---------- */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 14px;
+      margin-bottom: 26px;
+    }
+
+    .media-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
+      box-shadow: none;
+      transition: transform .2s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      border: none;
+      box-shadow: none;
+    }
+
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      border-radius: 13px;
+      overflow: hidden;
+      background: var(--paper-2);
+      border: 1px solid rgba(33, 29, 24, .07);
+      box-shadow: 0 1px 2px rgba(33, 29, 24, .08), 0 8px 22px rgba(33, 29, 24, .09);
+    }
+
+    .poster-img {
+      transition: transform .4s ease;
+    }
+
+    .media-card:hover .poster-img {
+      transform: scale(1.035);
+    }
+
+    .poster-img.placeholder {
+      font-size: 26px;
+      color: var(--ink-soft);
+      background: linear-gradient(160deg, var(--paper-2), #DFD6C5);
+    }
+
+    .poster-badges {
+      top: 8px;
+      left: 8px;
+      right: 8px;
+    }
+
+    .poster-badges .type-badge {
+      font-family: var(--sys);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1.3;
+      padding: 3px 7px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, .92);
+      color: var(--ink);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    }
+
+    .poster-badges .type-badge.movie {
+      color: #6E4B14;
+    }
+
+    .poster-badges .type-badge.tv {
+      color: var(--accent-ink);
+    }
+
+    .poster-badges .rating-badge {
+      font-family: var(--sys);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 3px 7px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(28, 25, 21, .78);
+      color: #F8E4B6;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .media-card-body {
+      padding: 10px 2px 0;
+      gap: 3px;
+      background: transparent;
+    }
+
+    .media-card-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.25;
+      letter-spacing: -.006em;
+    }
+
+    .media-card-meta,
+    .media-card-sub {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    .media-card-meta {
+      margin-top: 1px;
+    }
+
+    .media-card-sub {
+      margin-top: 1px;
+    }
+
+    .progress {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      margin-top: 5px;
+    }
+
+    .progress > span {
+      border-radius: 999px;
+    }
+
+    .grid-more {
+      margin: -4px 0 24px;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .grid-more button {
+      min-width: 170px;
+      border-radius: 999px;
+    }
+
+    .empty-state {
+      padding: 52px 20px;
+      background: var(--card);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-lg);
+      color: var(--ink-soft);
+    }
+
+    .empty-state .big {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 6px;
+    }
+
+    .shelf-empty .big {
+      font-size: 22px;
+    }
+
+    .shelf-empty button {
+      margin-top: 18px;
+      border-radius: 999px;
+      padding: 10px 20px;
+    }
+
+    /* ---------- Calendar ---------- */
+    .yearly-entry {
+      margin-bottom: 18px;
+      padding: 15px 18px;
+      gap: 13px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .yearly-entry:hover {
+      border-color: var(--accent);
+      background: var(--card);
+      box-shadow: 0 4px 16px rgba(33, 29, 24, .08);
+    }
+
+    .yearly-entry-icon {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .yearly-entry-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .yearly-entry-sub {
+      font-size: 12px;
+    }
+
+    .yearly-entry-go {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--paper);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cal-panel {
+      scroll-margin-top: calc(var(--topbar-h, 92px) + 14px);
+    }
+
+    .cal-head {
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cal-head button.ghost[aria-label] {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .cal-head button.ghost[aria-label]:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cal-head button.ghost:not([aria-label]) {
+      width: auto;
+      height: 36px;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--card);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cal-head button.ghost:not([aria-label]):hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .cal-head select {
+      flex: 0 0 auto;
+      width: auto;
+      min-height: 36px;
+      padding: 7px 27px 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--card);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2371685D' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-size: 10px 6px;
+      background-position: right 10px center;
+      font-family: var(--sys);
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .cal-grid {
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 6px;
+    }
+
+    @media (min-width: 721px) {
+      .cal-day {
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    .cal-dow {
+      font-family: var(--sys);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-bottom: 5px;
+    }
+
+    .cal-day {
+      aspect-ratio: 3 / 4;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .cal-day .dnum {
+      font-family: var(--sys);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .cal-day.today {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: none;
+    }
+
+    .cal-day.today .dnum {
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .cal-day.has-books {
+      background: var(--paper-2);
+      border-color: transparent;
+      box-shadow: 0 1px 3px rgba(33, 29, 24, .08);
+    }
+
+    .cal-day.has-books:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cal-day.today.has-books {
+      border-color: var(--accent);
+      background: var(--paper-2);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .cal-day.has-books .dnum {
+      top: 4px;
+      left: 4px;
+      z-index: 6;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(24, 22, 19, .72);
+      color: #fff;
+      font-family: var(--sys);
+      font-size: 9.5px;
+      font-weight: 700;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .cal-stack {
+      inset: 4px;
+    }
+
+    .cal-stack-card {
+      border-radius: 7px;
+      border-color: rgba(255, 255, 255, .35);
+      box-shadow: 0 1px 4px rgba(30, 25, 20, .28);
+    }
+
+    .cal-count {
+      right: 4px;
+      bottom: 4px;
+      background: rgba(24, 22, 19, .78);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 16px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .cal-legend > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-legend .cal-status-dot {
+      position: static;
+      width: 8px;
+      height: 8px;
+      box-shadow: none;
+    }
+
+    .cal-legend-hint {
+      margin-left: auto;
+    }
+
+    .year-picker select {
+      min-height: 36px;
+      padding: 7px 30px 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--card);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2371685D' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-size: 10px 6px;
+      background-position: right 11px center;
+      font-family: var(--sys);
+      font-weight: 600;
+      font-size: 12.5px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .year-chart {
+      gap: 4px;
+    }
+
+    .year-month {
+      gap: 8px;
+      padding: 4px 0 0;
+      border-radius: 10px;
+    }
+
+    .year-month:hover {
+      background: var(--paper);
+    }
+
+    .year-bar {
+      width: min(100%, 28px);
+      height: 72px;
+      border: none;
+      border-radius: 7px;
+      background: var(--paper-2);
+    }
+
+    .year-seg.episodes {
+      background: linear-gradient(180deg, #2C7459 0%, var(--accent) 100%);
+      border-radius: 0;
+    }
+
+    .year-seg.movies {
+      background: var(--gold);
+      border-radius: 0;
+    }
+
+    .year-label {
+      font-family: var(--sys);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .year-month.current .year-bar {
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--accent);
+    }
+
+    .year-month.current .year-label {
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .year-footer {
+      border-top: 1px solid var(--line);
+      margin-top: 14px;
+      padding-top: 12px;
+      font-size: 12px;
+    }
+
+    .year-legend .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .year-hint {
+      opacity: 1;
+    }
+
+    /* ---------- Detail view ---------- */
+    .detail-sticky {
+      top: var(--topbar-h, 92px);
+      z-index: 18;
+      margin: 0 calc(var(--page-x) * -1);
+      padding: 10px var(--page-x) 8px;
+      background: rgba(244, 240, 232, .94);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-sticky .back-row {
+      padding: 0 0 10px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .detail-sticky .back-row > button.ghost:first-child {
+      padding: 8px 13px 8px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .detail-sticky .back-row button:not(.ghost) {
+      border-radius: 10px;
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    .detail-tabs,
+    .detail-sticky .detail-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      width: auto;
+      max-width: 100%;
+      margin: 0;
+      padding: 4px;
+      border: none;
+      border-radius: 13px;
+      background: var(--paper-2);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .detail-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .detail-tabs button,
+    .detail-sticky .detail-tabs button {
+      flex: 0 0 auto;
+      margin: 0;
+      min-height: 34px;
+      padding: 7px 15px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .detail-tabs button:hover,
+    .detail-sticky .detail-tabs button:hover {
+      background: rgba(255, 255, 255, .55);
+      color: var(--ink);
+    }
+
+    .detail-tabs button.active,
+    .detail-sticky .detail-tabs button.active {
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(33, 29, 24, .14), inset 0 0 0 1px rgba(33, 29, 24, .07);
+      border: none;
+    }
+
+    .detail-sticky .detail-tabs {
+      margin-bottom: 2px;
+    }
+
+    .modal-box .detail-tabs {
+      display: inline-flex;
+      align-self: flex-start;
+      width: fit-content;
+      margin: 0 0 16px !important;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .modal-box .detail-tabs button.active,
+    .modal-box .detail-tabs button.active:hover {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .detail-panel {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .detail-hero-panel {
+      padding: 24px;
+    }
+
+    .detail-head {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .detail-cover-wrap {
+      flex: 0 0 auto;
+    }
+
+    .detail-cover {
+      width: 148px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(33, 29, 24, .16);
+    }
+
+    .detail-cover.placeholder {
+      border-radius: 12px;
+      background: linear-gradient(160deg, var(--paper-2), #DFD6C5);
+    }
+
+    .detail-intro {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .media-title-ro {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 1.12;
+      letter-spacing: -.018em;
+      margin: 0 0 6px;
+    }
+
+    .media-byline {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+
+    .alt-titles {
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .status-pill {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .status-pill.want {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    .status-pill.watching {
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      color: #FFF4E4;
+    }
+
+    .status-pill.finished {
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 91, 70, .25);
+      color: var(--accent-ink);
+    }
+
+    .status-pill.dropped {
+      background: var(--rose-soft);
+      border: 1px solid rgba(158, 70, 64, .25);
+      color: var(--rose);
+    }
+
+    .genre-chip {
+      display: inline-block;
+      margin: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .rating-line {
+      gap: 6px;
+    }
+
+    .rating-line .stars {
+      font-size: 13px;
+    }
+
+    .rating-line .rating-value {
+      font-family: var(--sys);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .media-dates {
+      font-family: var(--sys);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin-bottom: 0;
+    }
+
+    .watch-log {
+      margin: 0;
+      padding: 12px 14px;
+      gap: 8px 10px;
+      align-items: center;
+      border: none;
+      border-radius: 12px;
+      background: var(--paper);
+      font-size: 13px;
+    }
+
+    .watch-log label {
+      margin: 0;
+      font-family: var(--sys);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .watch-log input[type="date"] {
+      width: auto;
+      min-height: 36px;
+      padding: 6px 10px;
+      background: var(--card);
+      font-size: 12.5px;
+    }
+
+    .watch-log .airdate-btn {
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+    }
+
+    .watch-log .hint {
+      flex: 1 1 100%;
+      margin: 0;
+      font-size: 11.5px;
+    }
+
+    .watch-log > button:not(.airdate-btn) {
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .watch-next {
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      gap: 4px 8px;
+    }
+
+    .watch-next-label {
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .watch-next-code {
+      font-size: 11.5px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .rating-editor {
+      gap: 12px;
+    }
+
+    .rating-value {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .rating-clear {
+      border-radius: 999px;
+      min-height: 32px;
+      padding: 4px 11px;
+      font-size: 12px;
+    }
+
+    .info-grid {
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px 28px;
+      margin-bottom: 4px;
+    }
+
+    .info-item .k {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      margin-bottom: 5px;
+    }
+
+    .info-item .v {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .info-desc {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.72;
+      color: #3D3731;
+    }
+
+    .alt-overview {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .alt-overview summary {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---------- Notes ---------- */
+    .notes-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 0 14px;
+    }
+
+    .notes-actions button {
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .note-card {
+      margin-bottom: 14px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(33, 29, 24, .03);
+      scroll-margin-top: calc(var(--topbar-h, 92px) + 130px);
+    }
+
+    .note-card .note-head {
+      margin-bottom: 10px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-card .note-chapter {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .note-card .note-date {
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--paper);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .note-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #342F2A;
+    }
+
+    .note-body p {
+      margin: .55em 0;
+    }
+
+    .note-block + .note-block {
+      margin-top: 12px;
+    }
+
+    .note-quote {
+      margin: 0 0 8px;
+      padding: 9px 13px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--paper);
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .note-text {
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .note-actions {
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+    }
+
+    .note-actions button {
+      min-height: 32px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .note-body pre {
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--paper-2);
+    }
+
+    /* ---------- Episodes ---------- */
+    .episode-toolbar {
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .episode-toolbar .btn-row {
+      gap: 6px;
+    }
+
+    .episode-toolbar button {
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .season-block {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+
+    .season-head {
+      gap: 8px 10px;
+      padding: 12px 14px;
+      background: var(--paper);
+    }
+
+    .season-head:hover {
+      background: var(--accent-soft);
+    }
+
+    .season-head.complete {
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+      padding-left: 14px;
+    }
+
+    .season-head.complete:hover {
+      background: #D9E9E1;
+    }
+
+    .season-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .season-name {
+      font-family: var(--sys);
+      font-size: 12px;
+    }
+
+    .season-meta {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .season-actions {
+      gap: 5px;
+    }
+
+    .season-actions button {
+      min-height: 30px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+    }
+
+    .season-badge {
+      font-family: var(--sys);
+      font-size: 11px;
+      padding: 3px 9px 3px 8px;
+    }
+
+    .season-body {
+      border-top: 1px solid var(--line);
+    }
+
+    .ep-row {
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 10px 12px;
+      padding: 12px 14px;
+    }
+
+    .ep-row.watched {
+      background: #F3F8F5;
+    }
+
+    .ep-num {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--ink-soft);
+    }
+
+    .ep-row.watched .ep-num {
+      color: var(--accent);
+    }
+
+    .ep-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .ep-sub {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      gap: 5px 8px;
+      margin-top: 4px;
+    }
+
+    .ep-actions {
+      gap: 4px;
+    }
+
+    .ep-date {
+      width: auto;
+      min-height: 36px;
+      padding: 6px 8px;
+      border-color: var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      font-family: var(--sys);
+      font-size: 12px;
+    }
+
+    .ep-actions button.ghost {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .ep-actions button.ghost:hover {
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+
+    .ep-note-link {
+      border-radius: 999px;
+      padding: 2px 0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .ep-note-link:hover {
+      text-decoration: underline;
+    }
+
+    .rating-chip {
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 600;
+      min-height: 28px;
+      padding: 2px 9px;
+      border-color: var(--line);
+      background: var(--card);
+      color: var(--ink-soft);
+    }
+
+    .rating-chip:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .rating-chip.rated {
+      background: var(--gold-soft);
+      border-color: rgba(172, 122, 43, .45);
+      color: #6B4C17;
+    }
+
+    .airdate-btn {
+      min-height: 28px;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .airdate-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ---------- Tags / generic lists inside dialogs ---------- */
+    .tags-dialog {
+      max-width: 540px;
+    }
+
+    .tags-dialog-grid {
+      gap: 8px;
+    }
+
+    .tag-pill {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-color: var(--line);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tag-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .tag-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .row {
+      gap: 12px;
+    }
+
+    .cover-preview img,
+    .cover-preview .ph {
+      border-radius: 10px;
+      border-color: var(--line);
+    }
+
+    .settings-note {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .lang-check-grid,
+    .links-editor {
+      border-radius: 12px;
+      border-color: var(--line);
+      background: var(--paper);
+    }
+
+    .sortable-item {
+      border-radius: 12px;
+      border-color: var(--line);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    /* ---------- Modals & bottom sheets ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      padding: 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 18, 15, .5);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: calc(100dvh - 56px);
+      margin-top: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 20px;
+      box-shadow: 0 26px 70px rgba(15, 13, 10, .32);
+    }
+
+    .modal-box h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin: 0 0 16px;
+    }
+
+    .modal-box h4 {
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 15px;
+    }
+
+    .modal-body {
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+
+    .modal-actions {
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-actions button {
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .modal-box.rating-dialog {
+      max-width: 380px;
+    }
+
+    .rating-dialog .star-btn {
+      font-size: 38px;
+    }
+
+    .rating-dialog .modal-actions {
+      justify-content: center;
+    }
+
+    .tags-dialog {
+      max-width: 540px;
+    }
+
+    .yearly-log-dialog {
+      max-width: 680px;
+    }
+
+    .modal-box .continue-count {
+      color: var(--ink-soft);
+      background: var(--paper-2);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    body:has(#modalRoot .modal-overlay) {
+      overflow: hidden;
+    }
+
+    .toast {
+      bottom: calc(94px + env(safe-area-inset-bottom));
+      z-index: 130;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--card);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .continue-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 560px) {
+      .media-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 16px;
+      }
+    }
+
+    @media (min-width: 780px) {
+      .media-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 26px 18px;
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .media-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 28px 20px;
+      }
+    }
+
+    @media (min-width: 1220px) {
+      .media-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (hover: none) {
+      .media-card:hover {
+        transform: none;
+        border: none;
+        box-shadow: none;
+      }
+
+      .media-card:hover .poster-img {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --page-x: 16px;
+      }
+
+      body {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      }
+
+      .topbar-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 12px;
+        padding: calc(10px + env(safe-area-inset-top)) var(--page-x) 12px;
+      }
+
+      header.topbar .brand {
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+      }
+
+      header.topbar h1 {
+        font-size: 20px;
+      }
+
+      header.topbar .sub {
+        font-size: 11px;
+      }
+
+      .topbar-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+        justify-self: stretch;
+      }
+
+      .search-field input {
+        padding: 10px 38px 10px 38px;
+        border-radius: 13px;
+      }
+
+      .search-kbd {
+        display: none;
+      }
+
+      .search-clear {
+        right: 3px;
+        width: 34px;
+        height: 34px;
+      }
+
+      .io-buttons {
+        gap: 6px;
+      }
+
+      .io-buttons .add-btn {
+        height: 42px;
+        min-height: 42px;
+        padding: 0 13px;
+        border-radius: 11px;
+      }
+
+      .io-buttons .menu-toggle {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+        border-radius: 11px;
+      }
+
+      .more-menu {
+        width: min(272px, calc(100vw - 32px));
+      }
+
+      main#view {
+        padding: 16px var(--page-x) 20px;
+      }
+
+      .panel {
+        padding: 17px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+
+      .panel h2 {
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+
+      /* Continue watching becomes a swipeable carousel. */
+      .continue-panel {
+        padding: 18px 18px 16px;
+        margin-bottom: 18px;
+        border-radius: 18px;
+      }
+
+      .continue-head {
+        margin-bottom: 12px;
+      }
+
+      .continue-head h2 {
+        font-size: 19px;
+      }
+
+      .continue-panel .continue-count {
+        display: none;
+      }
+
+      .continue-row {
+        display: flex;
+        gap: 10px;
+        margin: 0 -18px;
+        padding: 2px 18px 6px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+
+      .continue-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .continue-card {
+        flex: 0 0 82%;
+        max-width: 330px;
+        scroll-snap-align: start;
+      }
+
+      .continue-card .result-cover {
+        width: 48px;
+        height: 70px;
+      }
+
+      /* Filters: chips scroll in one row, type + sort share the next. */
+      .shelf-toolbar {
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .filter-pills {
+        flex: 0 0 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 calc(var(--page-x) * -1);
+        padding: 2px var(--page-x) 4px;
+        width: calc(100% + var(--page-x) * 2);
+      }
+
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-pill,
+      .tags-open-btn {
+        flex: 0 0 auto;
+        min-height: 42px;
+        font-size: 13px;
+      }
+
+      .shelf-toolbar-right {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        width: 100%;
+        margin-left: 0;
+        gap: 8px;
+      }
+
+      .seg button {
+        min-height: 36px;
+        padding: 6px 11px;
+      }
+
+      .sort-select {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        min-height: 42px;
+      }
+
+      .shelf-summary {
+        margin: 0 2px 12px;
+      }
+
+      .empty-state {
+        padding: 40px 16px;
+      }
+
+      .empty-state .big,
+      .shelf-empty .big {
+        font-size: 20px;
+      }
+
+      /* Bottom dock */
+      nav.tabbar {
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        padding: 4px;
+      }
+
+      nav.tabbar button {
+        min-width: 118px;
+        min-height: 44px;
+        padding: 8px 16px;
+        font-size: 12.5px;
+      }
+
+      .app-footer {
+        padding-bottom: 22px;
+        font-size: 10.5px;
+      }
+
+      /* Calendar */
+      .yearly-entry {
+        padding: 13px 14px;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .yearly-entry-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+      }
+
+      .yearly-entry-title {
+        font-size: 15px;
+      }
+
+      .yearly-entry-go {
+        padding: 5px 10px;
+      }
+
+      .cal-head {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .cal-head button.ghost[aria-label] {
+        width: 34px;
+        height: 34px;
+        min-height: 34px;
+        font-size: 18px;
+      }
+
+      .cal-head select {
+        min-height: 34px;
+        padding: 6px 24px 6px 10px;
+        font-size: 12.5px;
+        background-position: right 9px center;
+      }
+
+      .cal-head button.ghost:not([aria-label]) {
+        height: 34px;
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      .cal-grid {
+        gap: 5px;
+      }
+
+      .cal-day.has-books .dnum {
+        top: 3px;
+        left: 3px;
+        padding: 1px 4px;
+        font-size: 9px;
+      }
+
+      .cal-stack {
+        inset: 3px;
+      }
+
+      .cal-legend {
+        gap: 6px 12px;
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+
+      .cal-legend-hint {
+        flex: 1 1 100%;
+        margin-left: 0;
+      }
+
+      .year-bar {
+        height: 58px;
+        border-radius: 6px;
+      }
+
+      .year-month {
+        gap: 6px;
+      }
+
+      .year-label {
+        font-size: 9.5px;
+      }
+
+      .year-footer {
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+
+      .year-hint {
+        flex: 1 1 100%;
+      }
+
+      /* Detail header and sticky tabs */
+      .detail-sticky {
+        padding: 8px var(--page-x) 8px;
+      }
+
+      .detail-sticky .back-row {
+        padding-bottom: 8px;
+        flex-wrap: nowrap;
+      }
+
+      .detail-sticky .back-row > div {
+        flex-wrap: nowrap !important;
+      }
+
+      .detail-sticky .back-row button {
+        white-space: nowrap;
+      }
+
+      .detail-sticky .back-row button:not(.ghost) {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .detail-tabs button,
+      .detail-sticky .detail-tabs button {
+        min-height: 36px;
+        padding: 7px 13px;
+        font-size: 12.5px;
+      }
+
+      .detail-hero-panel {
+        padding: 16px;
+      }
+
+      .detail-head {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 15px;
+        margin-bottom: 14px;
+      }
+
+      .detail-cover {
+        width: 106px;
+        border-radius: 10px;
+      }
+
+      .detail-cover.placeholder {
+        border-radius: 10px;
+        font-size: 12px;
+        padding: 8px;
+      }
+
+      .media-title-ro {
+        font-size: 23px;
+        line-height: 1.16;
+        margin-bottom: 4px;
+      }
+
+      .detail-head .media-byline,
+      .detail-head .media-dates {
+        text-align: left;
+      }
+
+      .media-byline {
+        font-size: 12.5px;
+        margin-bottom: 3px;
+      }
+
+      .detail-badges {
+        gap: 5px;
+        margin: 9px 0 10px;
+      }
+
+      .genre-chip {
+        font-size: 10.5px;
+        padding: 2px 8px;
+      }
+
+      .status-pill {
+        font-size: 11px;
+        padding: 3px 9px;
+      }
+
+      .rating-line .stars {
+        font-size: 12px;
+      }
+
+      .media-dates {
+        font-size: 12px;
+      }
+
+      .watch-log {
+        padding: 11px 12px;
+      }
+
+      .watch-log > div[style*="flex:1"] {
+        flex: 1 1 100% !important;
+      }
+
+      .detail-hero-panel.is-editing .detail-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .detail-hero-panel.is-editing .detail-cover {
+        width: 116px;
+      }
+
+      .detail-hero-panel.is-editing .detail-head > div:last-child {
+        min-width: 0 !important;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 16px;
+      }
+
+      .info-desc {
+        font-size: 13.5px;
+        line-height: 1.68;
+      }
+
+      .rating-dialog .star-btn {
+        font-size: 34px;
+      }
+
+      .notes-actions {
+        padding-bottom: 12px;
+        gap: 6px;
+      }
+
+      .notes-actions button {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .note-card {
+        padding: 14px;
+        border-radius: 14px;
+        scroll-margin-top: calc(var(--topbar-h, 92px) + 118px);
+      }
+
+      /* Episodes */
+      .episode-toolbar {
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .episode-toolbar .btn-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -17px;
+        padding: 2px 17px 4px;
+      }
+
+      .episode-toolbar .btn-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .episode-toolbar button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .season-head {
+        padding: 11px 12px;
+      }
+
+      .season-actions {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+      }
+
+      .season-actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .season-actions button {
+        flex: 0 0 auto;
+      }
+
+      .ep-row {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 8px 10px;
+        padding: 12px;
+      }
+
+      .ep-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        padding-left: 44px;
+        flex-wrap: nowrap;
+      }
+
+      .ep-date {
+        flex: 0 1 146px;
+        min-width: 0;
+        width: auto;
+      }
+
+      .ep-sub {
+        gap: 4px 7px;
+      }
+
+      /* Keep the shelf grid's phone spacing tidy. */
+      .media-grid {
+        gap: 20px 12px;
+      }
+
+      .media-card-title {
+        font-size: 15px;
+      }
+
+      /* Bottom-sheet dialogs on phones */
+      .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-overlay.rating-overlay {
+        align-items: center;
+        padding: 18px;
+      }
+
+      .modal-box,
+      .modal-overlay.rating-overlay .modal-box {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 92dvh;
+        margin: 0;
+        padding: 20px 18px calc(16px + env(safe-area-inset-bottom));
+        border: none;
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -12px 40px rgba(15, 13, 10, .26);
+        animation: sheetUp .24s ease-out;
+      }
+
+      .modal-overlay.rating-overlay .modal-box {
+        max-width: 380px;
+        border-radius: 22px;
+      }
+
+      .modal-box::before {
+        content: '';
+        flex: 0 0 auto;
+        width: 38px;
+        height: 4px;
+        margin: -8px auto 14px;
+        border-radius: 999px;
+        background: var(--line-strong);
+        opacity: .7;
+      }
+
+      @keyframes sheetUp {
+        from { opacity: .6; transform: translateY(26px); }
+        to { opacity: 1; transform: none; }
+      }
+
+      .modal-box h3 {
+        font-size: 20px;
+        margin-bottom: 14px;
+      }
+
+      .modal-actions {
+        justify-content: stretch;
+        flex-wrap: wrap;
+      }
+
+      .modal-actions button {
+        flex: 1 1 120px;
+        min-height: 46px;
+      }
+
+      .lang-check {
+        padding: 5px 0;
+      }
+
+      .continue-list-dialog .modal-body,
+      .yearly-log-dialog .modal-body {
+        padding-right: 0;
+      }
+
+      /* Larger touch-friendly form fields avoid iOS focus zoom. */
+      input,
+      textarea,
+      select {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      textarea {
+        font-size: 15px;
+      }
+
+      .search-field input {
+        font-size: 16px;
+      }
+
+      .ep-date,
+      .watch-log input[type="date"],
+      .cal-head select,
+      .sort-select {
+        font-size: 13px;
+        min-height: 36px;
+      }
+    }
+
+    @media (min-width: 721px) and (max-width: 1002px) {
+      .shelf-toolbar-right {
+        flex: 1 1 100%;
+        margin-left: 0;
+      }
+
+      .sort-select {
+        margin-left: auto;
+        min-width: 170px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .add-btn-extra {
+        display: none;
+      }
+
+      .io-buttons .add-btn {
+        padding: 0 12px;
+      }
+
+      .continue-card {
+        flex-basis: 84%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      header.topbar h1 {
+        font-size: 19px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .media-grid {
+        gap: 18px 10px;
+      }
+
+      .media-card-title {
+        font-size: 14.5px;
+      }
+
+      .seg button {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      nav.tabbar button {
+        min-width: 108px;
+        padding: 8px 13px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .topbar-inner {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+      }
+
+      .brand-mark svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      header.topbar .brand {
+        gap: 8px;
+      }
+
+      header.topbar h1 {
+        font-size: 17px;
+      }
+
+      .io-buttons {
+        gap: 4px;
+      }
+
+      .io-buttons .add-btn {
+        padding: 0 10px;
+      }
+
+      .io-buttons .menu-toggle {
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+      }
+
+      .continue-head h2 {
+        font-size: 17px;
+      }
+
+      .continue-panel .continue-all-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .more-menu,
+      .modal-box,
+      .media-card,
+      .poster-img {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <style>
+    /* =====================================================================
+       Detail view refinement — compact info, clear actions, no sideways scrolling
+       ===================================================================== */
+
+    /* ---------- Compact action menus ---------- */
+    .action-menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .action-menu > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .action-menu > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .action-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .action-menu-btn .caret {
+      font-size: 10px;
+      line-height: 1;
+      color: var(--ink-soft);
+    }
+
+    .action-menu-btn:hover,
+    .action-menu[open] > .action-menu-btn {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .season-menu-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .season-menu-btn:hover,
+    .action-menu[open] > .season-menu-btn {
+      background: var(--card);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .action-menu-pop {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 30;
+      min-width: 210px;
+      max-width: calc(100vw - 32px);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      animation: menuIn .14s ease-out;
+    }
+
+    .action-menu-pop button {
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .action-menu-pop button:hover {
+      background: var(--paper);
+      border: none;
+      color: var(--ink);
+    }
+
+    .action-menu-pop button.danger {
+      background: transparent;
+      border: none;
+      color: var(--rose);
+    }
+
+    .action-menu-pop button.danger:hover {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    /* ---------- Info tab: hero with integrated progress & rating ---------- */
+    .detail-hero-panel {
+      padding: 22px 24px 24px;
+    }
+
+    .detail-hero-panel .detail-head {
+      margin-bottom: 16px;
+    }
+
+    .detail-extras {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .detail-extra-card {
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+
+    .detail-mini-label {
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.3;
+    }
+
+    .detail-watch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-watch-row input[type="date"] {
+      width: auto;
+      min-height: 36px;
+      padding: 6px 10px;
+      background: var(--card);
+      font-size: 12.5px;
+    }
+
+    .detail-watch-row .airdate-btn {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .detail-watch .hint {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .detail-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-progress-row .progress {
+      flex: 1 1 auto;
+      height: 6px;
+      margin: 0;
+    }
+
+    .detail-progress-text {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .detail-watch .watch-next {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      gap: 4px 7px;
+      font-size: 12.5px;
+    }
+
+    .detail-rating .rating-editor {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .detail-rating .rating-stars {
+      gap: 0;
+    }
+
+    .detail-rating .star-btn {
+      padding: 0 2px;
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .detail-rating .rating-value {
+      font-family: var(--sys);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .detail-rating .rating-clear {
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+    }
+
+    .detail-rating .hint {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Info tab: compact About + fact rows ---------- */
+    .detail-about-panel {
+      padding: 22px;
+    }
+
+    .detail-about-panel h2 {
+      margin-bottom: 12px;
+    }
+
+    .detail-overview {
+      margin: 0 0 16px;
+      max-width: 78ch;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #3D3731;
+      white-space: pre-wrap;
+    }
+
+    .detail-about-panel > .hint {
+      margin: 0 0 14px;
+    }
+
+    .detail-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-row.fact-wide {
+      grid-column: 1 / -1;
+    }
+
+    .fact-row:last-child {
+      border-bottom: none;
+    }
+
+    .fact-k {
+      flex: 0 0 94px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .fact-v {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .fact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 6px 2px 0;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--accent-ink);
+      text-decoration: none;
+    }
+
+    .fact-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .detail-about-panel .alt-overview {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-about-panel .alt-overview .info-desc {
+      margin-top: 6px;
+      padding-top: 0;
+      border-top: none;
+      font-size: 13px;
+    }
+
+    .detail-delete-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* ---------- Episodes toolbar ---------- */
+    .episode-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .episode-progress {
+      flex: 1 1 140px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .episode-progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .episode-progress-top strong {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .episode-progress .progress {
+      height: 6px;
+      margin-top: 0;
+    }
+
+    .episode-toolbar-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+
+    .episode-toolbar-actions .action-menu,
+    .season-actions .action-menu,
+    .notes-actions .action-menu {
+      position: static;
+    }
+
+    /* Each popover stays inside the viewport, even when its button wraps. */
+    .episode-toolbar-actions .action-menu-pop {
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+    }
+
+    .season-actions .action-menu-pop {
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+    }
+
+    .notes-actions .action-menu-pop {
+      top: calc(100% + 6px);
+      right: auto;
+      left: 0;
+    }
+
+    .episode-toolbar-actions > button.primary {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ---------- Season blocks ---------- */
+    .season-block {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      overflow: visible;
+    }
+
+    .season-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 10px 12px;
+      background: var(--paper);
+      border-radius: 15px;
+      cursor: default;
+    }
+
+    .season-block.open .season-head {
+      border-radius: 15px 15px 0 0;
+    }
+
+    .season-head:hover {
+      background: var(--accent-soft);
+    }
+
+    .season-toggle {
+      flex: 1 1 0;
+      min-width: 96px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+    }
+
+    .season-toggle:hover {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+    }
+
+    .season-head.complete {
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+      padding-left: 12px;
+    }
+
+    .season-head.complete:hover {
+      background: #D9E9E1;
+    }
+
+    /* Completed seasons: tools sit under the toggle, actions stay on the right. */
+    .season-head.complete {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 10px;
+      row-gap: 8px;
+      align-items: start;
+    }
+
+    .season-head.complete .season-toggle {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .season-head.complete .season-tools {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: start;
+      flex-wrap: wrap;
+      padding-left: 16px;
+    }
+
+    .season-head.complete .season-actions {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      justify-self: end;
+    }
+
+    .season-caret {
+      flex: 0 0 auto;
+      width: 12px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1;
+      color: var(--ink-soft);
+      transition: transform .15s ease;
+    }
+
+    .season-block.open .season-caret {
+      transform: rotate(90deg);
+    }
+
+    .season-heading {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+    }
+
+    .season-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .season-name {
+      margin-left: 5px;
+      font-family: var(--sys);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    .season-meta {
+      margin-left: 0;
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .season-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .season-actions {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      width: auto;
+      margin-left: 0;
+      overflow: visible;
+    }
+
+    .season-badge {
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px 3px 8px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .season-head .rating-chip {
+      flex: 0 0 auto;
+      min-height: 28px;
+      padding: 2px 9px;
+    }
+
+    .season-body {
+      border-top: 1px solid var(--line);
+    }
+
+    /* ---------- Episode rows ---------- */
+    .ep-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: calc(var(--topbar-h, 92px) + 130px);
+    }
+
+    .ep-row:last-child {
+      border-bottom: none;
+    }
+
+    .ep-row.watched {
+      background: #F3F8F5;
+    }
+
+    .ep-num {
+      font-family: var(--sys);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+    }
+
+    .ep-row.watched .ep-num {
+      color: var(--accent);
+    }
+
+    .ep-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ep-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ep-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .ep-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      margin: 0;
+      font-family: var(--sys);
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .ep-sub-text {
+      min-width: 0;
+    }
+
+    .ep-note-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .ep-note-link:hover {
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+    }
+
+    .ep-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: 5px;
+    }
+
+    .ep-watched-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+
+    /* One Watch date button replaces the old date field + air-date button. */
+    .ep-watch-menu {
+      position: static;
+    }
+
+    .ep-watch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      min-height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ep-watch-btn:hover,
+    .action-menu[open] > .ep-watch-btn {
+      background: var(--paper);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .ep-watch-btn.watched,
+    .action-menu[open] > .ep-watch-btn.watched {
+      background: var(--accent-soft);
+      border-color: rgba(31, 91, 70, .32);
+      color: var(--accent-ink);
+    }
+
+    .ep-watch-btn .ic {
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .ep-watch-btn .caret {
+      font-size: 10px;
+      line-height: 1;
+      opacity: .7;
+    }
+
+    .ep-watch-menu .action-menu-pop {
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+      width: 268px;
+      min-width: 268px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .ep-watch-pop button.ep-watch-option {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1px;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .ep-watch-pop button.ep-watch-option:hover {
+      background: var(--paper);
+      border: none;
+      color: var(--ink);
+    }
+
+    .ep-watch-pop button.ep-watch-option:disabled {
+      opacity: .55;
+      cursor: default;
+      background: transparent;
+    }
+
+    .ep-watch-pop .wm-sub {
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    .ep-watch-pick {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 52px;
+      margin: 0;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .ep-watch-pick:hover {
+      background: var(--paper);
+    }
+
+    .ep-watch-pick .wm-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .ep-watch-pick .wm-sub {
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .ep-watch-pick input[type="date"] {
+      flex: 0 0 124px;
+      width: 124px;
+      min-height: 34px;
+      margin: 0;
+      padding: 4px 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    .ep-watch-sep {
+      height: 1px;
+      margin: 4px 4px;
+      background: var(--line);
+    }
+
+    .ep-watch-pop button.ep-watch-clear {
+      min-height: 38px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      color: var(--rose);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .ep-watch-pop button.ep-watch-clear:hover {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .ep-watch-menu.drop-up .action-menu-pop {
+      top: auto;
+      bottom: calc(100% + 6px);
+    }
+
+    .ep-actions button.ep-icon-btn {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .ep-actions button.ep-icon-btn:hover {
+      background: var(--paper);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .ep-add-row {
+      padding: 9px 14px;
+      border-top: 1px dashed var(--line);
+      border-radius: 0 0 15px 15px;
+    }
+
+    .ep-add-row button {
+      min-height: 34px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .rating-chip {
+      flex: 0 0 auto;
+      min-height: 28px;
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink-soft);
+      font-family: var(--sys);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .rating-chip:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #6B4C17;
+    }
+
+    .rating-chip.rated {
+      background: var(--gold-soft);
+      border-color: rgba(172, 122, 43, .45);
+      color: #6B4C17;
+    }
+
+    .notes-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin-bottom: 14px;
+    }
+
+    .notes-actions > button.primary {
+      min-height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .notes-actions .action-menu-btn {
+      min-height: 38px;
+    }
+
+    @media (max-width: 720px) {
+      .detail-hero-panel {
+        padding: 16px;
+      }
+
+      .detail-hero-panel .detail-head {
+        margin-bottom: 14px;
+      }
+
+      .detail-extras {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .detail-extra-card {
+        padding: 11px 12px;
+      }
+
+      .detail-rating .star-btn {
+        font-size: 28px;
+      }
+
+      .detail-watch-row input[type="date"] {
+        flex: 1 1 132px;
+        width: auto;
+        font-size: 13px;
+      }
+
+      .detail-about-panel {
+        padding: 16px;
+      }
+
+      .detail-overview {
+        margin-bottom: 14px;
+        font-size: 13.5px;
+        line-height: 1.68;
+      }
+
+      .detail-facts {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+      }
+
+      .fact-row {
+        gap: 10px;
+        padding: 9px 0;
+      }
+
+      .fact-k {
+        flex-basis: 86px;
+        font-size: 10px;
+      }
+
+      .fact-v {
+        font-size: 13px;
+      }
+
+      .detail-delete-btn {
+        min-height: 38px;
+      }
+
+      /* Episodes: buttons wrap only when the screen is extremely narrow. */
+      .episode-toolbar {
+        align-items: center;
+        gap: 10px;
+      }
+
+      .episode-progress {
+        flex: 1 1 140px;
+      }
+
+      .episode-progress-top strong {
+        font-size: 15px;
+      }
+
+      .episode-toolbar-actions {
+        gap: 6px;
+      }
+
+      .episode-toolbar-actions .action-menu-btn {
+        min-height: 40px;
+        padding: 0 12px;
+      }
+
+      .episode-toolbar-actions > button.primary {
+        min-height: 40px;
+        padding: 0 13px;
+      }
+
+      .action-menu-pop button {
+        min-height: 42px;
+        font-size: 13px;
+      }
+
+      .season-head {
+        gap: 6px 8px;
+        padding: 10px 11px;
+      }
+
+      .season-head.complete {
+        padding-left: 11px;
+        row-gap: 0;
+      }
+
+      .season-title {
+        font-size: 15px;
+      }
+
+      .season-tools {
+        gap: 5px;
+      }
+
+      .season-head .rating-chip {
+        min-height: 28px;
+        padding: 2px 8px;
+      }
+
+      .season-head .rating-chip .empty-label {
+        display: none;
+      }
+
+      .season-tools .season-badge {
+        padding: 3px 8px;
+        font-size: 10.5px;
+      }
+
+      .season-menu-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .ep-row {
+        grid-template-columns: 32px minmax(0, 1fr);
+        align-items: baseline;
+        gap: 7px 8px;
+        padding: 11px 12px;
+      }
+
+      .ep-name {
+        font-size: 13.5px;
+      }
+
+      .ep-sub {
+        gap: 2px 6px;
+      }
+
+      .ep-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding-left: 0;
+      }
+
+      .ep-watch-btn {
+        height: 38px;
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 12.5px;
+      }
+
+      .ep-watch-pop button.ep-watch-option {
+        min-height: 48px;
+      }
+
+      .ep-watch-pick input[type="date"] {
+        min-height: 36px;
+        font-size: 12.5px;
+      }
+
+      .ep-actions button.ep-icon-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+      }
+
+      .ep-add-row {
+        padding: 9px 12px;
+      }
+
+      .notes-actions {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .notes-actions > button.primary,
+      .notes-actions .action-menu-btn {
+        min-height: 40px;
+        padding: 0 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .season-caret {
+        transition: none;
+      }
+    }
+  </style>
+  <style>
+    /* =====================================================================
+       SVG icons for dates and arrows
+       ===================================================================== */
+    .ui-ic {
+      display: inline-block;
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+    }
+
+    .date-ic {
+      width: 15px;
+      height: 15px;
+    }
+
+    .caret-ic {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Back button + calendar month arrows */
+    .detail-sticky .back-row > button.detail-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .detail-back-btn .back-ic {
+      width: 18px;
+      height: 18px;
+    }
+
+    .cal-head button.ghost[aria-label] .cal-arrow-ic {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* More / Watch date / season carets */
+    .action-menu-btn .caret-ic {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-soft);
+    }
+
+    .action-menu[open] > .action-menu-btn .caret-ic {
+      color: var(--ink);
+    }
+
+    .ep-watch-btn .date-ic {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ep-watch-btn .caret-ic {
+      width: 14px;
+      height: 14px;
+      opacity: .75;
+    }
+
+    .season-caret {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      font-size: 0;
+      line-height: 1;
+    }
+
+    .season-caret .ui-ic {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Chevron links (View all, yearly log, day rows) */
+    .continue-all-btn .chev {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0;
+    }
+
+    .continue-all-btn .chev .ui-ic {
+      width: 14px;
+      height: 14px;
+    }
+
+    .continue-list-row .chev {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .continue-list-row .chev .ui-ic,
+    .day-book-row .chev .ui-ic {
+      width: 18px;
+      height: 18px;
+    }
+
+    .day-book-row .chev {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .yearly-entry-go {
+      align-items: center;
+    }
+
+    .yearly-entry-go .ui-ic {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Larger disclosure triangles on the edit page's More details sections */
+    details.more-details summary {
+      padding-left: 20px;
+    }
+
+    details.more-details summary::before {
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      line-height: 1;
+    }
+  </style>
 </head>
 
 <body>
 
   <header class="topbar">
-    <div class="brand">
-      <h1>Screen Journal</h1>
-      <div class="sub" id="librarySub">Film &amp; TV watching log</div>
-    </div>
-    <div class="topbar-search">
-      <div class="search-field" id="searchField">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <input id="searchInput" type="text" placeholder="Search titles, episodes, notes…" autocomplete="off"
-          spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
-          aria-controls="searchPopup" aria-expanded="false" aria-label="Search journal"
-          oninput="onSearchInput(this.value)" onfocus="onSearchFocus()" onkeydown="onSearchKeydown(event)">
-        <kbd class="search-kbd" title="Press / to search">/</kbd>
-        <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search"
-          onclick="clearSearch()">×</button>
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <path d="M8 4.5v15M16 4.5v15M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Screen Journal</h1>
+          <div class="sub" id="librarySub">Film &amp; TV watching log</div>
+        </div>
       </div>
-      <div id="searchPopup" class="search-popup" role="listbox" aria-label="Search results" hidden></div>
-    </div>
-    <div class="io-buttons">
-      <button id="exportBtn" onclick="exportData()" title="Export a JSON backup of the journal">Export</button>
-      <button onclick="document.getElementById('importFile').click()">Import</button>
-      <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
-      <button onclick="openSettings()" title="TMDB API settings" aria-label="Settings">⚙<span class="btn-wide">
-          Settings</span></button>
-      <button class="primary" onclick="openAddModal('tmdb')" aria-label="Add title">+<span class="btn-wide"> Add
-          title</span><span class="btn-narrow"> Add</span></button>
+      <div class="topbar-search">
+        <div class="search-field" id="searchField">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search titles, episodes, notes…" autocomplete="off"
+            spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+            aria-controls="searchPopup" aria-expanded="false" aria-label="Search journal"
+            oninput="onSearchInput(this.value)" onfocus="onSearchFocus()" onkeydown="onSearchKeydown(event)">
+          <kbd class="search-kbd" title="Press / to search">/</kbd>
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search"
+            onclick="clearSearch()">×</button>
+        </div>
+        <div id="searchPopup" class="search-popup" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="io-buttons">
+        <button type="button" class="primary add-btn" onclick="openAddModal('tmdb')" aria-label="Add title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span class="add-btn-label">Add<span class="add-btn-extra"> title</span></span>
+        </button>
+        <div class="menu-wrap">
+          <button type="button" class="menu-toggle" id="moreMenuBtn" aria-label="More actions" aria-haspopup="menu"
+            aria-expanded="false" aria-controls="moreMenu" onclick="toggleMoreMenu(event)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.8"></circle>
+              <circle cx="12" cy="12" r="1.8"></circle>
+              <circle cx="19" cy="12" r="1.8"></circle>
+            </svg>
+            <span class="menu-dot" id="menuDirtyDot" hidden></span>
+          </button>
+          <div class="more-menu" id="moreMenu" role="menu" aria-label="Journal actions" hidden>
+            <button type="button" role="menuitem" id="exportBtn" onclick="exportData(); closeMoreMenu();">
+              <span class="mi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+              </span>
+              <span class="mi-text"><strong>Export backup</strong><small>Save a JSON copy of your journal</small></span>
+            </button>
+            <button type="button" role="menuitem"
+              onclick="closeMoreMenu(); document.getElementById('importFile').click()">
+              <span class="mi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4m0 0 4 4m-4-4L8 8M4 20h16"></path>
+                </svg>
+              </span>
+              <span class="mi-text"><strong>Import data</strong><small>Restore or merge a backup</small></span>
+            </button>
+            <button type="button" role="menuitem" onclick="closeMoreMenu(); openSettings()">
+              <span class="mi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+                  <circle cx="15" cy="7" r="2"></circle>
+                  <circle cx="9" cy="17" r="2"></circle>
+                </svg>
+              </span>
+              <span class="mi-text"><strong>Settings</strong><small>TMDB connection &amp; languages</small></span>
+            </button>
+          </div>
+        </div>
+        <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
+      </div>
     </div>
   </header>
 
@@ -3552,10 +8011,28 @@
   </footer>
 
   <nav class="tabbar" aria-label="Main">
-    <button data-tab="overview" onclick="setView('overview')"><span class="ic"
-        aria-hidden="true">▣</span>Overview</button>
-    <button data-tab="calendar" onclick="setView('calendar')"><span class="ic"
-        aria-hidden="true">▦</span>Calendar</button>
+    <button type="button" data-tab="overview" onclick="setView('overview')">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"></rect>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.8"></rect>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"></rect>
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.8"></rect>
+        </svg>
+      </span>
+      <span>Overview</span>
+    </button>
+    <button type="button" data-tab="calendar" onclick="setView('calendar')">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect>
+          <path d="M8 3v4M16 3v4M3.5 10h17"></path>
+        </svg>
+      </span>
+      <span>Calendar</span>
+    </button>
   </nav>
 
   <div id="modalRoot"></div>
@@ -4426,6 +8903,22 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    // Inline SVG icons shared across the UI. The calendar glyph matches the
+    // one used in the Week Plan (weekly kitchen) app.
+    const UI_ICON_PATHS = {
+      calendar: ['1.8', '<rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M8 2v4M16 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"></path>'],
+      chevronDown: ['2.3', '<path d="m6 9 6 6 6-6"></path>'],
+      chevronRight: ['2.3', '<path d="m9 6 6 6-6 6"></path>'],
+      chevronLeft: ['2.3', '<path d="m15 18-6-6 6-6"></path>'],
+      arrowLeft: ['2.2', '<path d="M19 12H5M11 18l-6-6 6-6"></path>']
+    };
+
+    function uiIcon(name, cls) {
+      const def = UI_ICON_PATHS[name];
+      if (!def) return '';
+      return `<svg class="${cls || 'ui-ic'}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="${def[0]}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${def[1]}</svg>`;
     }
 
     /* Build a safe single-quoted JS string for use inside a double-quoted HTML attribute. */
@@ -5517,7 +10010,7 @@
 
       const pillsHtml = statusDefs.map(([key, label]) => `
         <button type="button" class="filter-pill ${libraryStatus === key ? 'active' : ''}"
-          aria-pressed="${libraryStatus === key}" onclick="setLibraryStatus('${key}')">${label} (${counts[key] || 0})</button>`).join('');
+          aria-pressed="${libraryStatus === key}" onclick="setLibraryStatus('${key}')"><span>${label}</span><span class="pill-count">${counts[key] || 0}</span></button>`).join('');
 
       const tagsButtonHtml = genres.length > 0 ? `
         <button type="button" class="tags-open-btn ${activeGenre ? 'has-filter' : ''}" onclick="openTagsDialog()" aria-haspopup="dialog" title="Filter by tag">
@@ -5527,26 +10020,28 @@
         </button>` : '';
 
       const sortOptions = [
-        ['recent', 'Recently watched'],
-        ['added', 'Recently added'],
-        ['title', 'Title A–Z'],
+        ['recent', 'Recent'],
+        ['added', 'Added'],
+        ['title', 'A–Z'],
         ['year', 'Year'],
-        ['rating', 'My rating'],
+        ['rating', 'Rating'],
         ['progress', 'Progress']
       ];
 
       const toolbarHtml = `
         <div class="shelf-toolbar">
-          <div class="filter-pills" role="group" aria-label="Filter by status">${pillsHtml}</div>
+          <div class="filter-pills" role="group" aria-label="Filter titles">
+            ${pillsHtml}
+            ${tagsButtonHtml}
+          </div>
           <div class="shelf-toolbar-right">
             <div class="seg" role="group" aria-label="Filter by type">
               <button type="button" class="${libraryType === 'all' ? 'active' : ''}" aria-pressed="${libraryType === 'all'}" onclick="setLibraryType('all')">All</button>
               <button type="button" class="${libraryType === 'movie' ? 'active' : ''}" aria-pressed="${libraryType === 'movie'}" onclick="setLibraryType('movie')">Movies</button>
               <button type="button" class="${libraryType === 'tv' ? 'active' : ''}" aria-pressed="${libraryType === 'tv'}" onclick="setLibraryType('tv')">TV</button>
             </div>
-            ${tagsButtonHtml}
             <select class="sort-select" aria-label="Sort titles" onchange="setLibrarySort(this.value)">
-              ${sortOptions.map(([v, l]) => `<option value="${v}" ${librarySort === v ? 'selected' : ''}>⇵ ${l}</option>`).join('')}
+              ${sortOptions.map(([v, l]) => `<option value="${v}" ${librarySort === v ? 'selected' : ''}>Sort: ${l}</option>`).join('')}
             </select>
           </div>
         </div>`;
@@ -5601,7 +10096,11 @@
       if (overviewShown > 0 && overviewShown < overviewList.length) setupGridLoader();
     }
 
-    const CONTINUE_PREVIEW_COUNT = 2;
+    // The strip shows three cards on wide screens and two when the grid drops
+    // to two columns, so there is never an orphaned card on a second row.
+    function continuePreviewCount() {
+      return window.innerWidth > 980 ? 3 : 2;
+    }
 
     function continueWatchingList(titles) {
       return titles.filter(t => {
@@ -5656,7 +10155,7 @@
       const list = continueWatchingList(titles);
       if (!list.length) return '';
 
-      const shown = list.slice(0, CONTINUE_PREVIEW_COUNT);
+      const shown = list.slice(0, continuePreviewCount());
       const hasMore = list.length > shown.length;
 
       return `<section class="panel continue-panel" aria-labelledby="continueTitle">
@@ -5664,7 +10163,7 @@
       <h2 id="continueTitle">Continue watching</h2>
       <div class="continue-head-right">
         <span class="continue-count">${list.length} show${list.length === 1 ? '' : 's'}</span>
-        ${hasMore ? `<button type="button" class="continue-all-btn" onclick="openContinueList()" aria-haspopup="dialog" title="See all ${list.length} shows">View all <span class="chev" aria-hidden="true">›</span></button>` : ''}
+        ${hasMore ? `<button type="button" class="continue-all-btn" onclick="openContinueList()" aria-haspopup="dialog" title="See all ${list.length} shows">View all <span class="chev" aria-hidden="true">${uiIcon('chevronRight', 'ui-ic')}</span></button>` : ''}
       </div>
     </div>
     <div class="continue-row">
@@ -5706,7 +10205,7 @@
                 ${progressBarHtml(t)}
                 <div class="continue-list-next">${nextText}</div>
               </div>
-              <span class="chev" aria-hidden="true">›</span>
+              <span class="chev" aria-hidden="true">${uiIcon('chevronRight', 'ui-ic')}</span>
             </div>`;
           }).join('')}
         </div>
@@ -5999,9 +10498,12 @@
       if (!popup || !input) return;
       const rect = input.getBoundingClientRect();
       const margin = 12;
-      const width = Math.min(560, window.innerWidth - margin * 2);
+      // clientWidth excludes any classic scrollbar, so the popup never pushes
+      // the page sideways on desktop or in embedded webviews.
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const width = Math.min(560, vw - margin * 2);
       let left = rect.left;
-      if (left + width > window.innerWidth - margin) left = window.innerWidth - margin - width;
+      if (left + width > vw - margin) left = vw - margin - width;
       if (left < margin) left = margin;
       popup.style.left = left + 'px';
       popup.style.top = (rect.bottom + 8) + 'px';
@@ -6123,21 +10625,51 @@
       onSearchFocus();
     }
 
+    function toggleMoreMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('moreMenu');
+      const btn = document.getElementById('moreMenuBtn');
+      if (!menu || !btn) return;
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen) closeSearchPopup();
+    }
+
+    function closeMoreMenu() {
+      const menu = document.getElementById('moreMenu');
+      const btn = document.getElementById('moreMenuBtn');
+      if (menu) menu.hidden = true;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
     function isTypingTarget(el) {
       if (!el) return false;
       const tag = (el.tagName || '').toLowerCase();
       return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
     }
 
+    let continueWideLayout = window.innerWidth > 980;
     window.addEventListener('resize', () => {
       const popup = document.getElementById('searchPopup');
       if (popup && !popup.hidden) positionSearchPopup();
+      const wideNow = window.innerWidth > 980;
+      if (wideNow !== continueWideLayout) {
+        continueWideLayout = wideNow;
+        if (currentView === 'overview') renderKeepScroll();
+      }
     });
 
     document.addEventListener('click', (e) => {
       const wrap = document.querySelector('.topbar-search');
       if (wrap && !wrap.contains(e.target)) closeSearchPopup();
-    });
+      const menuWrap = document.querySelector('.menu-wrap');
+      if (menuWrap && !menuWrap.contains(e.target)) closeMoreMenu();
+      const pickedAction = e.target && e.target.closest ? e.target.closest('.action-menu-pop button') : null;
+      document.querySelectorAll('details.action-menu[open]').forEach(menu => {
+        if (pickedAction || !menu.contains(e.target)) menu.removeAttribute('open');
+      });
+    }, true);
 
     document.addEventListener('keydown', (e) => {
       const modalRoot = document.getElementById('modalRoot');
@@ -6161,6 +10693,18 @@
         return;
       }
       if (e.key === 'Escape') {
+        const menu = document.getElementById('moreMenu');
+        if (menu && !menu.hidden) {
+          closeMoreMenu();
+          const btn = document.getElementById('moreMenuBtn');
+          if (btn) btn.focus();
+          return;
+        }
+        const openActionMenu = document.querySelector('details.action-menu[open]');
+        if (openActionMenu) {
+          openActionMenu.removeAttribute('open');
+          return;
+        }
         const popup = document.getElementById('searchPopup');
         if (popup && !popup.hidden) closeSearchPopup();
       }
@@ -6293,7 +10837,7 @@
       <span class="yearly-entry-title">Yearly watched log</span>
       <span class="yearly-entry-sub">Movies and TV shows, year by year</span>
     </span>
-    <span class="yearly-entry-go" aria-hidden="true">View ›</span>
+    <span class="yearly-entry-go" aria-hidden="true">View ${uiIcon('chevronRight', 'ui-ic')}</span>
   </button>`;
     }
 
@@ -6502,7 +11046,7 @@
           <span class="title">${escapeHtml(t.title || '(untitled)')}</span>
           <span class="meta">${badges}${labels}${ratingHtml}</span>
         </span>
-        <span class="chev" aria-hidden="true">›</span>
+        <span class="chev" aria-hidden="true">${uiIcon('chevronRight', 'ui-ic')}</span>
       </button>`;
     }
 
@@ -6590,32 +11134,36 @@
         <span class="episodes"><span class="swatch episodes" aria-hidden="true"></span>Episodes <strong>${yearStats.totalEpisodes}</strong></span>
         <span class="movies"><span class="swatch movies" aria-hidden="true"></span>Movies <strong>${yearStats.totalMovies}</strong></span>
       </div>
-      <span class="year-hint">Tap a month to jump to the calendar</span>
+      <span class="year-hint">Tap a month to jump to that month</span>
     </div>
   </div>
   `;
 
       const html = `
-  ${yearlyEntryHtml}
-  ${breakdownHtml}
   <div class="panel cal-panel">
     <div class="cal-head">
-      <button class="ghost" onclick="shiftCalMonth(-1)" aria-label="Previous month">‹</button>
+      <button class="ghost" onclick="shiftCalMonth(-1)" aria-label="Previous month">${uiIcon('chevronLeft', 'ui-ic cal-arrow-ic')}</button>
       <select aria-label="Calendar month" onchange="calMonth=parseInt(this.value,10); render();">
         ${Array.from({ length: 12 }, (_, i) => `<option value="${i}" ${i === m ? 'selected' : ''}>${monthName(i)}</option>`).join('')}
       </select>
       <select aria-label="Calendar year" onchange="setCalYear(parseInt(this.value,10))">
         ${years.map(yy => `<option value="${yy}" ${yy === y ? 'selected' : ''}>${yy}</option>`).join('')}
       </select>
-      <button class="ghost" onclick="shiftCalMonth(1)" aria-label="Next month">›</button>
+      <button class="ghost" onclick="shiftCalMonth(1)" aria-label="Next month">${uiIcon('chevronRight', 'ui-ic cal-arrow-ic')}</button>
       <button class="ghost" onclick="goToCalToday()">Today</button>
     </div>
     <div class="cal-grid">
       ${dowNames().map(n => `<div class="cal-dow">${n}</div>`).join('')}
       ${cells}
     </div>
-    <div class="hint">Gold dot = movie · Green dot = TV episode · Tap a day to open its title, or pick from the list when several share the day</div>
+    <div class="cal-legend">
+      <span><i class="cal-status-dot movie" aria-hidden="true"></i>Movie</span>
+      <span><i class="cal-status-dot tv" aria-hidden="true"></i>TV episode</span>
+      <span class="cal-legend-hint">Tap a day to open its title, or pick from the list when several share the day.</span>
+    </div>
   </div>
+  ${breakdownHtml}
+  ${yearlyEntryHtml}
   `;
       document.getElementById('view').innerHTML = html;
     }
@@ -6764,16 +11312,21 @@
       const notesActions = detailTab === 'notes'
         ? `<div class="notes-actions">
        <button class="primary" onclick="openNoteModal(${jsArg(t.id)}, null)">+ Add note</button>
-       <button onclick="openImportNotesModal(${jsArg(t.id)})">Import Markdown notes</button>
-       <button onclick="openSortNotesDialog(${jsArg(t.id)})">⇅ Sort note cards</button>
-       ${(t.notes && t.notes.length) ? `<button class="danger" onclick="deleteAllNotes(${jsArg(t.id)})">Delete all notes</button>` : ''}
+       <details class="action-menu">
+         <summary class="action-menu-btn">More ${uiIcon('chevronDown', 'ui-ic caret-ic')}</summary>
+         <div class="action-menu-pop">
+           <button type="button" onclick="openImportNotesModal(${jsArg(t.id)})">Import Markdown notes</button>
+           <button type="button" onclick="openSortNotesDialog(${jsArg(t.id)})">Sort note cards</button>
+           ${(t.notes && t.notes.length) ? `<button type="button" class="danger" onclick="deleteAllNotes(${jsArg(t.id)})">Delete all notes</button>` : ''}
+         </div>
+       </details>
      </div>`
         : '';
 
       const html = `
   <div class="detail-sticky">
     <div class="back-row">
-      <button class="ghost" onclick="setView(lastListView())">‹ Back</button>
+      <button class="ghost detail-back-btn" onclick="setView(lastListView())">${uiIcon('arrowLeft', 'ui-ic back-ic')}<span>Back</span></button>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button onclick="openTmdbUpdateModal(${jsArg(t.id)})" title="Search or refresh metadata${t.mediaType === 'tv' ? ' and episodes' : ''} from TMDB">↻ TMDB</button>
         ${detailTab === 'info' ? `<button class="${detailEditMode ? 'primary' : ''}" onclick="toggleDetailEdit()">${detailEditMode ? '✓ Done editing' : '✎ Edit'}</button>` : ''}
@@ -6784,8 +11337,8 @@
       ${t.mediaType === 'tv' ? `<button class="${detailTab === 'episodes' ? 'active' : ''}" onclick="setDetailTab('episodes')">Episodes${totalEpisodes(t) ? ` (${watchedEpisodes(t).length}/${totalEpisodes(t)})` : ''}</button>` : ''}
       <button class="${detailTab === 'notes' ? 'active' : ''}" onclick="setDetailTab('notes')">Notes${(t.notes && t.notes.length) ? ` (${t.notes.length})` : ''}</button>
     </div>
-    ${notesActions}
   </div>
+  ${notesActions}
 
   ${detailTab === 'notes'
           ? renderNotesTab(t)
@@ -6796,17 +11349,23 @@
       document.getElementById('view').innerHTML = html;
     }
 
-    function infoItem(label, value, isHtml) {
+    function factRow(label, value, opts = {}) {
       const hasVal = value !== undefined && value !== null && String(value).trim() !== '';
-      const v = hasVal ? (isHtml ? value : escapeHtml(value)) : '—';
-      return `<div class="info-item"><div class="k">${escapeHtml(label)}</div><div class="v ${hasVal ? '' : 'empty'}">${v}</div></div>`;
+      if (!hasVal) return '';
+      return `<div class="fact-row${opts.wide ? ' fact-wide' : ''}"><span class="fact-k">${escapeHtml(label)}</span><span class="fact-v">${opts.html ? value : escapeHtml(value)}</span></div>`;
     }
 
-    function linkInfoItem(l) {
-      const url = safeExternalUrl(l && l.url);
-      if (!url) return '';
-      const label = String((l && l.label) || '').trim() || 'Link';
-      return infoItem(label, `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Open ${escapeHtml(label)} ↗</a>`, true);
+    function detailLinksHtml(t) {
+      const links = [];
+      const add = (url, label) => {
+        const safe = safeExternalUrl(url);
+        if (safe) links.push(`<a class="fact-link" href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)} ↗</a>`);
+      };
+      add(t.homepage, 'Website');
+      if (t.imdbId) add('https://www.imdb.com/title/' + t.imdbId + '/', 'IMDb');
+      add(t.tmdbUrl, 'TMDB');
+      (t.links || []).forEach(l => add(l && l.url, String((l && l.label) || '').trim() || 'Link'));
+      return links.join('');
     }
 
     function statusPill(t) {
@@ -6824,10 +11383,10 @@
           onmousemove="previewTitleRating(event, ${n})"
           onclick="setTitleRatingAt(event, ${jsArg(t.id)}, ${n})">★</button>`;
       }).join('');
-      const clearBtn = rating ? `<button type="button" class="ghost rating-clear" onclick="setTitleRating(${jsArg(t.id)}, ${rating})">Clear rating</button>` : '';
+      const clearBtn = rating ? `<button type="button" class="ghost rating-clear" onclick="setTitleRating(${jsArg(t.id)}, ${rating})">Clear</button>` : '';
       return `
-  <div class="panel">
-    <h2>My rating</h2>
+  <div class="detail-extra-card detail-rating">
+    <div class="detail-mini-label">My rating</div>
     <div class="rating-editor" data-rating="${rating}">
       <div class="rating-stars" role="group"
            aria-label="My rating: ${rating ? rating + ' of 5' : 'not rated'}"
@@ -6837,7 +11396,7 @@
       <span class="rating-value" id="ratingValueLabel">${rating ? ratingText(rating) + ' / 5' : 'Not rated'}</span>
       ${clearBtn}
     </div>
-    <div class="hint">Click a star's left or right edge to rate in ¼-star steps. Click the same value again to clear.</div>
+    <div class="hint">Tap a star's edge for ¼ steps; tap the same value again to clear.</div>
   </div>`;
     }
 
@@ -6890,73 +11449,72 @@
         ? `${watched}/${total || '?'} episodes logged${last ? ' · last watched ' + formatDate(last) : ''}`
         : (t.watchDate ? 'Watched ' + formatDate(t.watchDate) : 'Not logged as watched yet');
 
-      const details = (isTv
-        ? [
-          infoItem('First aired', t.firstAirDate ? formatDate(t.firstAirDate) : ''),
-          infoItem('Seasons', seasonCount),
-          infoItem('Episodes', total),
-          infoItem('Network', t.network),
-          infoItem('Created by', t.creator),
-          infoItem('Cast', t.cast),
-          infoItem('TMDB rating', t.tmdbRating ? `${formatRating(t.tmdbRating)} / 10${t.tmdbVotes ? ` · ${Number(t.tmdbVotes).toLocaleString()} votes` : ''}` : ''),
-          infoItem('Language', t.language),
-          infoItem('Country', t.country),
-          infoItem('Homepage', t.homepage ? `<a href="${escapeHtml(t.homepage)}" target="_blank" rel="noopener">Open site ↗</a>` : '', true),
-          infoItem('IMDb', t.imdbId ? `<a href="https://www.imdb.com/title/${escapeHtml(t.imdbId)}/" target="_blank" rel="noopener">Open IMDb ↗</a>` : '', true),
-          infoItem('TMDB', t.tmdbUrl ? `<a href="${escapeHtml(t.tmdbUrl)}" target="_blank" rel="noopener">Open TMDB ↗</a>` : '', true)
-        ]
-        : [
-          infoItem('Released', t.releaseDate ? formatDate(t.releaseDate) : ''),
-          infoItem('Runtime', t.runtime ? t.runtime + ' min' : ''),
-          infoItem('Director', t.director),
-          infoItem('Cast', t.cast),
-          infoItem('TMDB rating', t.tmdbRating ? `${formatRating(t.tmdbRating)} / 10${t.tmdbVotes ? ` · ${Number(t.tmdbVotes).toLocaleString()} votes` : ''}` : ''),
-          infoItem('Language', t.language),
-          infoItem('Country', t.country),
-          infoItem('Homepage', t.homepage ? `<a href="${escapeHtml(t.homepage)}" target="_blank" rel="noopener">Open site ↗</a>` : '', true),
-          infoItem('IMDb', t.imdbId ? `<a href="https://www.imdb.com/title/${escapeHtml(t.imdbId)}/" target="_blank" rel="noopener">Open IMDb ↗</a>` : '', true),
-          infoItem('TMDB', t.tmdbUrl ? `<a href="${escapeHtml(t.tmdbUrl)}" target="_blank" rel="noopener">Open TMDB ↗</a>` : '', true)
-        ]).concat((t.links || []).map(linkInfoItem));
+      const tmdbRating = t.tmdbRating
+        ? `${formatRating(t.tmdbRating)} / 10${t.tmdbVotes ? ` · ${Number(t.tmdbVotes).toLocaleString()} votes` : ''}`
+        : '';
+      const linksHtml = detailLinksHtml(t);
+      const facts = (isTv ? [
+        factRow('First aired', t.firstAirDate ? formatDate(t.firstAirDate) : ''),
+        factRow('Network', t.network),
+        factRow('Created by', t.creator),
+        factRow('TMDB rating', tmdbRating),
+        factRow('Language', t.language),
+        factRow('Country', t.country),
+        factRow('Cast', t.cast, { wide: true }),
+        factRow('Links', linksHtml, { html: true, wide: true })
+      ] : [
+        factRow('Released', t.releaseDate ? formatDate(t.releaseDate) : ''),
+        factRow('Director', t.director),
+        factRow('TMDB rating', tmdbRating),
+        factRow('Language', t.language),
+        factRow('Country', t.country),
+        factRow('Cast', t.cast, { wide: true }),
+        factRow('Links', linksHtml, { html: true, wide: true })
+      ]).filter(Boolean);
 
-      const watchLog = !isTv
-        ? `<div class="watch-log">
-        <label>Watched on</label>
-        <input type="date" value="${escapeHtml(t.watchDate || '')}" onchange="setMovieWatchDate(${jsArg(t.id)}, this.value)">
-        ${airedDateUsable(t.releaseDate) ? `<button type="button" class="airdate-btn" title="Mark watched on its release date (${formatDate(t.releaseDate)})" onclick="setMovieWatchDate(${jsArg(t.id)}, ${jsArg(t.releaseDate)})"><span class="ic" aria-hidden="true">📅</span>Use release date</button>` : ''}
-        <span class="hint" style="margin:0;">Set a date to log this movie. Clear it to move it back to the watchlist.</span>
+      const watchBlock = !isTv
+        ? `<div class="detail-extra-card detail-watch">
+        <div class="detail-mini-label">Watched on</div>
+        <div class="detail-watch-row">
+          <input type="date" value="${escapeHtml(t.watchDate || '')}" onchange="setMovieWatchDate(${jsArg(t.id)}, this.value)">
+          ${airedDateUsable(t.releaseDate) ? `<button type="button" class="airdate-btn" title="Mark watched on its release date (${formatDate(t.releaseDate)})" onclick="setMovieWatchDate(${jsArg(t.id)}, ${jsArg(t.releaseDate)})">${uiIcon('calendar', 'ui-ic date-ic')}Release date</button>` : ''}
+        </div>
+        <div class="hint">Clear the date to move it back to your watchlist.</div>
       </div>`
-        : `<div class="watch-log">
-        <label>Progress</label>
-        <div style="flex:1; min-width:120px;">${progressBarHtml(t)}</div>
-        <button onclick="openDetail(${jsArg(t.id)}, 'episodes')">Open episodes →</button>
+        : `<div class="detail-extra-card detail-watch">
+        <div class="detail-mini-label">Series progress</div>
+        <div class="detail-progress-row">
+          ${progressBarHtml(t)}
+          <span class="detail-progress-text">${watched}/${total || '?'}</span>
+        </div>
         ${nextUpLineHtml(t)}
       </div>`;
 
       return `
-  <div class="panel" style="margin-top:0; border-top:none; border-radius:0 var(--radius) var(--radius) var(--radius);">
+  <div class="panel detail-panel detail-hero-panel">
     <div class="detail-head">
       <div class="detail-cover-wrap">${posterMarkup(t, 'detail-cover')}</div>
-      <div style="flex:1; min-width:220px;">
+      <div class="detail-intro">
         <div class="media-title-ro">${escapeHtml(t.title || '(untitled)')}</div>
         ${altTitlesMarkup(t)}
         <div class="media-byline">${bylineBits.filter(Boolean).map(escapeHtml).join(' · ')}</div>
-        <div style="margin-bottom:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <div class="detail-badges">
           ${statusPill(t)}
-          <span class="rating-line" id="headerRating" ${rating ? '' : 'style="display:none;"'} title="${rating ? `My rating: ${rating} of 5` : ''}">${rating ? `<span class="stars">${starString(rating)}</span><span class="rating-value">${ratingText(rating)} / 5</span>` : ''}</span>
           ${(t.genres || []).map(g => `<span class="genre-chip">${escapeHtml(g)}</span>`).join('')}
         </div>
         <div class="media-dates">${escapeHtml(dates)}</div>
-        ${watchLog}
       </div>
+    </div>
+    <div class="detail-extras">
+      ${watchBlock}
+      ${renderRatingEditorHtml(t)}
     </div>
   </div>
 
-  ${renderRatingEditorHtml(t)}
-
-  <div class="panel">
-    <h2>Details</h2>
-    <div class="info-grid">${details.join('')}</div>
-    ${t.overview ? `<div class="info-desc">${escapeHtml(t.overview)}</div>` : '<div class="hint">No description yet. Click “✎ Edit” above to add one, or update from TMDB.</div>'}
+  <div class="panel detail-panel detail-about-panel">
+    <h2>About</h2>
+    ${t.overview ? `<div class="detail-overview">${escapeHtml(t.overview)}</div>` : '<div class="hint">No description yet. Use “Edit” above or update from TMDB.</div>'}
+    ${facts.length ? `<div class="detail-facts">${facts.join('')}</div>` : ''}
     ${(t.overviewAlt || []).filter(o => o && o.overview).map(o => `
       <details class="alt-overview">
         <summary>${escapeHtml(langLabel(o.lang))}${o.title ? ` · ${escapeHtml(o.title)}` : ''}</summary>
@@ -6964,7 +11522,7 @@
       </details>`).join('')}
   </div>
 
-  <button class="danger" onclick="deleteTitle(${jsArg(t.id)})">Delete this title</button>
+  <button class="danger detail-delete-btn" onclick="deleteTitle(${jsArg(t.id)})">Delete this title</button>
   `;
     }
 
@@ -6980,7 +11538,7 @@
            <option value="dropped" ${t.status === 'dropped' ? 'selected' : ''}>Dropped</option>`;
 
       return `
-  <div class="panel" style="margin-top:0; border-top:none; border-radius:0 var(--radius) var(--radius) var(--radius);">
+  <div class="panel detail-panel detail-hero-panel is-editing">
     <div class="detail-head">
       <div class="detail-cover-wrap">${posterMarkup(t, 'detail-cover')}</div>
       <div style="flex:1; min-width:220px;">
@@ -7072,7 +11630,7 @@
     <div class="field"><label>Overview / description</label><textarea rows="5" onchange="updateTitleField(${jsArg(t.id)}, 'overview', this.value)">${escapeHtml(t.overview || '')}</textarea></div>
   </div>
 
-  <button class="danger" onclick="deleteTitle(${jsArg(t.id)})">Delete this title</button>
+  <button class="danger detail-delete-btn" onclick="deleteTitle(${jsArg(t.id)})">Delete this title</button>
   `;
     }
 
@@ -7130,7 +11688,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'ghost rating-clear';
-          btn.textContent = 'Clear rating';
+          btn.textContent = 'Clear';
           btn.onclick = () => setTitleRating(titleId, next);
           editor.appendChild(btn);
         }
@@ -7442,9 +12000,10 @@
       const seasons = t.seasons || [];
       const watched = watchedEpisodes(t).length;
       const total = totalEpisodes(t);
+      const pct = total ? Math.round(watched / total * 100) : 0;
 
       if (!seasons.length) {
-        return `<div class="panel" style="margin-top:0; border-top:none; border-radius:0 var(--radius) var(--radius) var(--radius);">
+        return `<div class="panel detail-panel">
     <h2>Episodes</h2>
     <div class="empty-state" style="padding:24px 10px;">
       <div class="big">No seasons yet</div>
@@ -7454,16 +12013,24 @@
   </div>`;
       }
 
-      return `<div class="panel" style="margin-top:0; border-top:none; border-radius:0 var(--radius) var(--radius) var(--radius);">
+      return `<div class="panel detail-panel">
     <div class="episode-toolbar">
-      <div>
-        <div style="font-family:var(--serif); font-weight:600; font-size:15px;">${watched}/${total || '?'} episodes logged</div>
+      <div class="episode-progress">
+        <div class="episode-progress-top">
+          <strong>${watched}/${total || '?'} episodes</strong>
+          <span>${pct}%</span>
+        </div>
         ${progressBarHtml(t)}
       </div>
-      <div class="btn-row">
-        <button onclick="markAllShow(${jsArg(t.id)})">✓ Mark all watched</button>
-        <button onclick="markAiredEpisodesWatched(${jsArg(t.id)})" title="Give every aired episode that has no watch date its own air date">Mark aired as watched</button>
-        <button onclick="clearAllShow(${jsArg(t.id)})">Clear all</button>
+      <div class="episode-toolbar-actions">
+        <details class="action-menu">
+          <summary class="action-menu-btn">More ${uiIcon('chevronDown', 'ui-ic caret-ic')}</summary>
+          <div class="action-menu-pop">
+            <button type="button" onclick="markAllShow(${jsArg(t.id)})">✓ Mark all watched</button>
+            <button type="button" onclick="markAiredEpisodesWatched(${jsArg(t.id)})" title="Give every aired episode that has no watch date its own air date">Mark aired as watched</button>
+            <button type="button" onclick="clearAllShow(${jsArg(t.id)})">Clear all watched dates</button>
+          </div>
+        </details>
         <button class="primary" onclick="openSeasonModal(${jsArg(t.id)}, null)">+ Season</button>
       </div>
     </div>
@@ -7482,53 +12049,94 @@
       const allWatched = seasonAllWatched(s);
       const seasonRating = ratingValue(s.myRating);
 
-      return `<div class="season-block${allWatched ? ' complete' : ''}" id="season-${escapeHtml(s.id)}">
-    <div class="season-head${allWatched ? ' complete' : ''}" onclick="toggleSeason(${jsArg(s.id)})">
-      <div class="season-title">${escapeHtml(title)}${showName ? `<span class="season-name">${escapeHtml(showName)}</span>` : ''}</div>
-      <button type="button" class="rating-chip season-rating-chip${seasonRating ? ' rated' : ''}" data-season-rating="${escapeHtml(s.id)}"
-        title="My rating for this season" aria-label="${seasonRating ? 'My rating: ' + ratingText(seasonRating) + ' of 5' : 'Rate this season'}"
-        onclick="event.stopPropagation(); openRatingDialog('season', ${jsArg(t.id)}, ${jsArg(s.id)}, null)">${ratingChipInner(seasonRating, 'season')}</button>
-      ${allWatched ? `<span class="season-badge" title="Every episode in this season has been watched"><span class="tick" aria-hidden="true">✓</span>All watched</span>` : ''}
-      <div class="season-meta">${watched}/${total || '?'} watched</div>
+      return `<div class="season-block${allWatched ? ' complete' : ''}${isOpen ? ' open' : ''}" id="season-${escapeHtml(s.id)}">
+    <div class="season-head${allWatched ? ' complete' : ''}">
+      <button type="button" class="season-toggle" aria-expanded="${isOpen}" onclick="toggleSeason(${jsArg(s.id)})">
+        <span class="season-caret" aria-hidden="true">${uiIcon('chevronRight', 'ui-ic')}</span>
+        <span class="season-heading">
+          <span class="season-title">${escapeHtml(title)}${showName ? `<span class="season-name">${escapeHtml(showName)}</span>` : ''}</span>
+          <span class="season-meta">${watched}/${total || '?'} watched</span>
+        </span>
+      </button>
+      <div class="season-tools">
+        ${allWatched ? `<span class="season-badge" title="Every episode in this season has been watched"><span class="tick" aria-hidden="true">✓</span>All watched</span>` : ''}
+        <button type="button" class="rating-chip season-rating-chip${seasonRating ? ' rated' : ''}" data-season-rating="${escapeHtml(s.id)}"
+          title="My rating for this season" aria-label="${seasonRating ? 'My rating: ' + ratingText(seasonRating) + ' of 5' : 'Rate this season'}"
+          onclick="event.stopPropagation(); openRatingDialog('season', ${jsArg(t.id)}, ${jsArg(s.id)}, null)">${ratingChipInner(seasonRating, 'season')}</button>
+      </div>
       <div class="season-actions" onclick="event.stopPropagation()">
-        <button onclick="markSeasonWatched(${jsArg(t.id)}, ${jsArg(s.id)})">Mark all</button>
-        <button onclick="clearSeason(${jsArg(t.id)}, ${jsArg(s.id)})">Clear</button>
-        <button onclick="openSeasonModal(${jsArg(t.id)}, ${jsArg(s.id)})">Edit</button>
-        <button class="danger" onclick="deleteSeason(${jsArg(t.id)}, ${jsArg(s.id)})">Delete</button>
+        <details class="action-menu">
+          <summary class="season-menu-btn" title="Season actions" aria-label="Season actions">⋯</summary>
+          <div class="action-menu-pop">
+            <button type="button" onclick="markSeasonWatched(${jsArg(t.id)}, ${jsArg(s.id)})">✓ Mark all watched</button>
+            <button type="button" onclick="clearSeason(${jsArg(t.id)}, ${jsArg(s.id)})">Clear watched dates</button>
+            <button type="button" onclick="openSeasonModal(${jsArg(t.id)}, ${jsArg(s.id)})">✎ Edit season</button>
+            <button type="button" class="danger" onclick="deleteSeason(${jsArg(t.id)}, ${jsArg(s.id)})">Delete season</button>
+          </div>
+        </details>
       </div>
     </div>
     ${isOpen ? `<div class="season-body">
-      ${episodes.length === 0 ? `<div class="hint" style="padding:12px;">
+      ${episodes.length === 0 ? `<div class="hint" style="padding:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
         No episode data for this season.
-        ${t.tmdbId ? `<button onclick="loadSeasonFromTmdb(${jsArg(t.id)}, ${jsArg(s.id)})" style="margin-left:6px;">Load from TMDB</button>` : ''}
-        <button onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, null)" style="margin-left:6px;">+ Add episode</button>
+        ${t.tmdbId ? `<button type="button" onclick="loadSeasonFromTmdb(${jsArg(t.id)}, ${jsArg(s.id)})">Load from TMDB</button>` : ''}
+        <button type="button" onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, null)">+ Add episode</button>
       </div>` : episodes.map(e => {
         const notes = notesForEpisode(t, s, e);
         const epRating = ratingValue(e.myRating);
         const epSubText = `${e.airDate ? 'Aired ' + formatDate(e.airDate) : 'Air date unknown'}${e.runtime ? ' · ' + escapeHtml(e.runtime) + ' min' : ''}`;
-        const canUseAirDate = airedDateUsable(e.airDate) && e.watchDate !== e.airDate;
+        const today = todayISO();
+        const airOk = airedDateUsable(e.airDate);
+        const airSub = e.airDate && isValidDate(e.airDate)
+          ? (airOk ? `Accurate air date · ${formatDate(e.airDate)}` : `Airs ${formatDate(e.airDate)}`)
+          : 'Air date unknown';
+        const watchBtnLabel = e.watchDate ? `Change watch date (currently ${formatDate(e.watchDate)})` : 'Set watch date';
+        const releaseOnclick = airOk ? `onclick="setEpisodeWatchDate(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)}, ${jsArg(e.airDate)})"` : 'disabled';
+        const dateArgs = `${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)}`;
         return `<div class="ep-row ${e.watchDate ? 'watched' : ''}" id="${episodeAnchorId(t.id, s, e)}">
           <div class="ep-num">E${pad2(e.episodeNumber)}</div>
           <div class="ep-main">
-            <div class="ep-name">${escapeHtml(e.name || ('Episode ' + e.episodeNumber))}</div>
-            <div class="ep-sub">
-              <span class="ep-sub-text">${epSubText}</span>
-              ${canUseAirDate ? `<button type="button" class="airdate-btn" title="Mark watched on its air date (${formatDate(e.airDate)})" aria-label="Use air date as watch date" onclick="markEpisodeAiredDate(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})"><span class="ic" aria-hidden="true">📅</span>Use air date</button>` : ''}
+            <div class="ep-title-row">
+              <div class="ep-name">${escapeHtml(e.name || ('Episode ' + e.episodeNumber))}</div>
               <button type="button" class="rating-chip ep-rating-chip${epRating ? ' rated' : ''}" data-ep-rating="${escapeHtml(e.id)}"
                 title="My rating for this episode" aria-label="${epRating ? 'My rating: ' + ratingText(epRating) + ' of 5' : 'Rate this episode'}"
                 onclick="openRatingDialog('episode', ${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">${ratingChipInner(epRating, 'episode')}</button>
             </div>
-            ${notes.length ? `<button class="ep-note-link" onclick="openNotesForEpisode(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">📝 ${notes.length} note${notes.length === 1 ? '' : 's'}</button>` : ''}
+            <div class="ep-sub">
+              <span class="ep-sub-text">${epSubText}</span>
+              ${e.watchDate ? `<span class="ep-watched-date">✓ Watched ${escapeHtml(formatDate(e.watchDate))}</span>` : ''}
+              ${notes.length ? `<button type="button" class="ep-note-link" onclick="openNotesForEpisode(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">📝 ${notes.length} note${notes.length === 1 ? '' : 's'}</button>` : ''}
+            </div>
           </div>
           <div class="ep-actions">
-            <input class="ep-date" type="date" value="${escapeHtml(e.watchDate || '')}" title="Watch date" onchange="setEpisodeWatchDate(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)}, this.value)">
-            <button class="ghost" onclick="openEpisodeNote(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Add a note for this episode">✎</button>
-            <button class="ghost" onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Edit episode">⋯</button>
+            <details class="action-menu ep-watch-menu" ontoggle="positionWatchMenu(this)">
+              <summary class="ep-watch-btn${e.watchDate ? ' watched' : ''}" title="${escapeHtml(watchBtnLabel)}" aria-label="${escapeHtml(watchBtnLabel)}">
+                ${uiIcon('calendar', 'ui-ic date-ic')}
+              </summary>
+              <div class="action-menu-pop ep-watch-pop">
+                <button type="button" class="ep-watch-option" onclick="setEpisodeWatchDate(${dateArgs}, ${jsArg(today)})">
+                  <span class="wm-main">Now</span>
+                  <span class="wm-sub">Today · ${escapeHtml(formatDate(today))}</span>
+                </button>
+                <button type="button" class="ep-watch-option" ${releaseOnclick}>
+                  <span class="wm-main">Release day</span>
+                  <span class="wm-sub">${escapeHtml(airSub)}</span>
+                </button>
+                <label class="ep-watch-pick">
+                  <span class="wm-text"><span class="wm-main">Select date</span><span class="wm-sub">Pick from calendar</span></span>
+                  <input type="date" value="${escapeHtml(e.watchDate || today)}" aria-label="Choose a watch date" onchange="if(this.value) setEpisodeWatchDate(${dateArgs}, this.value)">
+                </label>
+                ${e.watchDate ? `<div class="ep-watch-sep" aria-hidden="true"></div>
+                <button type="button" class="ep-watch-option ep-watch-clear" onclick="setEpisodeWatchDate(${dateArgs}, '')">Clear watch date</button>` : ''}
+              </div>
+            </details>
+            <button type="button" class="ghost ep-icon-btn" onclick="openEpisodeNote(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Add a note for this episode" aria-label="Add a note for this episode">✎</button>
+            <button type="button" class="ghost ep-icon-btn" onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Edit episode" aria-label="Edit episode">⋯</button>
           </div>
         </div>`;
       }).join('')}
-      ${episodes.length ? `<div style="padding:8px 12px; border-top:1px dashed var(--line);">
-        <button onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, null)">+ Add episode</button>
+      ${episodes.length ? `<div class="ep-add-row">
+        <button type="button" onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, null)">+ Add episode</button>
       </div>` : ''}
     </div>` : ''}
   </div>`;
@@ -7538,6 +12146,24 @@
       if (openSeasonIds.has(seasonId)) openSeasonIds.delete(seasonId);
       else openSeasonIds.add(seasonId);
       renderKeepScroll();
+    }
+
+    // Open the watch menu downward when it fits, or upward when the row is low
+    // on screen (common on short phones above the floating bottom dock).
+    function positionWatchMenu(details) {
+      if (!details) return;
+      details.classList.remove('drop-up');
+      if (!details.open) return;
+      const pop = details.querySelector('.ep-watch-pop');
+      const btn = details.querySelector('.ep-watch-btn');
+      if (!pop || !btn) return;
+      const popRect = pop.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const safeBottom = window.innerHeight - 84;
+      const roomAbove = btnRect.top - 12;
+      if (popRect.bottom > safeBottom && roomAbove >= popRect.height) {
+        details.classList.add('drop-up');
+      }
     }
 
     function setEpisodeWatchDate(titleId, seasonId, episodeId, date) {
@@ -7792,7 +12418,7 @@
           <div class="field">
             <label>Watch date</label>
             <input id="epWatchDate" type="date" value="${escapeHtml(e ? e.watchDate : '')}">
-            <button type="button" class="airdate-btn" onclick="fillEpisodeWatchDateFromAir()" title="Copy the air date into the watch date"><span class="ic" aria-hidden="true">📅</span>Use air date</button>
+            <button type="button" class="airdate-btn" onclick="fillEpisodeWatchDateFromAir()" title="Copy the air date into the watch date">${uiIcon('calendar', 'ui-ic date-ic')}Use air date</button>
           </div>
           <div class="field"><label>Runtime (min)</label><input id="epRuntime" value="${escapeHtml(e ? e.runtime : '')}" placeholder="e.g. 48"></div>
         </div>
@@ -7910,7 +12536,7 @@
 
     /* ===================== Notes ===================== */
     function renderNotesTab(t) {
-      return `<div class="panel" style="margin-top:0; border-top:none; border-radius:0 var(--radius) var(--radius) var(--radius);">
+      return `<div class="panel detail-panel">
     <h2>Notes</h2>
     <div id="notesList">${renderNotesList(t)}</div>
   </div>`;
@@ -9094,6 +13720,8 @@
       btn.title = dirty
         ? 'There are changes that have not been exported yet'
         : 'Export a JSON backup of the journal';
+      const dot = document.getElementById('menuDirtyDot');
+      if (dot) dot.hidden = !dirty;
     }
 
     // Keep the dot in sync while typing, before the field's change handler runs.
