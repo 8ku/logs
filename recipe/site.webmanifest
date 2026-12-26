@@ -1,0 +1,29 @@
+{
+  "name": "Weekly Kitchen",
+  "short_name": "Weekly Kitchen",
+  "description": "Weekly meal planner with a recipe library, automatic archiving, and JSON import/export.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "background_color": "#F5EFE4",
+  "theme_color": "#C84A2B",
+  "icons": [
+    {
+      "src": "imgs/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imgs/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imgs/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
