@@ -7,7 +7,11 @@
   <meta name="theme-color" content="#F4F0E8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Screen Journal">
   <title>Screen Journal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232F7A5F%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23154232%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%20%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%23FBF8F1%22%20stroke-width%3D%224.5%22%2F%3E%20%3Cpath%20d%3D%22M28%2023.2v13.6L40.5%2030.2z%22%20fill%3D%22%23FBF8F1%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEnUlEQVR4nLRXbWgcRRh+Zm8TCWc0EU1yaWvas6VCCQlC4fCHIAY/+iX6w0pDbTShiIpUS4kERar+ULRVFLSgSKlKwYpoKVwIVPBHJZQSLjG1Cck1ibW1iW1yNq3Jfc04u3u787F7l5jGgd2d3fedd57n/Zo7E9Jo3tNWlS/LvsKnMcZYMxhqGKO2jFEGwp+UUvvJ5fxWeNpyoYeCnPApZbb+FP+e4B96c/myD8cP/5By9yTupLGz9TFu8At+1SvG+eVu4s2LyPV1jsxZJ+T0Eig6kkficQ9AU+fORzizbtXIsjAX3129wnqC/KbkkZ44aXxtRzWj5CxfFPnvzG1hIHMBUpd79i5l02g0SY7s4nAiPuZMZQ6duecBnTkTntLkmv16s5w8Y1KCGDSEvk1KxRza9xLrIT0dkPmYyRHGnJelMud6jHjMwYJjzpjIISk3YiZ/adCRN69ei+dbtuDeyN2oCt+Kmxkz12dx7sIYPv7xGPpGhqTw2B5rIBtefZq5jCzhxuh6fL57L/6P0fbBWzh1dsCe2x7nO5u6e7ueaLXnv1+dwtc/92D0z4tCXrh52Q43pvDWy1lvXetWrMSulk1oqKnDG63teLTrZSVXTDnmFWXlWHNXnW3swPFv8dNg35Lr3I1579CvuDx9FZ++tA/3RFagLGQik816pAyBHKgOV3ruGv5jQi0hyNlO0cTzxJEzJYHlbHfDem5izLNbc3u1AMnlho1cah7u8NxJhbuIFK6je9/E+8++iPrqO7USptYqtVp8doWHDB9yBCkL5h4zQrBl4/2I7z+IfU/uQPiWCkGCMjXbQWWjSgkbep1LeiKWslzTKzdNtD+8FT3vfITtDzwEgxCFOfN51joHhGdNpcNR6veADwTTMSj6Wp0XISc8a+odTjHGivd2d2RyWXx1Mo5Pjn+Hf+bnAnq/ZpeqiWoqvV1FIGIe0Nut68TpX3Dw+6O4eGVSkvtPRx20fJqaC2Vrsd7+1LuvY+D8CO8fTO0HGnM3LDIxWW7qzNxBGKQ6V41bRvqTI0CpmLNgu17fKMgNOVunZ/+2O5w1VtfUKp5ZqM79m4pOGeUd0BpWt/0rNa2AMuSYzKXnMTCWtAVtLZsRrY34mAfWuZwrWp2vX9mAjs2P2+9nhn/DfDqjtvV1u7cx5zx3EG9YtQbHOt/Gcg9rs21dezAwOlLwHC14QK5zjmxwIokXPjuA2bkbWK5x7cZ1tL+3X2wuJ+jajq0s6FQzjRCidfW4rSLsUnCerh6Cs90rucL36WspnOdHeiaTVey7fcbqhJP8pVZHls3lMHxhAuLsl+tXq3PmQPLmTJ0H9REHP5u0zoKEh0wxToFFZTtTerta5/J6YZ8I8AleBSyx0HkenO0o+XuhuNx1Pz8j8zRh5Gj+EBhJ3Uyd+5mjBHPHs/yMSRkh85Axfrh7nEN5bql1HpgbJZiL3xOs7XJ373jIUpjpHx26oyl6mssf5EqVi+ntbnhKMpey3VvH/5LxxNs+2XPmhCUPoTBm+pOjVfet+hLU4K0Kaa5ayZXDQe6H/GSL+kc0xW+neNy/SWeyO6+c7Bt09/0XAAD//wUOh+0AAAAGSURBVAMAE/IFHsX2/YcAAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
   <style>
     :root {
       color-scheme: light;
@@ -2049,7 +2053,7 @@
     }
 
     .rating-chip .empty-star {
-      font-size: 12px;
+      font-size: 16px;
       line-height: 1;
     }
 
@@ -7313,7 +7317,7 @@
     .ep-actions {
       position: relative;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: flex-end;
       flex-wrap: nowrap;
       gap: 5px;
@@ -7541,7 +7545,7 @@
       min-height: 28px;
       padding: 2px 9px;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 9px;
       background: var(--card);
       color: var(--ink-soft);
       font-family: var(--sys);
@@ -7910,6 +7914,304 @@
       font-size: 15px;
       line-height: 1;
     }
+
+    /* =====================================================================
+       Note editor modal
+       ===================================================================== */
+    .modal-box.note-modal {
+      max-width: 620px;
+    }
+
+    .note-modal .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 2px 6px 4px 0;
+      overflow-y: auto;
+    }
+
+    .note-modal .modal-body > .field {
+      margin-bottom: 0;
+      min-width: 0;
+    }
+
+    .note-modal .field > label {
+      margin-bottom: 6px;
+    }
+
+    /* Compact date: plain text + calendar icon over a hidden native date input */
+    .note-date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-date-label {
+      font-size: 12.5px;
+      letter-spacing: .02em;
+      color: var(--ink-soft);
+    }
+
+    .note-date-wrap {
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      transition: border-color .15s, background .15s;
+    }
+
+    .note-date-wrap:hover,
+    .note-date-wrap:focus-within {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .note-date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px 6px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .note-date-chip .ui-ic {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-ink);
+    }
+
+    .note-date-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .note-date-input::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* Editor header + format toolbar */
+    .note-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .note-editor-head > label {
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .note-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button.note-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    button.note-tool-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    button.note-tool-btn:active {
+      transform: translateY(1px);
+    }
+
+    .note-tool-btn .ui-ic {
+      width: 13px;
+      height: 13px;
+    }
+
+    .note-content-field textarea {
+      display: block;
+      margin: 0;
+      min-height: 190px;
+      resize: vertical;
+    }
+
+    .note-md-hint {
+      margin-top: 7px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .note-md-hint code {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--paper-2);
+    }
+
+    /* Divider lines inside rendered notes */
+    .note-body hr {
+      border: none;
+      border-top: 1px solid var(--line-strong);
+      margin: 14px 0;
+    }
+
+    /* SVG note buttons in episode rows */
+    .ep-actions button.ep-icon-btn .ui-ic {
+      width: 17px;
+      height: 17px;
+    }
+
+    .ep-note-link .ep-note-ic {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* =====================================================================
+       Slide-to-rate star strip (touch / mouse drag)
+       ===================================================================== */
+    .rating-stars {
+      touch-action: pan-y;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .rating-editor.is-rating .rating-stars {
+      cursor: grabbing;
+    }
+
+    .rating-editor.is-rating .star-btn {
+      transform: none;
+    }
+
+    @media (max-width: 720px) {
+      /* Taller touch target without changing the visual layout */
+      .detail-rating .rating-stars {
+        padding: 8px 4px;
+        margin: -8px -4px;
+      }
+    }
+
+    /* =====================================================================
+       Rating dialog — fixed, predictable layout:
+       heading + subtitle → stars → score + Clear → hint → Done
+       ===================================================================== */
+    .modal-box.rating-dialog {
+      max-width: 380px;
+      padding: 22px 24px 18px;
+    }
+
+    .rating-dialog h3 {
+      margin: 0 0 4px;
+      text-align: center;
+    }
+
+    .rating-dialog .rating-dialog-sub {
+      margin: 0 0 2px;
+    }
+
+    .rating-dialog .modal-body {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      overflow: visible;
+      padding-right: 0;
+    }
+
+    .rating-dialog .rating-editor {
+      display: grid;
+      grid-template-columns: 88px auto;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 0;
+    }
+
+    .rating-dialog .rating-stars {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-self: center;
+      justify-content: center;
+      padding: 6px 0 2px;
+    }
+
+    .rating-dialog .rating-value {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: end;
+      font-size: 15px;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .rating-dialog .rating-clear {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+      min-height: 30px;
+      padding: 4px 11px;
+    }
+
+    /* Keep Clear's slot (and the dialog height) when there is no rating yet. */
+    .rating-dialog .rating-clear[hidden] {
+      display: inline-flex !important;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Without Clear, center "Not rated" on its own. */
+    .rating-dialog .rating-editor:has(.rating-clear[hidden]) .rating-value {
+      grid-column: 1 / -1;
+      justify-self: center;
+      text-align: center;
+    }
+
+    .rating-dialog .rating-dialog-hint {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .rating-dialog .modal-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+    }
   </style>
 </head>
 
@@ -7919,10 +8221,11 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"
             stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
-            <path d="M8 4.5v15M16 4.5v15M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"></path>
+            <rect x="2.5" y="4.5" width="19" height="13.5" rx="3"></rect>
+            <path d="M10 8.1v6.3l5.4-3.15z" fill="currentColor" stroke="none"></path>
+            <path d="M8.5 21h7"></path>
           </svg>
         </span>
         <div class="brand-text">
@@ -8912,7 +9215,11 @@
       chevronDown: ['2.3', '<path d="m6 9 6 6 6-6"></path>'],
       chevronRight: ['2.3', '<path d="m9 6 6 6-6 6"></path>'],
       chevronLeft: ['2.3', '<path d="m15 18-6-6 6-6"></path>'],
-      arrowLeft: ['2.2', '<path d="M19 12H5M11 18l-6-6 6-6"></path>']
+      arrowLeft: ['2.2', '<path d="M19 12H5M11 18l-6-6 6-6"></path>'],
+      noteEdit: ['1.8', '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.4 2.6a1.05 1.05 0 0 1 3 3l-9 9a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"></path>'],
+      note: ['1.8', '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path>'],
+      bold: ['2', '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7z"></path><path d="M7 12h7a4 4 0 0 1 0 8H7z"></path>'],
+      divider: ['2', '<path d="M4 12h16"></path><path d="M6.5 6.5h11M6.5 17.5h11" opacity=".45"></path>']
     };
 
     function uiIcon(name, cls) {
@@ -9271,6 +9578,7 @@
       if (!md) return '';
       let html = escapeHtml(md);
       html = html.replace(/```([\s\S]*?)```/g, (m, c) => `<pre><code>${c}</code></pre>`);
+      html = html.replace(/^---[ \t]*$/gm, '<hr>');
       html = html.replace(/^### (.*)$/gm, '<h3>$1</h3>');
       html = html.replace(/^## (.*)$/gm, '<h2>$1</h2>');
       html = html.replace(/^# (.*)$/gm, '<h1>$1</h1>');
@@ -9288,7 +9596,7 @@
       });
       html = html.split(/\n\n+/).map(block => {
         const t = block.trim();
-        if (/^<(h\d|ul|pre|blockquote)/.test(t)) return block;
+        if (/^<(h\d|ul|pre|blockquote|hr)/.test(t)) return block;
         if (t === '') return '';
         return `<p>${block.replace(/\n/g, '<br>')}</p>`;
       }).join('\n');
@@ -11373,30 +11681,11 @@
     }
 
     function renderRatingEditorHtml(t) {
-      const rating = ratingValue(t.myRating);
-      const starButtons = [1, 2, 3, 4, 5].map(n => {
-        const fill = Math.max(0, Math.min(1, rating - (n - 1)));
-        return `<button type="button" class="star-btn" data-star="${n}"
-          style="--pct:${fill * 100}%"
-          title="Rate ${n} star${n === 1 ? '' : 's'}"
-          aria-label="Rate ${n} star${n === 1 ? '' : 's'}"
-          onmousemove="previewTitleRating(event, ${n})"
-          onclick="setTitleRatingAt(event, ${jsArg(t.id)}, ${n})">★</button>`;
-      }).join('');
-      const clearBtn = rating ? `<button type="button" class="ghost rating-clear" onclick="setTitleRating(${jsArg(t.id)}, ${rating})">Clear</button>` : '';
       return `
   <div class="detail-extra-card detail-rating">
     <div class="detail-mini-label">My rating</div>
-    <div class="rating-editor" data-rating="${rating}">
-      <div class="rating-stars" role="group"
-           aria-label="My rating: ${rating ? rating + ' of 5' : 'not rated'}"
-           onmouseleave="restoreRatingPreview(event)">
-        ${starButtons}
-      </div>
-      <span class="rating-value" id="ratingValueLabel">${rating ? ratingText(rating) + ' / 5' : 'Not rated'}</span>
-      ${clearBtn}
-    </div>
-    <div class="hint">Tap a star's edge for ¼ steps; tap the same value again to clear.</div>
+    ${ratingEditorHtml(t.myRating, { kind: 'title', titleId: t.id })}
+    <div class="hint">Slide across the stars to rate in ¼-star steps; tap the same value again to clear.</div>
   </div>`;
     }
 
@@ -11668,38 +11957,15 @@
     }
 
     /* ===================== My rating (stars) ===================== */
-    function setTitleRating(titleId, n, toggle = true) {
-      const t = getTitle(titleId);
-      if (!t) return;
-      const current = ratingValue(t.myRating);
-      const next = (toggle && current === n) ? 0 : ratingValue(n);
-      t.myRating = next ? String(next) : '';
-      t.updatedAt = Date.now();
-      saveData();
-
-      const editor = document.querySelector('.rating-editor');
-      if (editor) {
-        editor.dataset.rating = String(next);
-        paintStars(editor, next);
-
-        const clear = editor.querySelector('.rating-clear');
-        if (clear) clear.remove();
-        if (next) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'ghost rating-clear';
-          btn.textContent = 'Clear';
-          btn.onclick = () => setTitleRating(titleId, next);
-          editor.appendChild(btn);
-        }
-      }
-
-      const header = document.getElementById('headerRating');
-      if (header) {
-        header.innerHTML = next ? `<span class="stars">${starString(next)}</span><span class="rating-value">${ratingText(next)} / 5</span>` : '';
-        header.style.display = next ? '' : 'none';
-        header.title = next ? `My rating: ${next} of 5` : '';
-      }
+    // Pointer position → rating in ¼-star steps, measured across the whole strip.
+    function ratingFromStrip(clientX, strip) {
+      const stars = strip ? strip.querySelectorAll('.star-btn') : null;
+      if (!stars || !stars.length) return 0;
+      const first = stars[0].getBoundingClientRect();
+      const last = stars[stars.length - 1].getBoundingClientRect();
+      const span = Math.max(1, last.right - first.left);
+      const frac = Math.max(0, Math.min(1, (clientX - first.left) / span));
+      return Math.max(0.25, Math.min(5, Math.round(frac * 5 * 4) / 4));
     }
 
     function ratingFromPointer(ev, starIndex) {
@@ -11723,18 +11989,77 @@
     }
 
     function previewTitleRating(ev, starIndex) {
-      paintStars(ev.currentTarget.closest('.rating-editor'), ratingFromPointer(ev, starIndex));
+      const editor = ev.currentTarget.closest('.rating-editor');
+      if (ratingDrag && ratingDrag.editor === editor) return; // the drag handler owns the preview
+      paintStars(editor, ratingFromPointer(ev, starIndex));
     }
 
     function restoreRatingPreview(ev) {
       const editor = ev.currentTarget.closest('.rating-editor');
+      if (!editor) return;
+      if (ratingDrag && ratingDrag.editor === editor) return; // don't reset mid-drag
       paintStars(editor, Number(editor.dataset.rating) || 0);
     }
 
-    function setTitleRatingAt(ev, titleId, starIndex) {
-      // Keyboard activation (detail 0) uses the whole star; pointer clicks use the position.
-      const value = ev.detail === 0 ? starIndex : ratingFromPointer(ev, starIndex);
-      setTitleRating(titleId, value);
+    /* ---- Slide-to-rate: press, drag across the stars, release to commit ---- */
+    let ratingDrag = null;
+
+    function ratingPointerDown(ev) {
+      if (ratingDrag) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      const strip = ev.currentTarget;
+      const editor = strip.closest('.rating-editor');
+      if (!editor) return;
+
+      ratingDrag = {
+        pointerId: ev.pointerId,
+        strip,
+        editor,
+        startX: ev.clientX,
+        startY: ev.clientY,
+        moved: false,
+        value: ratingFromStrip(ev.clientX, strip)
+      };
+      try { strip.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic events have no active pointer */ }
+      editor.classList.add('is-rating');
+      paintStars(editor, ratingDrag.value);
+    }
+
+    function ratingPointerMove(ev) {
+      if (!ratingDrag || ev.pointerId !== ratingDrag.pointerId) return;
+      if (!ratingDrag.moved && (Math.abs(ev.clientX - ratingDrag.startX) > 5 || Math.abs(ev.clientY - ratingDrag.startY) > 5)) {
+        ratingDrag.moved = true;
+      }
+      // Horizontal movement drives the rating; vertical pans stay with the page
+      // (the browser sends pointercancel when it takes over for scrolling).
+      const value = ratingFromStrip(ev.clientX, ratingDrag.strip);
+      if (value !== ratingDrag.value) {
+        ratingDrag.value = value;
+        paintStars(ratingDrag.editor, value);
+      }
+    }
+
+    function ratingPointerUp(ev) {
+      if (!ratingDrag || ev.pointerId !== ratingDrag.pointerId) return;
+      const drag = ratingDrag;
+      ratingDrag = null;
+      drag.editor.classList.remove('is-rating');
+      try {
+        if (drag.strip.hasPointerCapture(ev.pointerId)) drag.strip.releasePointerCapture(ev.pointerId);
+      } catch (e) { /* ignore */ }
+
+      const value = ratingFromStrip(ev.clientX, drag.strip);
+      // A tap (no movement) keeps the "tap the same value again to clear" rule;
+      // an actual drag always commits the value it reached.
+      applyEditorRating(drag.editor, value, !drag.moved);
+    }
+
+    function ratingPointerCancel(ev) {
+      if (!ratingDrag || ev.pointerId !== ratingDrag.pointerId) return;
+      const drag = ratingDrag;
+      ratingDrag = null;
+      drag.editor.classList.remove('is-rating');
+      paintStars(drag.editor, Number(drag.editor.dataset.rating) || 0);
     }
 
     /* ===================== Episode & season rating ===================== */
@@ -11761,7 +12086,12 @@
       return `<div class="rating-editor" ${attrs}>
         <div class="rating-stars" role="group"
              aria-label="My rating: ${rating ? rating + ' of 5' : 'not rated'}"
-             onmouseleave="restoreRatingPreview(event)">
+             onmouseleave="restoreRatingPreview(event)"
+             onpointerdown="ratingPointerDown(event)"
+             onpointermove="ratingPointerMove(event)"
+             onpointerup="ratingPointerUp(event)"
+             onpointercancel="ratingPointerCancel(event)"
+             onlostpointercapture="ratingPointerCancel(event)">
           ${starButtons}
         </div>
         <span class="rating-value">${rating ? ratingText(rating) + ' / 5' : 'Not rated'}</span>
@@ -11795,10 +12125,12 @@
     }
 
     function pickRatingValue(ev, starIndex) {
+      // Pointer taps and drags are handled by the pointer handlers above; this
+      // path is for keyboard / assistive activation only (detail === 0).
+      if (ev.detail !== 0) return;
       const editor = ev.currentTarget.closest('.rating-editor');
       if (!editor) return;
-      const value = ev.detail === 0 ? starIndex : ratingFromPointer(ev, starIndex);
-      applyEditorRating(editor, value, true);
+      applyEditorRating(editor, starIndex, true);
     }
 
     function clearRatingValue(ev) {
@@ -11888,7 +12220,7 @@
       <div class="rating-dialog-sub">${escapeHtml(sub)}</div>
       <div class="modal-body">
         ${ratingEditorHtml(value, { kind, titleId, seasonId, episodeId })}
-        <div class="hint" style="text-align:center; margin-top:4px;">Tap a star's left or right edge for ¼-star steps. Tap the same value again to clear.</div>
+        <div class="hint rating-dialog-hint">Slide across the stars to rate in ¼-star steps. Tap the same value again to clear.</div>
       </div>
       <div class="modal-actions">
         <button class="ghost" onclick="closeModal()">Done</button>
@@ -12098,17 +12430,17 @@
           <div class="ep-main">
             <div class="ep-title-row">
               <div class="ep-name">${escapeHtml(e.name || ('Episode ' + e.episodeNumber))}</div>
-              <button type="button" class="rating-chip ep-rating-chip${epRating ? ' rated' : ''}" data-ep-rating="${escapeHtml(e.id)}"
-                title="My rating for this episode" aria-label="${epRating ? 'My rating: ' + ratingText(epRating) + ' of 5' : 'Rate this episode'}"
-                onclick="openRatingDialog('episode', ${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">${ratingChipInner(epRating, 'episode')}</button>
             </div>
             <div class="ep-sub">
               <span class="ep-sub-text">${epSubText}</span>
               ${e.watchDate ? `<span class="ep-watched-date">✓ Watched ${escapeHtml(formatDate(e.watchDate))}</span>` : ''}
-              ${notes.length ? `<button type="button" class="ep-note-link" onclick="openNotesForEpisode(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">📝 ${notes.length} note${notes.length === 1 ? '' : 's'}</button>` : ''}
+              ${notes.length ? `<button type="button" class="ep-note-link" onclick="openNotesForEpisode(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">${uiIcon('note', 'ui-ic ep-note-ic')}${notes.length} note${notes.length === 1 ? '' : 's'}</button>` : ''}
             </div>
           </div>
           <div class="ep-actions">
+            <button type="button" class="rating-chip ep-rating-chip${epRating ? ' rated' : ''}" data-ep-rating="${escapeHtml(e.id)}"
+                title="My rating for this episode" aria-label="${epRating ? 'My rating: ' + ratingText(epRating) + ' of 5' : 'Rate this episode'}"
+                onclick="openRatingDialog('episode', ${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})">${ratingChipInner(epRating, 'episode')}</button>
             <details class="action-menu ep-watch-menu" ontoggle="positionWatchMenu(this)">
               <summary class="ep-watch-btn${e.watchDate ? ' watched' : ''}" title="${escapeHtml(watchBtnLabel)}" aria-label="${escapeHtml(watchBtnLabel)}">
                 ${uiIcon('calendar', 'ui-ic date-ic')}
@@ -12130,7 +12462,7 @@
                 <button type="button" class="ep-watch-option ep-watch-clear" onclick="setEpisodeWatchDate(${dateArgs}, '')">Clear watch date</button>` : ''}
               </div>
             </details>
-            <button type="button" class="ghost ep-icon-btn" onclick="openEpisodeNote(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Add a note for this episode" aria-label="Add a note for this episode">✎</button>
+            <button type="button" class="ghost ep-icon-btn" onclick="openEpisodeNote(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Add a note for this episode" aria-label="Add a note for this episode">${uiIcon('noteEdit', 'ui-ic')}</button>
             <button type="button" class="ghost ep-icon-btn" onclick="openEpisodeModal(${jsArg(t.id)}, ${jsArg(s.id)}, ${jsArg(e.id)})" title="Edit episode" aria-label="Edit episode">⋯</button>
           </div>
         </div>`;
@@ -12589,7 +12921,7 @@
 
     function renderNotesList(t) {
       const groups = getOrderedNoteGroups(t);
-      if (groups.length === 0) return '<div class="hint" style="margin-bottom:10px;">No notes yet. Add a note, or use the ✎ button on an episode.</div>';
+      if (groups.length === 0) return '<div class="hint" style="margin-bottom:10px;">No notes yet. Add a note, or use the note button on an episode.</div>';
 
       return groups.map(g => {
         const dates = g.items.map(n => n.date).filter(Boolean).sort();
@@ -12649,27 +12981,37 @@
 
       const context = note ? (note.chapter || '') : (presetContext || '');
       const episodeId = note ? (note.episodeId || '') : (presetEpisodeId || '');
+      const dateValue = note ? (note.date || todayISO()) : todayISO();
 
       const root = document.getElementById('modalRoot');
       root.innerHTML = `
   <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
-    <div class="modal-box">
+    <div class="modal-box note-modal">
       <h3>${note ? 'Edit note' : 'Add note'}</h3>
       <div class="modal-body">
         <div class="field">
-          <label>Context / episode / title (optional)</label>
+          <label for="noteChapter">Context / episode / title <span class="note-optional">(optional)</span></label>
           <input id="noteChapter" value="${escapeHtml(context)}" placeholder="e.g. S1E3 · Episode title, or Final thoughts">
         </div>
-        <div class="field">
-          <label>Date</label>
-          <input id="noteDate" type="date" value="${escapeHtml(note ? (note.date || todayISO()) : todayISO())}">
+        <div class="note-date-row">
+          <span class="note-date-label">Date</span>
+          <span class="note-date-wrap">
+            <span class="note-date-chip" aria-hidden="true"><span id="noteDateText">${escapeHtml(formatDate(dateValue))}</span>${uiIcon('calendar', 'ui-ic date-ic')}</span>
+            <input id="noteDate" class="note-date-input" type="date" value="${escapeHtml(dateValue)}" aria-label="Note date" onclick="openNoteDatePicker(this)" onchange="syncNoteDateLabel()">
+          </span>
         </div>
-        <div class="field">
-          <label>Note content (Markdown: **bold**, *italic*, # heading, - list, &gt; quote, \`code\`, [link](url))</label>
-          <textarea id="noteContent" rows="9" placeholder="Write your thoughts…">${escapeHtml(initialContent)}</textarea>
+        <div class="field note-content-field">
+          <div class="note-editor-head">
+            <label for="noteContent">Note content</label>
+            <div class="note-tools" role="toolbar" aria-label="Note formatting">
+              <button type="button" class="note-tool-btn" onmousedown="event.preventDefault()" onclick="noteFormatBold()" title="Bold selected text (Ctrl+B)" aria-label="Bold selected text">${uiIcon('bold', 'ui-ic')}<span>Bold</span></button>
+              <button type="button" class="note-tool-btn" onmousedown="event.preventDefault()" onclick="noteInsertDivider()" title="Insert a divider line" aria-label="Insert a divider line">${uiIcon('divider', 'ui-ic')}<span>Divider</span></button>
+            </div>
+          </div>
+          <textarea id="noteContent" rows="9" placeholder="Write your thoughts…" onkeydown="if((event.ctrlKey||event.metaKey)&&!event.altKey&&event.key.toLowerCase()==='b'){event.preventDefault();noteFormatBold();}">${escapeHtml(initialContent)}</textarea>
+          <div class="hint note-md-hint">Markdown: <code>**bold**</code>, <code>*italic*</code>, <code># heading</code>, <code>- list</code>, <code>&gt; quote</code>, <code>---</code> divider, <code>\`code\`</code>, <code>[link](url)</code>. Start with <code>&gt; </code> lines to make a quote, then write the note below it.</div>
         </div>
         <input type="hidden" id="noteEpisodeId" value="${escapeHtml(episodeId)}">
-        <div class="hint">Start with <code>&gt; </code> lines to make a quote, then write the note below it.</div>
       </div>
       <div class="modal-actions">
         <button class="ghost" onclick="closeModal()">Cancel</button>
@@ -12677,6 +13019,82 @@
       </div>
     </div>
   </div>`;
+    }
+
+    /* ---- Note editor helpers: compact date, bold + divider toolbar ---- */
+    function openNoteDatePicker(input) {
+      const el = input || document.getElementById('noteDate');
+      if (!el) return;
+      try {
+        if (typeof el.showPicker === 'function') el.showPicker();
+      } catch (e) { /* the native click still opens the picker where showPicker is unavailable */ }
+    }
+
+    function syncNoteDateLabel() {
+      const input = document.getElementById('noteDate');
+      const label = document.getElementById('noteDateText');
+      if (!input || !label) return;
+      label.textContent = formatDate(input.value) || 'Pick a date';
+    }
+
+    function noteFormatBold() {
+      const ta = document.getElementById('noteContent');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const value = ta.value;
+
+      // Selection already includes the ** markers → remove them.
+      if (end - start >= 4 && value.slice(start, start + 2) === '**' && value.slice(end - 2, end) === '**') {
+        ta.setRangeText(value.slice(start + 2, end - 2), start, end, 'select');
+        ta.focus();
+        return;
+      }
+      // Selection sits inside a **...** pair → unwrap it.
+      if (start !== end && value.slice(Math.max(0, start - 2), start) === '**' && value.slice(end, end + 2) === '**') {
+        ta.setRangeText(value.slice(start, end), start - 2, end + 2, 'select');
+        ta.focus();
+        return;
+      }
+      // No selection → insert a placeholder and highlight the word to replace.
+      if (start === end) {
+        ta.setRangeText('**bold text**', start, end, 'end');
+        ta.setSelectionRange(start + 2, start + 11);
+        ta.focus();
+        return;
+      }
+      // Wrap the selected text in **...** and keep it selected.
+      const selected = value.slice(start, end);
+      ta.setRangeText('**' + selected + '**', start, end, 'end');
+      ta.setSelectionRange(start + 2, start + 2 + selected.length);
+      ta.focus();
+    }
+
+    function noteInsertDivider() {
+      const ta = document.getElementById('noteContent');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const before = ta.value.slice(0, start);
+      const after = ta.value.slice(end);
+
+      // Keep the --- on its own line with a blank line on each side.
+      let prefix = '';
+      if (before && !/\n$/.test(before)) prefix = '\n\n';
+      else if (before && !/\n\n$/.test(before)) prefix = '\n';
+
+      let suffix = '';
+      if (!after || !/^\n/.test(after)) suffix = '\n\n';
+      else if (!/^\n\n/.test(after)) suffix = '\n';
+
+      const insert = prefix + '---' + suffix;
+      ta.setRangeText(insert, start, end, 'end');
+
+      // Put the caret on the empty line below the divider.
+      let caret = start + insert.length;
+      if (!suffix) caret = start + prefix.length + 4;
+      ta.setSelectionRange(caret, caret);
+      ta.focus();
     }
 
     function saveNote(titleId, noteId) {
