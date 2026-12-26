@@ -10469,8 +10469,8 @@
       return `<section class="panel continue-panel" aria-labelledby="continueTitle">
     <div class="continue-head">
       <h2 id="continueTitle">Continue watching</h2>
+      <span class="continue-count">${list.length} show${list.length === 1 ? '' : 's'}</span>
       <div class="continue-head-right">
-        <span class="continue-count">${list.length} show${list.length === 1 ? '' : 's'}</span>
         ${hasMore ? `<button type="button" class="continue-all-btn" onclick="openContinueList()" aria-haspopup="dialog" title="See all ${list.length} shows">View all <span class="chev" aria-hidden="true">${uiIcon('chevronRight', 'ui-ic')}</span></button>` : ''}
       </div>
     </div>
