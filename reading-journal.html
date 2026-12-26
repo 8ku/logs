@@ -441,10 +441,10 @@ header.topbar .sub {
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--rose);
   box-shadow: 0 0 0 1.5px var(--bg);
 }
 
@@ -671,7 +671,7 @@ nav.tabbar {
   bottom: calc(12px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 40;
-  width: min(calc(100% - 100px));
+  width: min(100% - 100px, 900px);
   display: flex;
   justify-content: center;
   gap: 4px;
@@ -1277,10 +1277,12 @@ html[data-theme="light"] .filter-pill.active .pill-count {
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 7px;
-  height: 7px;
+  z-index: 6;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 0 2px rgba(10, 12, 16, .5), 0 1px 3px rgba(0, 0, 0, .4);
+  pointer-events: none;
 }
 
 .cal-status-dot.start {
@@ -1842,6 +1844,7 @@ mark {
 
 .notes-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   padding: 0 0 14px;
@@ -1851,6 +1854,22 @@ mark {
   min-height: 38px;
   font-size: 13px;
   padding: 8px 13px;
+}
+
+.notes-actions .icon-btn {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.notes-actions .icon-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
 }
 
 .info-grid {
@@ -2196,6 +2215,18 @@ mark {
 
   50% {
     box-shadow: 0 0 0 6px var(--gold-soft);
+  }
+}
+
+@keyframes exportDotPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(242, 139, 130, .35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 7px rgba(242, 139, 130, .12);
   }
 }
 
@@ -3283,6 +3314,36 @@ details.more-details .more-fields {
     border-color: transparent;
   }
 
+  /* Export reminder: show the dot on the "More options" button itself so it
+     stays visible while the menu is closed, above every other layer. */
+  .io-menu.has-unsaved>summary {
+    position: relative;
+  }
+
+  .io-menu.has-unsaved>summary::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    z-index: 95;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(242, 139, 130, .35);
+    pointer-events: none;
+    animation: exportDotPulse 2s ease-in-out infinite;
+  }
+
+  .io-menu-panel button.has-unsaved::after {
+    top: 50%;
+    right: 14px;
+    width: 10px;
+    height: 10px;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 2px var(--bg-card);
+  }
+
   .add-btn {
     height: 38px;
     padding: 0 14px;
@@ -3428,6 +3489,13 @@ details.more-details .more-fields {
     font-size: 8.5px;
   }
 
+  .cal-status-dot {
+    top: 3px;
+    right: 3px;
+    width: 12px;
+    height: 12px;
+  }
+
   .cal-count {
     right: 2px;
     bottom: 2px;
@@ -3522,6 +3590,13 @@ details.more-details .more-fields {
 
   .notes-actions button {
     flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  .notes-actions .icon-btn {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
     min-height: 40px;
   }
 
@@ -3743,6 +3818,7 @@ details.more-details .more-fields {
   }
 
   .readtime-card.is-reading .readtime-scale .node.end,
+  .io-menu.has-unsaved>summary::after,
   .return-mark::after {
     animation: none;
   }
@@ -4956,13 +5032,16 @@ details.more-details .more-fields {
         const cover = book.cover
           ? `<img class="cal-cover" src="${escapeHtml(book.cover)}" alt="" data-title="${escapeHtml(book.title || '')}" data-maxlen="40" data-fallback-class="cal-cover placeholder-cover" onerror="handleImgFallback(this)">`
           : `<div class="cal-cover placeholder-cover">${escapeHtml(book.title || 'No cover')}</div>`;
-        const badge = entry.badges.includes('stop') ? 'stop' : (entry.badges.includes('finish') ? 'finish' : 'start');
         return `<div class="cal-stack-card" style="--depth:${depth}">
           ${cover}
-          ${depth === 0 ? `<span class="cal-status-dot ${badge}"></span>` : ''}
         </div>`;
       }).join('')}
       </div>`;
+    }
+
+    function topEntryBadge(items) {
+      const badges = items[0].badges;
+      return badges.includes('stop') ? 'stop' : (badges.includes('finish') ? 'finish' : 'start');
     }
 
     function renderCalendarDay(dateStr, dayNum, items, isToday) {
@@ -4982,6 +5061,7 @@ details.more-details .more-fields {
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCalendarDay('${dateStr}');}">
         <span class="dnum">${dayNum}</span>
         ${renderCalendarStack(items)}
+        <span class="cal-status-dot ${topEntryBadge(items)}" aria-hidden="true"></span>
         ${items.length > 1 ? `<span class="cal-count">${items.length}</span>` : ''}
       </div>`;
     }
@@ -5291,9 +5371,15 @@ details.more-details .more-fields {
       const notesActions = detailTab === 'notes'
         ? `<div class="notes-actions">
        <button class="primary" onclick="openNoteModal('${b.id}', null)">+ Add note</button>
-       <button onclick="openImportNotesModal('${b.id}')">Import Markdown notes</button>
-       <button onclick="openSortNotesDialog('${b.id}')">⇅ Sort note cards</button>
-       ${(b.notes && b.notes.length) ? `<button class="danger" onclick="deleteAllNotes('${b.id}')">Delete all notes</button>` : ''}
+       <button type="button" class="icon-btn" onclick="openImportNotesModal('${b.id}')" aria-label="Import Markdown notes" title="Import Markdown notes">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"></path><path d="m7.5 10.5 4.5 4 4.5-4"></path><path d="M5 17.5v1.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5"></path></svg>
+       </button>
+       <button type="button" class="icon-btn" onclick="openSortNotesDialog('${b.id}')" aria-label="Sort note cards" title="Sort note cards">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4"></path><path d="m3.5 7.5 3.5-3.5 3.5 3.5"></path><path d="M17 4v16"></path><path d="m13.5 16.5 3.5 3.5 3.5-3.5"></path></svg>
+       </button>
+       ${(b.notes && b.notes.length) ? `<button type="button" class="danger icon-btn" onclick="deleteAllNotes('${b.id}')" aria-label="Delete all notes" title="Delete all notes">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"></path><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"></path><path d="M10 11v5.5M14 11v5.5"></path></svg>
+       </button>` : ''}
      </div>`
         : '';
 
@@ -7206,6 +7292,16 @@ details.more-details .more-fields {
       btn.title = dirty
         ? 'There are changes that have not been exported yet'
         : 'Export a JSON backup of the journal';
+      const menu = document.getElementById('ioMenu');
+      if (menu) {
+        menu.classList.toggle('has-unsaved', dirty);
+        const summary = menu.querySelector('summary');
+        if (summary) {
+          const label = dirty ? 'More options — unexported changes' : 'More options';
+          summary.title = label;
+          summary.setAttribute('aria-label', label);
+        }
+      }
     }
 
     // Keep the dot in sync while typing, before the field's change handler runs.
