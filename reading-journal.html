@@ -251,6 +251,67 @@ label {
   margin-bottom: 14px;
 }
 
+/* Compact click-only Date widget in the Add/Edit note modal */
+.note-date-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.note-date-field label {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.note-date-picker {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.note-date-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.note-date-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--line-strong);
+}
+
+.note-date-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Native input is kept invisible; it only supplies the calendar popup. */
+.note-date-native[type="date"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .row {
   display: flex;
   gap: 12px;
@@ -1667,6 +1728,116 @@ mark {
   font-weight: 700;
 }
 
+/* TOC picker (note chapter / title) */
+.toc-pick-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.toc-pick-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toc-pick-toggle {
+  flex: 0 0 auto;
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.toc-pick-hint {
+  margin-top: 6px;
+}
+
+.toc-pick-suggest {
+  position: fixed;
+  z-index: 115;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .4);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 5px;
+}
+
+.toc-pick-head,
+.toc-pick-empty,
+.toc-pick-more {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  padding: 7px 9px;
+  line-height: 1.45;
+}
+
+.toc-pick-more {
+  border-top: 1px dashed var(--line);
+  margin-top: 4px;
+}
+
+.toc-pick-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 9px 8px calc(9px + var(--toc-depth, 0) * 14px);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.toc-pick-item:hover,
+.toc-pick-item.active {
+  background: var(--bg-hover);
+}
+
+.toc-pick-item .toc-pick-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.toc-pick-item[data-depth="1"] .toc-pick-title,
+.toc-pick-item[data-depth="2"] .toc-pick-title,
+.toc-pick-item[data-depth="3"] .toc-pick-title,
+.toc-pick-item[data-depth="4"] .toc-pick-title,
+.toc-pick-item[data-depth="5"] .toc-pick-title {
+  color: var(--text-soft);
+}
+
+.toc-pick-item .toc-pick-used {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.toc-pick-item .toc-pick-page {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.toc-pick-item mark {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+}
+
 /* ===== Book detail ===== */
 .detail-sticky {
   position: sticky;
@@ -2914,6 +3085,165 @@ details.more-details .more-fields {
   color: var(--green);
 }
 
+/* ===== Table of contents ===== */
+.toc-details {
+  margin: 16px 0 0;
+}
+
+.toc-textarea {
+  min-height: 140px;
+  line-height: 1.65;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.toc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.toc-tools button {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+.toc-preview {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-card);
+  min-height: 44px;
+}
+
+.toc-empty {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.toc-preview-head,
+.toc-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.toc-format-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+
+.toc-count {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.toc-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 0 4px calc(var(--toc-depth, 0) * 18px);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.toc-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.toc-entry[data-depth="0"] .toc-title {
+  font-weight: 600;
+}
+
+.toc-entry[data-depth="1"] .toc-title {
+  color: var(--text-soft);
+}
+
+.toc-entry[data-depth="2"] .toc-title,
+.toc-entry[data-depth="3"] .toc-title,
+.toc-entry[data-depth="4"] .toc-title,
+.toc-entry[data-depth="5"] .toc-title {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.toc-leader {
+  flex: 1 1 16px;
+  min-width: 12px;
+  align-self: center;
+  border-bottom: 1.5px dotted var(--line-strong);
+  opacity: .85;
+}
+
+.toc-page {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.toc-warn {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.toc-more {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.toc-read-list.is-long {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+}
+
+.toc-panel .panel-head {
+  margin-bottom: 8px;
+}
+
+.toc-edit-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
 .cover-preview {
   display: flex;
   gap: 12px;
@@ -3743,6 +4073,25 @@ details.more-details .more-fields {
   .sortable-hint {
     margin-bottom: 10px;
   }
+
+  .toc-entry {
+    padding-left: calc(var(--toc-depth, 0) * 14px);
+    font-size: 13px;
+  }
+
+  .toc-read-list.is-long {
+    max-height: 300px;
+  }
+
+  .toc-tools button {
+    flex: 1 1 auto;
+  }
+
+  .toc-pick-toggle {
+    width: 44px;
+    min-height: 44px;
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 380px) {
@@ -3912,6 +4261,483 @@ details.more-details .more-fields {
 
   <div id="modalRoot"></div>
   <div id="authorSuggest" class="author-suggest" role="listbox" aria-label="Existing authors" hidden></div>
+  <div id="tocPickSuggest" class="toc-pick-suggest" role="listbox" aria-label="Table of contents suggestions" hidden></div>
+
+  <script>
+    /* ============================================================================
+     * Table of Contents parser (TocParser)
+     * ----------------------------------------------------------------------------
+     * Turns a pasted book table of contents into structured entries:
+     *   { title, page, level }        level starts at 1, page may be ''
+     *
+     * Inspired by weekly kitchen's parser.js: all format-specific knowledge lives
+     * in the TOC_RULES block below (adaptation points A-D). When you meet a new
+     * TOC layout, edit those lists / regexes — you should not need to rewrite the
+     * line-by-line flow that follows.
+     *
+     *   A) tocTitles / ignoreLinePatterns  – lines to drop (TOC heading, junk)
+     *   B) page splitting                  – leaders, tabs, "p. 12", next-line page
+     *   C) level keywords                  – Part / Chapter / Section / 篇 / 章 / 节…
+     *   D) outline markers                 – Markdown #, bullets, 1.2.3 numbering
+     * ========================================================================== */
+    (function (root, factory) {
+      const api = factory();
+      if (typeof module === 'object' && module.exports) module.exports = api;
+      if (root) root.TocParser = api;
+    })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+      'use strict';
+
+      /* ==========================================================================
+       * EDITABLE RULES — adjust these first when a new TOC format does not parse
+       * ========================================================================== */
+      const TOC_RULES = {
+        /* ------------------------------------------------------------------
+         * A) Lines to ignore
+         * ------------------------------------------------------------------ */
+
+        // Lines that are only the TOC heading. Compared lower-cased with spaces
+        // and punctuation removed, so "Table of Contents", "目 录", "Contents:"
+        // all match. Add your own heading words here.
+        tocTitles: [
+          'contents', 'tableofcontents', 'toc', '目录', '目次', '总目录', '總目錄'
+        ],
+
+        // Junk lines that are never TOC entries (page footers, dividers, URLs).
+        ignoreLinePatterns: [
+          /^page\s+\d+\s*(?:(?:\/|of)\s*\d+)?$/i,
+          /^\d+\s*\/\s*\d+$/,
+          /^(?:generated|created|exported|converted)\s+by\b/i,
+          /^https?:\/\/\S+$/i,
+          /^[-=_*~#·•.\s]{3,}$/
+        ],
+
+        /* ------------------------------------------------------------------
+         * B) Page numbers
+         * ------------------------------------------------------------------ */
+
+        // "Chapter 1 The Beginning 12" -> title "Chapter 1 The Beginning", page 12.
+        // Set to false if your book has entries that end in a plain number without
+        // being a page reference (for example "The World in 1984").
+        splitOnSingleSpace: true,
+
+        // "Chapter 1: The Beginning" on one line, "12" on the next line.
+        pageOnNextLine: true,
+
+        /* ------------------------------------------------------------------
+         * C) Level keywords (bigger number = deeper level)
+         *    Raw scale used before normalisation:
+         *      Part = 2 · Chapter = 3 · Section = 4
+         *      一、 / (1) / A. = 5 · （一） / (a) = 6
+         *    Front/back matter sits at Part level when the TOC has Parts; without
+         *    Parts it sits beside the top-level chapters.
+         *    Levels are normalised at the end, so the shallowest level used in
+         *    the pasted text always becomes 1.
+         * ------------------------------------------------------------------ */
+        partWords: ['part', 'book', 'volume', 'vol'],
+        chapterWords: ['chapter', 'ch'],
+        sectionWords: ['section', 'sec'],
+
+        // Front / back matter is treated as top level (same rank as Part).
+        frontMatterWords: [
+          'preface', 'foreword', 'introduction', 'prologue', 'epilogue',
+          'afterword', 'conclusion', 'acknowledgments', 'acknowledgements',
+          'acknowledgment', 'acknowledgement', 'appendix', 'appendices',
+          'references', 'bibliography', 'index', 'glossary', 'abstract',
+          'notes'
+        ],
+        frontMatterCjk: [
+          '序言', '序章', '自序', '代序', '推荐序', '推薦序', '译者序', '譯者序',
+          '前言', '引言', '导言', '導言', '导论', '導論', '绪论', '緒論', '楔子',
+          '引子', '后记', '後記', '译后记', '譯後記', '跋', '尾声', '尾聲', '结语',
+          '結語', '结论', '結論', '致谢', '致謝', '附录', '附錄', '参考文献',
+          '參考文獻', '索引', '出版说明', '内容提要', '作者简介', '题记'
+        ],
+
+        /* ------------------------------------------------------------------
+         * D) Outline / indentation
+         * ------------------------------------------------------------------ */
+        tabSize: 4,          // width of a Tab when measuring indentation
+        indentUnit: 2,       // indentation smaller than this is ignored; wider indents are grouped as levels
+        maxLevel: 6,         // levels are clamped to this depth
+        dedupeConsecutive: true
+      };
+
+      const CN_NUM = '零〇一二三四五六七八九十百千万两';
+      const EN_NUMBER = 'one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv';
+      const alt = arr => arr.slice().sort((a, b) => b.length - a.length).join('|');
+
+      /* Regexes derived from the lists above (built once when the page loads). */
+      const PART_EN_RE = new RegExp('^(?:' + alt(TOC_RULES.partWords) + ')\\.?\\s+(?:[0-9]+|' + EN_NUMBER + ')\\b', 'i');
+      const PART_CN_RE = new RegExp('^第\\s*[' + CN_NUM + '0-9]+\\s*[篇部卷]');
+      const PART_ALT_CN_RE = /^[上中下]\s*[篇部卷]/;
+      const CHAPTER_EN_RE = new RegExp('^(?:' + alt(TOC_RULES.chapterWords) + ')\\.?\\s+(?:[0-9]+|' + EN_NUMBER + ')\\b', 'i');
+      const CHAPTER_CN_RE = new RegExp('^第\\s*[' + CN_NUM + '0-9]+\\s*[章回集]');
+      const SECTION_EN_RE = new RegExp('^(?:' + alt(TOC_RULES.sectionWords) + ')\\.?\\s+(?:[0-9]+|' + EN_NUMBER + ')\\b', 'i');
+      const SECTION_CN_RE = new RegExp('^第\\s*[' + CN_NUM + '0-9]+\\s*节');
+      const FRONT_MATTER_EN_RE = new RegExp('^(?:' + alt(TOC_RULES.frontMatterWords) + ')\\b', 'i');
+      const FRONT_MATTER_CJK_RE = new RegExp('^(?:' + alt(TOC_RULES.frontMatterCjk) + ')(?:$|[\\s:：·.、—\\-（(])');
+      const NUMBER_WORDS_RE = new RegExp(
+        '^(?:' + alt(TOC_RULES.partWords.concat(TOC_RULES.chapterWords, TOC_RULES.sectionWords,
+          ['act', 'scene', 'lesson', 'unit', 'week', 'day', 'no', 'number', 'page', 'p', 'pg', 'appendix', 'chapter', 'part', 'section'])) +
+        ')\\.?\\s*(?:[0-9]+|' + EN_NUMBER + ')$', 'i');
+      const NUMBER_WORDS_CN_RE = new RegExp('^第\\s*[' + CN_NUM + '0-9]+\\s*[章节篇部卷回集]$');
+      const SINGLE_WORD_GUARD_RE = /^(?:chapter|part|book|volume|vol|section|sec|ch|page|pg|no|number|appendix|act|scene|lesson|unit|week|day|the|a|an|of|to|in|on|for|and|or|with|at|by|from)$/i;
+
+      /* Page-token patterns (used by splitPageSuffix, adaptation point B). */
+      const PAGE_NUM_SRC = '[0-9]{1,4}(?:\\s*[-–—~]\\s*[0-9]{1,4})?';
+      const ROMAN_SRC = '[ivxlcdm]{1,8}';
+      const PAGE_PREFIX_SRC = '(?:(?:p|pp|pages?|pg)\\.?\\s*|(?:页|頁)\\s*)?';
+      const LEADER_SPLIT_RE = new RegExp(
+        '^(.*?\\S)\\s*(?:(?:[.·•…‥_\\-—]\\s*){2,}|…\\s*)\\s*' + PAGE_PREFIX_SRC +
+        '(' + PAGE_NUM_SRC + '|' + ROMAN_SRC + ')\\s*$', 'i');
+      const COLUMN_SPLIT_RE = new RegExp(
+        '^(.*?\\S)(?:\\t+|\\s{2,})\\s*' + PAGE_PREFIX_SRC +
+        '(' + PAGE_NUM_SRC + '|' + ROMAN_SRC + ')\\s*$', 'i');
+      const LABEL_SPLIT_RE = new RegExp(
+        '^(.*?\\S)\\s+(?:(?:p|pp|pages?|pg)\\.?\\s*|(?:页|頁)\\s*)' +
+        '(' + PAGE_NUM_SRC + ')\\s*$', 'i');
+      // Single-space page splitting only accepts one plain number, so titles that
+      // merely end in a year range ("The Great War 1914–1918") stay intact; ranges
+      // need a leader, a tab/column gap, or an explicit "p." / "pp." label.
+      const SPACE_NUM_RE = /^(.*?\S)\s+([0-9]{1,4})$/;
+      const SPACE_ROMAN_RE = /^(.*?\S)\s+([ivxlcdm]{1,8})$/;
+      const BARE_PAGE_RE = /^(?:[0-9]{1,4}|[ivxlcdm]{1,8})$/i;
+
+      /* ==========================================================================
+       * 1) Pre-processing
+       * ========================================================================== */
+      function normalizeSource(raw) {
+        return String(raw == null ? '' : raw)
+          .replace(/^\uFEFF/, '')
+          .replace(/\r\n?/g, '\n')
+          .replace(/[\u2028\u2029]/g, '\n')
+          .replace(/[\u00A0\u2007\u202F\u3000]/g, ' ')
+          .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '')
+          // full-width digits / Latin letters → ASCII, so regexes stay simple
+          .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+          .replace(/[Ａ-Ｚａ-ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      }
+
+      function decodeEntities(s) {
+        const named = {
+          amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+          mdash: '—', ndash: '–', hellip: '…', middot: '·'
+        };
+        return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, code) => {
+          const k = code.toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(named, k)) return named[k];
+          if (k.charAt(0) === '#') {
+            const num = k.charAt(1) === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10);
+            if (!isNaN(num)) {
+              try { return String.fromCharCode(num); } catch (e) { return m; }
+            }
+          }
+          return m;
+        });
+      }
+
+      function indentWidth(line) {
+        let w = 0;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === ' ') w += 1;
+          else if (ch === '\t') w += TOC_RULES.tabSize;
+          else break;
+        }
+        return w;
+      }
+
+      function isTocTitleLine(text) {
+        const compact = String(text || '').toLowerCase().replace(/[\s:：\-—–_·.。]+/g, '');
+        return compact !== '' && TOC_RULES.tocTitles.indexOf(compact) !== -1;
+      }
+
+      function isIgnoredLine(text) {
+        const t = String(text || '').trim();
+        if (!t) return true;
+        return TOC_RULES.ignoreLinePatterns.some(re => re.test(t));
+      }
+
+      function cleanTitle(s) {
+        return String(s || '')
+          .replace(/\*\*([^*]+)\*\*/g, '$1')      // markdown bold leftovers
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // markdown links → label
+          .replace(/\s+/g, ' ')
+          .replace(/(?:\s*[.·•…‥_]\s*){2,}$/, '') // trailing leader leftovers without a page
+          .replace(/\s*[—–|:：]\s*$/, '')        // dangling separator left before the page number
+          .trim();
+      }
+
+      function cleanPageToken(s) {
+        return String(s || '')
+          .replace(/\s+/g, ' ')
+          .replace(/^(\d+)\s*[-–—~]\s*(\d+)$/, '$1–$2')
+          .trim();
+      }
+
+      /* ==========================================================================
+       * 2) Adaptation point B: split the page number from an entry line
+       *    splitPageSuffix(text) -> { title, page, pageKind }
+       *    pageKind: 'leader' | 'column' | 'label' | 'space' | 'nextline' | 'none'
+       * ========================================================================== */
+      function looksLikeBareNumberHeading(wholeLine) {
+        const t = String(wholeLine || '').trim();
+        return NUMBER_WORDS_RE.test(t) || NUMBER_WORDS_CN_RE.test(t);
+      }
+
+      function canTakeSingleSpacePage(titlePart, pageToken, wholeLine) {
+        const title = String(titlePart || '').trim();
+        if (!title) return false;
+        // Only treat a trailing token as a page number when real title text remains.
+        if (!/[A-Za-z\u3400-\u9FFF]/.test(title)) return false;
+        if (/^[0-9]{1,4}$/.test(pageToken)) {
+          if (looksLikeBareNumberHeading(wholeLine)) return false;
+          if (SINGLE_WORD_GUARD_RE.test(title)) return false;
+          return true;
+        }
+        // Lower-case roman numeral page, e.g. "Preface ix" (uppercase "Part I" is kept as a title).
+        if (/^[ivxlcdm]{1,8}$/.test(pageToken)) {
+          if (looksLikeBareNumberHeading(wholeLine)) return false;
+          if (/^(?:part|chapter|section|book|volume|vol|ch|sec|appendix|act|scene)\b/i.test(title)) return false;
+          return true;
+        }
+        return false;
+      }
+
+      function splitPageSuffix(text) {
+        const s = String(text || '').trim();
+        if (!s) return { title: '', page: '', pageKind: 'none' };
+
+        let m = s.match(LEADER_SPLIT_RE);
+        if (m) return { title: m[1], page: cleanPageToken(m[2]), pageKind: 'leader' };
+
+        m = s.match(COLUMN_SPLIT_RE);
+        if (m) return { title: m[1], page: cleanPageToken(m[2]), pageKind: 'column' };
+
+        m = s.match(LABEL_SPLIT_RE);
+        if (m) return { title: m[1], page: cleanPageToken(m[2]), pageKind: 'label' };
+
+        if (TOC_RULES.splitOnSingleSpace) {
+          m = s.match(SPACE_NUM_RE);
+          if (m && canTakeSingleSpacePage(m[1], m[2], s)) {
+            return { title: m[1], page: cleanPageToken(m[2]), pageKind: 'space' };
+          }
+          m = s.match(SPACE_ROMAN_RE);
+          if (m && canTakeSingleSpacePage(m[1], m[2], s)) {
+            return { title: m[1], page: cleanPageToken(m[2]), pageKind: 'space' };
+          }
+        }
+        return { title: s, page: '', pageKind: 'none' };
+      }
+
+      /* ==========================================================================
+       * 3) Adaptation point C/D: guess the raw level of a title
+       *    detectRawLevel(title, mdLevel) -> number (2 = Part/top, 3 = Chapter, …)
+       *    The final level is normalised later, so these numbers are only relative.
+       * ========================================================================== */
+      function isPartTitle(t) {
+        return PART_CN_RE.test(t) || PART_ALT_CN_RE.test(t) || PART_EN_RE.test(t);
+      }
+
+      function isFrontMatterTitle(t) {
+        return FRONT_MATTER_EN_RE.test(t) || FRONT_MATTER_CJK_RE.test(t);
+      }
+
+      // Returns { level, part, front }. The numbers are raw ranks; they are only
+      // meaningful relative to each other and are normalised by parseTocText().
+      function detectRawLevel(title, mdLevel) {
+        // Markdown heading: "#" aligns with Chapter (3), "##" with Section (4) …
+        if (mdLevel) return { level: 2 + mdLevel, part: false, front: false };
+
+        const t = String(title || '');
+        let level = 0;
+        const consider = n => { if (n > level) level = n; };
+
+        // --- Part / 篇 / 部 / 卷 ---
+        if (isPartTitle(t)) consider(2);
+
+        // --- Chapter / 章 / 回 ---
+        if (CHAPTER_CN_RE.test(t)) consider(3);
+        if (CHAPTER_EN_RE.test(t)) consider(3);
+
+        // --- Section / 节 ---
+        if (SECTION_CN_RE.test(t)) consider(4);
+        if (SECTION_EN_RE.test(t)) consider(4);
+
+        // --- Chinese & lettered numbering ---
+        if (new RegExp('^[（(]\\s*[' + CN_NUM + ']+\\s*[)）]').test(t)) consider(6); // （一）
+        if (new RegExp('^[' + CN_NUM + ']+\\s*[、.．]').test(t)) consider(5);        // 一、
+        if (/^[（(]\s*[0-9]{1,3}\s*[)）]/.test(t)) consider(5);                       // (1)
+        if (/^[（(]\s*[a-zA-Z]\s*[)）]/.test(t)) consider(6);                          // (a)
+        if (/^[a-zA-Z]\s*[.、)）]\s+\S/.test(t)) consider(5);                          // A. Title
+        if (/^[①-⑳]/.test(t)) consider(5);                                            // ①
+
+        // --- 1 / 1.2 / 1.2.3 numbering ---
+        const num = t.match(/^([0-9]{1,3}(?:[.．][0-9]{1,3})*)(?:[.．、)）]\s*|\s+)(\S.*)$/);
+        if (num) {
+          const depth = num[1].split(/[.．]/).length;
+          consider(2 + depth);   // "1." → 3 (Chapter), "1.1" → 4 (Section), "1.1.1" → 5
+        }
+
+        // --- Front / back matter: same rank as Part; parseTocText() decides
+        //     whether that means sitting beside Parts or beside top-level chapters ---
+        const front = isFrontMatterTitle(t);
+        if (front) consider(2);
+
+        return { level: level || 3, part: isPartTitle(t), front };
+      }
+
+      /* ==========================================================================
+       * 4) Main flow: one line in → one record, then normalise levels
+       * ========================================================================== */
+      function parseTocText(raw) {
+        const src = decodeEntities(normalizeSource(raw));
+        if (!src.trim()) return { ok: false, error: 'Paste a table of contents first.' };
+
+        const rawLines = src.split('\n');
+        const records = [];
+        const warnings = [];
+        let usedLeaders = false, usedColumns = false, usedOutline = false;
+
+        for (let i = 0; i < rawLines.length; i++) {
+          const rawLine = rawLines[i];
+          if (!rawLine.trim()) continue;
+          const indent = indentWidth(rawLine);
+          let line = rawLine.trim();
+
+          // ---- A) heading / junk lines ----
+          if (isTocTitleLine(line)) continue;
+          if (isIgnoredLine(line)) continue;
+
+          // ---- B) page number on its own line (attaches to the previous entry) ----
+          // Guard: a title that already ends in a number ("The 100", "1984") is
+          // kept as its own title instead of swallowing the next number line.
+          if (TOC_RULES.pageOnNextLine && records.length) {
+            const prev = records[records.length - 1];
+            if (!prev.page && BARE_PAGE_RE.test(line) && !/[0-9]$/.test(prev.title)) {
+              prev.page = cleanPageToken(line);
+              prev.pageKind = 'nextline';
+              continue;
+            }
+          }
+
+          // ---- D) outline markers ----
+          let mdLevel = 0;
+          let m = line.match(/^(#{1,6})\s+(.*)$/);
+          if (m) { mdLevel = m[1].length; line = m[2].trim(); }
+
+          let bullet = false;
+          m = line.match(/^([-*+•·●○◦▪▫‣⁃∙–—])\s+(.*)$/);
+          if (m) { bullet = true; line = m[2].trim(); }
+          if (!line) continue;
+
+          // ---- B) split page suffix ----
+          const pg = splitPageSuffix(line);
+          const title = cleanTitle(pg.title);
+          const page = pg.page;
+          if (!title) continue;
+          if (!page && isTocTitleLine(title)) continue;   // repeated "Contents" heading
+          if (isIgnoredLine(title)) continue;
+
+          if (pg.pageKind === 'leader') usedLeaders = true;
+          else if (pg.pageKind === 'column') usedColumns = true;
+          if (mdLevel || bullet) usedOutline = true;
+
+          const meta = detectRawLevel(title, mdLevel);
+
+          // ---- collapse exact consecutive duplicates ----
+          if (TOC_RULES.dedupeConsecutive && records.length) {
+            const prev = records[records.length - 1];
+            if (prev.title === title && prev.page === page && prev.level === meta.level && prev.indent === indent) continue;
+          }
+
+          records.push({ title, page, level: meta.level, part: meta.part, front: meta.front, indent });
+        }
+
+        if (records.length === 0) {
+          return {
+            ok: false,
+            error: 'No table-of-contents entries were detected. Paste one entry per line, for example "Chapter 1: The Beginning .... 12".'
+          };
+        }
+
+        // ---- C) where front/back matter sits ----
+        // With Parts: beside the Parts at top level. Without Parts: beside the
+        // shallowest chapter-level entries, so chapters stay at level 1.
+        const hasPart = records.some(r => r.part);
+        if (hasPart) {
+          records.forEach(r => { if (r.front && !r.part) r.level = 2; });
+        } else {
+          const nonFront = records.filter(r => !r.front && !r.part).map(r => r.level);
+          const topRaw = nonFront.length ? Math.min.apply(null, nonFront) : 3;
+          records.forEach(r => { if (r.front && !r.part) r.level = topRaw; });
+        }
+
+        // ---- D) indentation deepens levels (relative indent buckets, so a fully
+        //         indented paste still starts at its own base level) ----
+        const unit = Math.max(1, TOC_RULES.indentUnit || 2);
+        const buckets = Array.from(new Set(records.map(r => Math.floor(r.indent / unit)))).sort((a, b) => a - b);
+        const bucketRank = new Map(buckets.map((b, i) => [b, i]));
+        records.forEach(r => {
+          const g = bucketRank.get(Math.floor(r.indent / unit)) || 0;
+          r.rawLevel = r.level + g;
+        });
+
+        // ---- normalise: shallowest used raw level becomes 1 ----
+        const ranks = Array.from(new Set(records.map(r => r.rawLevel))).sort((a, b) => a - b);
+        const rankToLevel = new Map(ranks.map((rk, i) => [rk, Math.min(TOC_RULES.maxLevel, i + 1)]));
+        const entries = records.map(r => ({
+          title: r.title,
+          page: r.page,
+          level: rankToLevel.get(r.rawLevel) || 1
+        }));
+
+        const hasPages = entries.some(e => e.page);
+        if (!hasPages) warnings.push('No page numbers detected — entries were saved as titles only.');
+
+        let format = 'plain';
+        let formatLabel = 'Plain lines';
+        if (usedOutline && !hasPages) { format = 'outline'; formatLabel = 'Markdown / list outline'; }
+        else if (usedLeaders) { format = 'leaders'; formatLabel = 'Dot leaders'; }
+        else if (usedColumns) { format = 'columns'; formatLabel = 'Tab / column layout'; }
+        else if (usedOutline) { format = 'outline'; formatLabel = 'Markdown / list outline'; }
+        else if (hasPages) { format = 'spaced'; formatLabel = 'Spaced page numbers'; }
+
+        return {
+          ok: true,
+          format,
+          formatLabel,
+          entries,
+          warnings,
+          levelCount: ranks.length
+        };
+      }
+
+      /* Turn saved entries back into editable text (used by the edit form).
+       * Indentation uses two spaces per level — keep in sync with indentUnit. */
+      function tocToText(entries) {
+        return (entries || []).map(e => {
+          const level = Math.max(1, Math.min(TOC_RULES.maxLevel, parseInt(e && e.level, 10) || 1));
+          const title = String((e && e.title) || '').trim();
+          const page = String((e && e.page) || '').trim();
+          return '  '.repeat(level - 1) + title + (page ? '  ' + page : '');
+        }).join('\n');
+      }
+
+      return {
+        parseTocText,
+        tocToText,
+        rules: TOC_RULES,
+        _internals: {
+          normalizeSource,
+          splitPageSuffix,
+          detectRawLevel,
+          cleanTitle,
+          isTocTitleLine
+        }
+      };
+    });
+  </script>
 
   <script>
     /* ===================== Theme handling ===================== */
@@ -3993,6 +4819,8 @@ details.more-details .more-fields {
         return hasQuote || hasText || hasContent;
       });
       b._noteOrder = b._noteOrder || [];
+      b.toc = normalizeTocEntries(b.toc);
+      b.tocSource = typeof b.tocSource === 'string' ? b.tocSource : '';
     });
     saveData();
 
@@ -5493,6 +6321,141 @@ details.more-details .more-fields {
   </div>`;
     }
 
+    /* ===================== Table of contents ===================== */
+    // Sample text used by the “Load sample” buttons (dot-leader style).
+    const TOC_SAMPLE_TEXT = `Contents
+Introduction ........................ 1
+Part One: Foundations
+Chapter 1: The Beginning ............. 5
+  1.1 First Steps .................... 7
+  1.2 Second Thoughts ............... 12
+Chapter 2: The Middle ............... 21
+Part Two: Applications
+Chapter 3: Putting It Together ...... 101
+Epilogue ............................ 245
+Acknowledgments ..................... 249
+Index ............................... 251`;
+
+    const TOC_EMPTY_PREVIEW_HINT = 'Parsed table-of-contents entries will appear here.';
+    const TOC_EMPTY_EDITOR_HINT = 'Paste a table of contents above — entries will preview here as you type.';
+    const TOC_PREVIEW_LIMIT = 30;   // rows rendered in live previews (the rest are counted)
+    const TOC_LONG_LIST = 24;       // read-only lists longer than this scroll inside the panel
+
+    // Returns the cleaned [{ title, page, level }] array stored on a book.
+    function normalizeTocEntries(value) {
+      if (!Array.isArray(value)) return [];
+      const maxLevel = (TocParser.rules && TocParser.rules.maxLevel) || 6;
+      const out = [];
+      value.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        const title = String(item.title === undefined || item.title === null ? '' : item.title).replace(/\s+/g, ' ').trim();
+        if (!title) return;
+        const page = String(item.page === undefined || item.page === null ? '' : item.page).trim();
+        const level = Math.max(1, Math.min(maxLevel, parseInt(item.level, 10) || 1));
+        out.push({ title, page, level });
+      });
+      return out;
+    }
+
+    function cloneTocEntries(entries) {
+      return entries.map(e => ({ title: e.title, page: e.page, level: e.level }));
+    }
+
+    // Text shown in the edit-mode textarea: the original paste when we have
+    // one, otherwise the saved entries rebuilt as indented "Title  page" lines.
+    function tocEditorText(b) {
+      if (typeof b.tocSource === 'string' && b.tocSource.trim()) return b.tocSource;
+      const entries = normalizeTocEntries(b.toc);
+      return entries.length ? TocParser.tocToText(entries) : '';
+    }
+
+    function tocSummaryText(result) {
+      const n = result.entries.length;
+      const levels = result.levelCount || 1;
+      return `${n} ${n === 1 ? 'entry' : 'entries'}, ${levels} ${levels === 1 ? 'level' : 'levels'}`;
+    }
+
+    function setTocStatus(el, text, kind) {
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = 'fetch-status' + (kind ? ' ' + kind : '');
+    }
+
+    // Renders parsed entries as an indented list with dotted leaders.
+    // max > 0 caps the rendered rows (live previews); pass 0 to show all.
+    function tocEntriesHtml(entries, max, extraClass) {
+      const shown = max > 0 ? entries.slice(0, max) : entries.slice();
+      let html = `<ol class="toc-list${extraClass ? ' ' + extraClass : ''}">`;
+      shown.forEach(e => {
+        const page = String(e.page || '').trim();
+        const depth = Math.max(0, Math.min(5, (parseInt(e.level, 10) || 1) - 1));
+        html += `<li class="toc-entry" data-depth="${depth}" style="--toc-depth:${depth}">` +
+          `<span class="toc-title">${escapeHtml(e.title)}</span>` +
+          (page ? `<span class="toc-leader" aria-hidden="true"></span><span class="toc-page">${escapeHtml(page)}</span>` : '') +
+          '</li>';
+      });
+      html += '</ol>';
+      if (entries.length > shown.length) {
+        const rest = entries.length - shown.length;
+        html += `<div class="toc-more">…and ${rest} more ${rest === 1 ? 'entry' : 'entries'}</div>`;
+      }
+      return html;
+    }
+
+    // Body of a live preview card. `result` is a TocParser result, or null /
+    // ok:false when the box is empty or the pasted text could not be parsed.
+    function renderTocPreviewHtml(result, emptyText) {
+      if (!result || !result.ok) {
+        return `<div class="toc-empty">${escapeHtml(emptyText || TOC_EMPTY_PREVIEW_HINT)}</div>`;
+      }
+      const warnings = (result.warnings || []).length
+        ? `<div class="toc-warn">${result.warnings.map(w => escapeHtml(w)).join('<br>')}</div>`
+        : '';
+      return `<div class="toc-preview-head">
+        <span class="toc-format-pill">${escapeHtml(result.formatLabel || result.format || 'TOC')}</span>
+        <span class="toc-count">${tocSummaryText(result)}</span>
+      </div>
+      ${tocEntriesHtml(result.entries, TOC_PREVIEW_LIMIT, 'toc-preview-list')}
+      ${warnings}`;
+    }
+
+    // Read-only “Table of contents” panel on the Book info tab.
+    function renderBookTocPanel(b) {
+      const entries = normalizeTocEntries(b.toc);
+      if (!entries.length) return '';
+      const levels = new Set(entries.map(e => e.level)).size;
+      const withPages = entries.filter(e => e.page).length;
+      const meta = [`${levels} ${levels === 1 ? 'level' : 'levels'}`];
+      meta.push(withPages ? `${withPages} with page numbers` : 'titles only');
+      const long = entries.length > TOC_LONG_LIST;
+      return `
+  <div class="panel toc-panel">
+    <div class="panel-head">
+      <h2>Table of contents</h2>
+      <button type="button" class="ghost toc-edit-btn" onclick="editBookToc()">✎ Edit</button>
+    </div>
+    <div class="toc-meta">
+      <span class="toc-format-pill">${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}</span>
+      <span class="toc-count">${escapeHtml(meta.join(' · '))}</span>
+    </div>
+    ${tocEntriesHtml(entries, 0, 'toc-read-list' + (long ? ' is-long' : ''))}
+  </div>`;
+    }
+
+    // “✎ Edit” in the read-only TOC panel: switch to Book info edit mode and
+    // bring the TOC textarea into view.
+    function editBookToc() {
+      if (!getBook(detailBookId)) return;
+      detailEditMode = true;
+      render();
+      requestAnimationFrame(() => {
+        const el = document.getElementById('editTocText');
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus({ preventScroll: true });
+      });
+    }
+
     function renderBookInfoReadonly(b) {
       const cover = b.cover
         ? `<img class="detail-cover" src="${escapeHtml(b.cover)}" data-title="${escapeHtml(b.title || 'No cover')}" onerror="handleImgFallback(this)">`
@@ -5545,6 +6508,8 @@ details.more-details .more-fields {
 
   ${renderReadingTime(b)}
 
+  ${renderBookTocPanel(b)}
+
   ${hasDetails ? `<div class="panel">
     <h2>Details</h2>
     ${infoItems.length ? `<div class="info-grid">${infoItems.join('')}</div>` : ''}
@@ -5559,6 +6524,9 @@ details.more-details .more-fields {
       const cover = b.cover
         ? `<img class="detail-cover" src="${escapeHtml(b.cover)}" data-title="${escapeHtml(b.title || 'No cover')}" onerror="handleImgFallback(this)">`
         : `<div class="detail-cover placeholder">${escapeHtml(b.title || 'No cover')}</div>`;
+      const tocText = tocEditorText(b);
+      const tocResult = tocText.trim() ? TocParser.parseTocText(tocText) : null;
+      const tocPreview = renderTocPreviewHtml(tocResult, TOC_EMPTY_EDITOR_HINT);
 
       return `
   <div class="panel">
@@ -5649,6 +6617,22 @@ details.more-details .more-fields {
       <label>Short review</label>
       <textarea class="review-textarea" rows="5" placeholder="What did you think of it?" onchange="updateBookField('${b.id}','review',this.value)">${escapeHtml(b.review || '')}</textarea>
     </div>
+  </div>
+
+  <div class="panel toc-panel toc-editor" id="tocEditorPanel">
+    <h2>Table of contents</h2>
+    <div class="field">
+      <label for="editTocText">Paste the table of contents — one entry per line</label>
+      <textarea id="editTocText" class="toc-textarea" rows="9" spellcheck="false" placeholder="Chapter 1: The Beginning .... 5&#10;Chapter 2: The Middle ..... 21" oninput="onEditTocInput()" onchange="commitEditToc()">${escapeHtml(tocText)}</textarea>
+    </div>
+    <div class="toc-tools">
+      <button type="button" class="primary" onclick="commitEditToc()">Apply changes</button>
+      <button type="button" class="ghost" onclick="loadEditTocSample()">Load sample</button>
+      <button type="button" class="ghost" onclick="clearEditToc()">Clear</button>
+    </div>
+    <div id="editTocStatus" class="fetch-status"></div>
+    <div id="editTocPreview" class="toc-preview">${tocPreview}</div>
+    <div class="hint">Paste a new table of contents to replace the saved one. Changes save when you click “Apply changes” or leave the box; Clear removes the saved table of contents.</div>
   </div>
 
   <button class="danger" onclick="deleteBook('${b.id}')">Delete this book</button>
@@ -6119,6 +7103,98 @@ details.more-details .more-fields {
       saveData();
     }
 
+    /* ===================== Book detail: TOC editor ===================== */
+    // Live preview while typing in the edit-mode TOC textarea (does not save).
+    function onEditTocInput() {
+      const ta = document.getElementById('editTocText');
+      const previewEl = document.getElementById('editTocPreview');
+      const statusEl = document.getElementById('editTocStatus');
+      if (!ta || !previewEl) return null;
+      const raw = ta.value;
+      if (!raw.trim()) {
+        previewEl.innerHTML = renderTocPreviewHtml(null, TOC_EMPTY_EDITOR_HINT);
+        setTocStatus(statusEl, '', '');
+        return null;
+      }
+      const result = TocParser.parseTocText(raw);
+      previewEl.innerHTML = renderTocPreviewHtml(result, TOC_EMPTY_EDITOR_HINT);
+      if (!result.ok) setTocStatus(statusEl, result.error, 'err');
+      else setTocStatus(statusEl, `Ready to save — ${tocSummaryText(result)}.`, '');
+      return result;
+    }
+
+    // Saves the TOC textarea (Apply button, or onchange when leaving the box).
+    // Invalid or empty-of-entries text never overwrites the saved TOC; an
+    // empty box removes it.
+    function commitEditToc() {
+      const b = getBook(detailBookId);
+      const ta = document.getElementById('editTocText');
+      if (!b || !ta) return false;
+      const statusEl = document.getElementById('editTocStatus');
+      const raw = ta.value;
+      const savedEntries = normalizeTocEntries(b.toc);
+      const savedSource = typeof b.tocSource === 'string' ? b.tocSource : '';
+
+      if (!raw.trim()) {
+        if (!savedEntries.length && !savedSource) {
+          onEditTocInput();
+          return true;
+        }
+        b.toc = [];
+        b.tocSource = '';
+        b.updatedAt = Date.now();
+        saveData();
+        onEditTocInput();
+        setTocStatus(statusEl, 'Table of contents removed.', 'ok');
+        return true;
+      }
+
+      const result = TocParser.parseTocText(raw);
+      if (!result.ok) {
+        onEditTocInput();
+        setTocStatus(statusEl, 'Not saved — ' + result.error, 'err');
+        return false;
+      }
+      const entries = cloneTocEntries(result.entries);
+      const changed = raw.replace(/\r\n?/g, '\n') !== savedSource.replace(/\r\n?/g, '\n') ||
+        JSON.stringify(entries) !== JSON.stringify(savedEntries);
+      if (changed) {
+        b.toc = entries;
+        b.tocSource = raw;
+        b.updatedAt = Date.now();
+        saveData();
+      }
+      onEditTocInput();
+      setTocStatus(statusEl, changed ? `Saved ${tocSummaryText(result)}.` : `Up to date — ${tocSummaryText(result)}.`, 'ok');
+      return true;
+    }
+
+    function loadEditTocSample() {
+      const ta = document.getElementById('editTocText');
+      if (!ta) return;
+      ta.value = TOC_SAMPLE_TEXT;
+      onEditTocInput();
+      setTocStatus(document.getElementById('editTocStatus'), 'Sample loaded — click “Apply changes” or leave the box to save.', '');
+      ta.focus();
+    }
+
+    function clearEditToc() {
+      const b = getBook(detailBookId);
+      const ta = document.getElementById('editTocText');
+      if (!b || !ta) return;
+      ta.value = '';
+      const hadToc = normalizeTocEntries(b.toc).length > 0 || !!(b.tocSource && b.tocSource.trim());
+      if (hadToc) {
+        b.toc = [];
+        b.tocSource = '';
+        b.updatedAt = Date.now();
+        saveData();
+      }
+      onEditTocInput();
+      setTocStatus(document.getElementById('editTocStatus'), hadToc ? 'Table of contents removed.' : '', hadToc ? 'ok' : '');
+      ta.focus();
+    }
+
     function uploadDetailCover(ev, id) {
       const file = ev.target.files[0];
       if (!file) return;
@@ -6218,7 +7294,365 @@ details.more-details .more-fields {
           </div>`;
     }
 
+    /* ===================== Note chapter/title: TOC picker ===================== */
+    // The chapter/title box in the note modals suggests entries from the
+    // book's saved table of contents using fuzzy matching. Picking a suggestion
+    // just fills the box — typing a custom title or leaving it blank still works.
+    const TOC_PICK_LIMIT = 50;   // rows rendered at once; typing narrows the rest
+    const TOC_PICK_SKIP_SRC = '[\\s\\-_.,:;!?/\\\\\'"“”‘’()（）\\[\\]【】《》·…—–]';
+    const TOC_PICK_SKIP_RE = new RegExp(TOC_PICK_SKIP_SRC + '+', 'g');
+    const TOC_PICK_SKIP_CHAR_RE = new RegExp(TOC_PICK_SKIP_SRC);
+
+    let tocPickInput = null;
+    let tocPickItems = [];
+    let tocPickIndex = -1;
+
+    function tocPickCompact(s) {
+      return String(s || '').toLowerCase().replace(TOC_PICK_SKIP_RE, '');
+    }
+
+    // Higher score = better match. Tiers: exact, prefix, punctuation-less
+    // exact/prefix, word prefix, substring, then in-order subsequence
+    // ("ch1" → "Chapter 1", "fnd" → "Foundations").
+    function fuzzyTocScore(query, text) {
+      const q = String(query || '').toLowerCase().trim();
+      const t = String(text || '').toLowerCase();
+      if (!q) return 1;
+      if (t === q) return 1200;
+      if (t.startsWith(q)) return 1000 - Math.min(t.length, 99);
+      const qc = tocPickCompact(q);
+      const tc = tocPickCompact(t);
+      if (!qc) return 0;
+      if (tc === qc) return 950;
+      if (tc.startsWith(qc)) return 900 - Math.min(tc.length, 99);
+      const words = t.split(/\s+/).filter(Boolean);
+      const wordIndex = words.findIndex(w => w.startsWith(q) || tocPickCompact(w).startsWith(qc));
+      if (wordIndex >= 0) return 800 - wordIndex * 10;
+      const idx = t.indexOf(q);
+      if (idx >= 0) return 700 - Math.min(idx, 99);
+      const cidx = tc.indexOf(qc);
+      if (cidx >= 0) return 650 - Math.min(cidx, 99);
+      let pos = 0;
+      let gaps = 0;
+      for (const ch of qc) {
+        const found = tc.indexOf(ch, pos);
+        if (found < 0) return 0;
+        gaps += found - pos;
+        pos = found + 1;
+      }
+      return Math.max(1, 450 - Math.min(gaps, 99));
+    }
+
+    // Character ranges in `title` that matched `query`, so suggestions can
+    // highlight exact, punctuation-less or subsequence matches.
+    function tocMatchRanges(title, query) {
+      const t = String(title || '');
+      const q = String(query || '').trim();
+      if (!q) return [];
+      const tl = t.toLowerCase();
+      const ql = q.toLowerCase();
+      const idx = tl.indexOf(ql);
+      if (idx >= 0) return [[idx, idx + q.length]];
+
+      const map = [];
+      let ct = '';
+      for (let i = 0; i < t.length; i++) {
+        if (!TOC_PICK_SKIP_CHAR_RE.test(t[i])) {
+          map.push(i);
+          ct += tl[i];
+        }
+      }
+      const qc = tocPickCompact(ql);
+      if (!qc || !ct) return [];
+      const cidx = ct.indexOf(qc);
+      if (cidx >= 0) return [[map[cidx], map[cidx + qc.length - 1] + 1]];
+
+      const compactPositions = [];
+      let pos = 0;
+      for (const ch of qc) {
+        const found = ct.indexOf(ch, pos);
+        if (found < 0) return [];
+        compactPositions.push(found);
+        pos = found + 1;
+      }
+      const ranges = [];
+      compactPositions.forEach(p => {
+        const start = map[p];
+        const end = start + 1;
+        const last = ranges[ranges.length - 1];
+        if (last && start <= last[1]) last[1] = Math.max(last[1], end);
+        else ranges.push([start, end]);
+      });
+      return ranges;
+    }
+
+    function highlightTocMatch(title, query) {
+      const t = String(title || '');
+      const ranges = tocMatchRanges(t, query);
+      if (!ranges.length) return escapeHtml(t);
+      let out = '';
+      let last = 0;
+      ranges.forEach(([start, end]) => {
+        const a = Math.max(start, last);
+        if (end <= a) return;
+        out += escapeHtml(t.slice(last, a)) + '<mark>' + escapeHtml(t.slice(a, end)) + '</mark>';
+        last = end;
+      });
+      return out + escapeHtml(t.slice(last));
+    }
+
+    function tocPickHintText(b) {
+      const entries = normalizeTocEntries(b && b.toc);
+      if (!entries.length) {
+        return ' ';
+      }
+      return ' ';
+    }
+
+    // How many existing notes already use each chapter/title (grouping hint).
+    function tocPickNoteCounts(b) {
+      const counts = {};
+      ((b && b.notes) || []).forEach(n => {
+        const key = String(n.chapter || '').trim();
+        if (key) counts[key] = (counts[key] || 0) + 1;
+      });
+      return counts;
+    }
+
+    function positionTocPickSuggest() {
+      const box = document.getElementById('tocPickSuggest');
+      const input = tocPickInput;
+      if (!box || !input || box.hidden) return;
+      const rect = input.getBoundingClientRect();
+      const margin = 10;
+      const width = Math.min(Math.max(220, rect.width), Math.max(200, window.innerWidth - margin * 2));
+      const left = Math.min(Math.max(margin, rect.left), Math.max(margin, window.innerWidth - margin - width));
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const preferredMax = 280;
+      const maxHeight = Math.max(96, Math.min(preferredMax, Math.max(spaceBelow - margin, rect.top - margin - 6)));
+      box.style.left = left + 'px';
+      box.style.width = width + 'px';
+      box.style.maxHeight = maxHeight + 'px';
+      const boxHeight = Math.min(box.offsetHeight || 0, maxHeight);
+      let top;
+      if (spaceBelow < 150 && rect.top > spaceBelow) top = rect.top - 6 - boxHeight;
+      else top = rect.bottom + 6;
+      box.style.top = Math.max(margin, top) + 'px';
+    }
+
+    function hideTocPick() {
+      const box = document.getElementById('tocPickSuggest');
+      if (box) {
+        box.hidden = true;
+        box.innerHTML = '';
+      }
+      if (tocPickInput) {
+        tocPickInput.setAttribute('aria-expanded', 'false');
+        tocPickInput.removeAttribute('aria-activedescendant');
+      }
+      tocPickInput = null;
+      tocPickItems = [];
+      tocPickIndex = -1;
+    }
+
+    function paintTocPickSuggest(activeIndex) {
+      const box = document.getElementById('tocPickSuggest');
+      if (!box) return;
+      box.querySelectorAll('.toc-pick-item').forEach(item => {
+        const isActive = Number(item.dataset.index) === activeIndex;
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      const active = box.querySelector('.toc-pick-item.active');
+      if (active) active.scrollIntoView({ block: 'nearest' });
+      if (tocPickInput) {
+        if (active && active.id) tocPickInput.setAttribute('aria-activedescendant', active.id);
+        else tocPickInput.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function onTocPickInput(input) {
+      if (!input) return;
+      const box = document.getElementById('tocPickSuggest');
+      if (!box) return;
+      const bookId = input.dataset ? input.dataset.tocBook : '';
+      const b = getBook(bookId);
+      const all = normalizeTocEntries(b && b.toc);
+      if (!all.length) {
+        if (tocPickInput === input) hideTocPick();
+        return;
+      }
+      const prevInput = tocPickInput;
+      if (prevInput && prevInput !== input) prevInput.setAttribute('aria-expanded', 'false');
+      tocPickInput = input;
+      tocPickIndex = -1;
+
+      const q = input.value.trim();
+      let ranked;
+      if (!q) {
+        ranked = all.map((entry, index) => ({ entry, index, score: 0 }));
+      } else {
+        ranked = all.map((entry, index) => ({ entry, index, score: fuzzyTocScore(q, entry.title) }))
+          .filter(x => x.score > 0)
+          .sort((a, c) => c.score - a.score || a.index - c.index);
+      }
+      const total = ranked.length;
+      const shown = ranked.slice(0, TOC_PICK_LIMIT);
+      tocPickItems = shown.map(x => x.entry);
+      const counts = tocPickNoteCounts(b);
+
+      let html;
+      if (!shown.length) {
+        const safeQ = escapeHtml(q);
+        html = `<div class="toc-pick-empty">No TOC entry matches “${safeQ}”. “${safeQ}” will be used as typed — or clear the box to leave the title blank.</div>`;
+      } else {
+        const head = q
+          ? '↑↓ to choose · Enter or click to fill · keep typing to use your own title'
+          : `Table of contents · ${all.length} ${all.length === 1 ? 'entry' : 'entries'} · pick one or keep typing your own title`;
+        html = `<div class="toc-pick-head">${escapeHtml(head)}</div>` +
+          shown.map((x, i) => {
+            const depth = Math.max(0, Math.min(5, (parseInt(x.entry.level, 10) || 1) - 1));
+            const page = String(x.entry.page || '').trim();
+            const used = counts[x.entry.title] || 0;
+            return `<div class="toc-pick-item" id="tocPickOpt${i}" role="option" aria-selected="false" data-index="${i}" data-depth="${depth}" style="--toc-depth:${depth}" onmousedown="event.preventDefault(); pickTocSuggestion(${i})">` +
+              `<span class="toc-pick-title">${highlightTocMatch(x.entry.title, q)}</span>` +
+              (used ? `<span class="toc-pick-used">${used} note${used === 1 ? '' : 's'}</span>` : '') +
+              (page ? `<span class="toc-pick-page">${escapeHtml(page)}</span>` : '') +
+              '</div>';
+          }).join('') +
+          (total > shown.length ? `<div class="toc-pick-more">…and ${total - shown.length} more — keep typing to narrow the list</div>` : '');
+      }
+
+      box.innerHTML = html;
+      box.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      positionTocPickSuggest();
+      paintTocPickSuggest(tocPickIndex);
+    }
+
+    function pickTocSuggestion(index) {
+      const entry = tocPickItems[index];
+      const input = tocPickInput;
+      if (!entry || !input) return;
+      input.value = entry.title;
+      hideTocPick();
+      input.focus();
+    }
+
+    function toggleTocPicker(button, inputId) {
+      if (button) button.blur();
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const box = document.getElementById('tocPickSuggest');
+      if (box && !box.hidden && tocPickInput === input) {
+        hideTocPick();
+        return;
+      }
+      input.focus();
+      onTocPickInput(input);
+    }
+
+    function onTocPickKeydown(e, input) {
+      const box = document.getElementById('tocPickSuggest');
+      const open = !!(box && !box.hidden && tocPickInput === input);
+      if (!open) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          onTocPickInput(input);
+        }
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        if (!tocPickItems.length) return;
+        e.preventDefault();
+        tocPickIndex = (tocPickIndex + 1) % tocPickItems.length;
+        paintTocPickSuggest(tocPickIndex);
+      } else if (e.key === 'ArrowUp') {
+        if (!tocPickItems.length) return;
+        e.preventDefault();
+        tocPickIndex = tocPickIndex <= 0 ? tocPickItems.length - 1 : tocPickIndex - 1;
+        paintTocPickSuggest(tocPickIndex);
+      } else if (e.key === 'Enter') {
+        if (tocPickIndex >= 0 && tocPickItems[tocPickIndex]) {
+          e.preventDefault();
+          pickTocSuggestion(tocPickIndex);
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        hideTocPick();
+      } else if (e.key === 'Tab') {
+        hideTocPick();
+      }
+    }
+
+    function onTocPickBlur(input) {
+      setTimeout(() => {
+        const box = document.getElementById('tocPickSuggest');
+        if (!box || box.hidden) return;
+        // Ignore stale blur callbacks: focus may have returned to the input,
+        // the pointer may be over the list (picking/scrollbar), or the popup
+        // may now belong to a different input/modal.
+        if (tocPickInput !== input) return;
+        if (document.activeElement === input) return;
+        if (box.matches(':hover')) return;
+        hideTocPick();
+      }, 140);
+    }
+
+    document.addEventListener('scroll', (e) => {
+      const box = document.getElementById('tocPickSuggest');
+      if (!box || box.hidden || !tocPickInput) return;
+      const target = e.target;
+      if (target && target.nodeType === 1) {
+        // Scrolling inside the suggestion list itself is fine.
+        if (box.contains(target)) return;
+        // Scrolling a modal body moves the field independently of the page;
+        // close the list rather than leave it floating away from the input.
+        if (target.closest && target.closest('.modal-body')) {
+          hideTocPick();
+          return;
+        }
+      }
+      const rect = tocPickInput.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        hideTocPick();
+        return;
+      }
+      positionTocPickSuggest();
+    }, true);
+
+    window.addEventListener('resize', () => {
+      const box = document.getElementById('tocPickSuggest');
+      if (box && !box.hidden) positionTocPickSuggest();
+    });
+
+    
+
     /* ===================== Note modal ===================== */
+    function formatNoteDateDisplay(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+      if (!m) return 'Choose date';
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (Number.isNaN(d.getTime())) return 'Choose date';
+      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function syncNoteDateButton(value) {
+      const text = document.querySelector('#noteDateBtn .note-date-text');
+      if (text) text.textContent = formatNoteDateDisplay(value);
+    }
+
+    function openNoteDatePicker() {
+      const input = document.getElementById('noteDate');
+      if (!input) return;
+      try {
+        input.showPicker();
+      } catch (e) {
+        input.focus();
+      }
+    }
+
     function openNoteModal(bookId, noteId) {
       const b = getBook(bookId);
       const note = noteId ? (b.notes || []).find(n => n.id === noteId) : null;
@@ -6234,6 +7668,12 @@ details.more-details .more-fields {
           initialContent = note.content || '';
         }
       }
+      hideTocPick();
+      const pickableToc = normalizeTocEntries(b && b.toc);
+      const noteDateValue = (note && note.date) || todayISO();
+      const pickBtn = pickableToc.length
+        ? `<button type="button" class="ghost toc-pick-toggle" onmousedown="event.preventDefault()" onclick="toggleTocPicker(this,'noteChapter')" aria-label="Pick from table of contents" title="Pick from table of contents">▾</button>`
+        : '';
       const root = document.getElementById('modalRoot');
       root.innerHTML = `
   <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
@@ -6241,12 +7681,23 @@ details.more-details .more-fields {
       <h3>${note ? 'Edit note' : 'Add note'}</h3>
       <div class="modal-body">
       <div class="field">
-        <label>Chapter / title (optional)</label>
-        <input id="noteChapter" value="${escapeHtml(note ? note.chapter : '')}" placeholder="e.g. Chapter 3 / Preface / Final thoughts">
+        <label for="noteChapter">Chapter / title (optional)</label>
+        <div class="toc-pick-row">
+          <input id="noteChapter" data-toc-book="${escapeHtml(bookId)}" value="${escapeHtml(note ? note.chapter : '')}" placeholder="${pickableToc.length ? 'Pick from the TOC or type your own title' : 'e.g. Chapter 3 / Preface / Final thoughts'}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tocPickSuggest" aria-haspopup="listbox"
+            oninput="onTocPickInput(this)" onfocus="onTocPickInput(this)" onkeydown="onTocPickKeydown(event,this)" onblur="onTocPickBlur(this)">
+          ${pickBtn}
+        </div>
+        <div class="hint toc-pick-hint">${escapeHtml(tocPickHintText(b))}</div>
       </div>
-      <div class="field">
-        <label>Date</label>
-        <input id="noteDate" type="date" value="${note ? note.date : todayISO()}">
+      <div class="field note-date-field">
+        <label for="noteDateBtn">Date</label>
+        <span class="note-date-picker">
+          <button type="button" id="noteDateBtn" class="note-date-btn" onclick="openNoteDatePicker()" title="Choose a date">
+            <span class="ic" aria-hidden="true">📅</span>
+            <span class="note-date-text">${escapeHtml(formatNoteDateDisplay(noteDateValue))}</span>
+          </button>
+          <input id="noteDate" class="note-date-native" type="date" tabindex="-1" aria-hidden="true" value="${escapeHtml(noteDateValue)}" onchange="syncNoteDateButton(this.value)">
+        </span>
       </div>
       <div class="field">
         <label>Note content (Markdown supported)</label>
@@ -6277,6 +7728,11 @@ details.more-details .more-fields {
         if (n.dateRaw || n.date) md += '*Time: ' + (n.dateRaw || n.date) + '*\n\n';
       });
 
+      hideTocPick();
+      const pickableToc = normalizeTocEntries(b.toc);
+      const pickBtn = pickableToc.length
+        ? `<button type="button" class="ghost toc-pick-toggle" onmousedown="event.preventDefault()" onclick="toggleTocPicker(this,'groupChapter')" aria-label="Pick from table of contents" title="Pick from table of contents">▾</button>`
+        : '';
       const root = document.getElementById('modalRoot');
       root.innerHTML = `
   <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
@@ -6284,8 +7740,13 @@ details.more-details .more-fields {
       <h3>Edit note card</h3>
       <div class="modal-body">
         <div class="field">
-          <label>Chapter / title</label>
-          <input id="groupChapter" value="${escapeHtml(first.chapter || '')}">
+          <label for="groupChapter">Chapter / title</label>
+          <div class="toc-pick-row">
+            <input id="groupChapter" data-toc-book="${escapeHtml(bookId)}" value="${escapeHtml(first.chapter || '')}" placeholder="${pickableToc.length ? 'Pick from the TOC or type your own title' : 'e.g. Chapter 3 / Preface / Final thoughts'}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tocPickSuggest" aria-haspopup="listbox"
+              oninput="onTocPickInput(this)" onfocus="onTocPickInput(this)" onkeydown="onTocPickKeydown(event,this)" onblur="onTocPickBlur(this)">
+            ${pickBtn}
+          </div>
+          <div class="hint toc-pick-hint">${escapeHtml(tocPickHintText(b))}</div>
         </div>
         <div class="field">
           <label>Blocks (Markdown)</label>
@@ -6429,6 +7890,7 @@ details.more-details .more-fields {
 
     function closeModal() {
       hideAuthorSuggest();
+      hideTocPick();
       document.getElementById('modalRoot').innerHTML = '';
       syncModalOpenState();
     }
@@ -6995,6 +8457,23 @@ details.more-details .more-fields {
         </div>
       </details>
 
+      <details class="paste-details toc-details" id="tocDetails">
+        <summary>Table of contents (paste to parse)</summary>
+        <div class="paste-details-body">
+          <div class="field">
+            <label for="newTocText">Paste the book's table of contents — one entry per line</label>
+            <textarea id="newTocText" class="toc-textarea" rows="7" spellcheck="false" placeholder="Chapter 1: The Beginning .... 5&#10;Chapter 2: The Middle ..... 21" oninput="updateNewTocPreview()"></textarea>
+          </div>
+          <div class="toc-tools">
+            <button type="button" class="ghost" onclick="loadNewTocSample()">Load sample</button>
+            <button type="button" class="ghost" onclick="clearNewToc()">Clear</button>
+          </div>
+          <div id="tocStatus" class="fetch-status"></div>
+          <div id="newTocPreview" class="toc-preview"><div class="toc-empty">Parsed table-of-contents entries will appear here.</div></div>
+          <div class="hint">Dot leaders, tab/column layouts, Markdown or bullet outlines, numbered chapters and Chinese chapter styles are all recognised. Nothing is saved until you click “Save book”.</div>
+        </div>
+      </details>
+
       </div>
       <div class="modal-actions">
         <button class="ghost" onclick="closeModal()">Cancel</button>
@@ -7028,6 +8507,45 @@ details.more-details .more-fields {
         updateCoverPreview();
       };
       reader.readAsDataURL(file);
+    }
+
+    /* ===================== Add Book: table of contents ===================== */
+    function updateNewTocPreview() {
+      const ta = document.getElementById('newTocText');
+      const previewEl = document.getElementById('newTocPreview');
+      const statusEl = document.getElementById('tocStatus');
+      if (!ta || !previewEl) return null;
+      const raw = ta.value;
+      if (!raw.trim()) {
+        previewEl.innerHTML = renderTocPreviewHtml(null, TOC_EMPTY_PREVIEW_HINT);
+        setTocStatus(statusEl, '', '');
+        return null;
+      }
+      const result = TocParser.parseTocText(raw);
+      previewEl.innerHTML = renderTocPreviewHtml(result, TOC_EMPTY_PREVIEW_HINT);
+      if (!result.ok) {
+        setTocStatus(statusEl, result.error, 'err');
+      } else {
+        const hasWarnings = !!(result.warnings && result.warnings.length);
+        setTocStatus(statusEl, `Detected ${result.formatLabel} — ${tocSummaryText(result)}.`, hasWarnings ? '' : 'ok');
+      }
+      return result;
+    }
+
+    function loadNewTocSample() {
+      const ta = document.getElementById('newTocText');
+      if (!ta) return;
+      ta.value = TOC_SAMPLE_TEXT;
+      updateNewTocPreview();
+      ta.focus();
+    }
+
+    function clearNewToc() {
+      const ta = document.getElementById('newTocText');
+      if (!ta) return;
+      ta.value = '';
+      updateNewTocPreview();
+      ta.focus();
     }
 
     function parsePastedBookText() {
@@ -7167,6 +8685,27 @@ details.more-details .more-fields {
         return el ? el.value.trim() : '';
       };
 
+      // Table of contents is optional, but pasted text that cannot be parsed
+      // blocks saving so nothing is silently dropped.
+      const tocTextEl = document.getElementById('newTocText');
+      const tocRaw = tocTextEl ? tocTextEl.value : '';
+      let tocEntries = [];
+      if (tocRaw.trim()) {
+        const tocResult = TocParser.parseTocText(tocRaw);
+        if (!tocResult.ok) {
+          const tocStatusEl = document.getElementById('tocStatus');
+          setTocStatus(tocStatusEl, 'Fix the table of contents before saving: ' + tocResult.error, 'err');
+          const detailsEl = document.getElementById('tocDetails');
+          if (detailsEl) detailsEl.open = true;
+          if (tocTextEl) {
+            tocTextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            tocTextEl.focus();
+          }
+          return;
+        }
+        tocEntries = cloneTocEntries(tocResult.entries);
+      }
+
       const book = {
         id: uuid(),
         title,
@@ -7199,6 +8738,8 @@ details.more-details .more-fields {
         ratingsCount: val('newRatingsCount'),
         reviewsCount: val('newReviewsCount'),
         description: val('newDescription'),
+        toc: tocEntries,
+        tocSource: tocEntries.length ? tocRaw : '',
         notes: [],
         _noteOrder: [],
         createdAt: Date.now(),
@@ -7255,8 +8796,8 @@ details.more-details .more-fields {
       if (el.closest('#importDropZone')) return false;
       // Inline book fields use updateBookField/updateBookGenres on change.
       if (/updateBook(Field|Genres)\(/.test(el.getAttribute('onchange') || '')) return true;
-      // Review and note editors.
-      if (el.id === 'reviewTextArea' || el.id === 'noteChapter' || el.id === 'noteDate' || el.id === 'noteContent') return true;
+      // Review, TOC and note editors.
+      if (el.id === 'reviewTextArea' || el.id === 'editTocText' || el.id === 'noteChapter' || el.id === 'noteDate' || el.id === 'noteContent') return true;
       // Other editors live inside modals (e.g. the add-book form).
       if (el.closest('#modalRoot .modal-box')) return true;
       return false;
@@ -7829,6 +9370,8 @@ details.more-details .more-fields {
       b.genres = normalizeStringList(b.genres);
       b.notes = Array.isArray(b.notes) ? b.notes : [];
       b._noteOrder = Array.isArray(b._noteOrder) ? b._noteOrder : [];
+      b.toc = normalizeTocEntries(b.toc);
+      b.tocSource = typeof b.tocSource === 'string' ? b.tocSource : '';
       b.addedDate = normalizeDate(b.addedDate);
       b.startDate = normalizeDate(b.startDate);
       b.finishDate = normalizeDate(b.finishDate);
@@ -8077,6 +9620,8 @@ details.more-details .more-fields {
       b.genres = Array.isArray(item.genres) ? item.genres.slice() : [];
       b.notes = clonePlain(Array.isArray(item.notes) ? item.notes : []);
       b._noteOrder = Array.isArray(item._noteOrder) ? item._noteOrder.slice() : [];
+      b.toc = clonePlain(normalizeTocEntries(item.toc));
+      b.tocSource = typeof item.tocSource === 'string' ? item.tocSource : '';
       b.createdAt = Number(item.createdAt) || now;
       b.updatedAt = now;
       return b;
@@ -8103,6 +9648,11 @@ details.more-details .more-fields {
       if (ratingValue(item.rating) > 0) existing.rating = ratingValue(item.rating);
       if ((item.review || '').trim()) existing.review = item.review.trim();
       if (!existing.cover && item.cover) existing.cover = item.cover;
+      const itemToc = normalizeTocEntries(item.toc);
+      if (itemToc.length) {
+        existing.toc = clonePlain(itemToc);
+        existing.tocSource = typeof item.tocSource === 'string' ? item.tocSource : '';
+      }
       existing.notes = existing.notes || [];
       existing._noteOrder = existing._noteOrder || [];
       existing.updatedAt = Date.now();
