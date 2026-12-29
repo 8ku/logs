@@ -4830,7 +4830,7 @@ details.more-details .more-fields {
     let currentView = 'dashboard';
     let detailBookId = null;
     let navHistory = [];
-    let statsFilter = null;
+    let statsFilter = 'reading';
     let shelfSort = 'recent';
     let shelfYear = new Date().getFullYear();
     let shelfMonth = new Date().getMonth();
@@ -5416,11 +5416,12 @@ details.more-details .more-fields {
 
       filterPillsHtml = `
         <div class="filter-pills" role="group" aria-label="Filter books by status">
-          <button class="filter-pill ${!statsFilter ? 'active' : ''}" onclick="toggleStatsFilter(null)">All <span class="pill-count">${totalBooks}</span></button>
+         
           <button class="filter-pill ${statsFilter === 'reading' ? 'active' : ''}" onclick="toggleStatsFilter('reading')">Reading <span class="pill-count">${totalReading}</span></button>
           <button class="filter-pill ${statsFilter === 'want' ? 'active' : ''}" onclick="toggleStatsFilter('want')">Up Next <span class="pill-count">${totalWant}</span></button>
           <button class="filter-pill ${statsFilter === 'finished' ? 'active' : ''}" onclick="toggleStatsFilter('finished')">Finished <span class="pill-count">${totalFinished}</span></button>
           <button class="filter-pill ${statsFilter === 'dnf' ? 'active' : ''}" onclick="toggleStatsFilter('dnf')" title="Did Not Finish">DNF <span class="pill-count">${totalDnf}</span></button>
+          <button class="filter-pill ${!statsFilter ? 'active' : ''}" onclick="toggleStatsFilter(null)">All <span class="pill-count">${totalBooks}</span></button>
         </div>
       `;
 
@@ -5583,7 +5584,7 @@ details.more-details .more-fields {
     }
 
     function resetOverviewFilters() {
-      statsFilter = null;
+      statsFilter = 'reading';
       genreFilter = null;
       render();
     }
@@ -9703,7 +9704,7 @@ Index ............................... 251`;
       }
 
       saveData();
-      statsFilter = null;
+      statsFilter = 'reading';
       genreFilter = null;
       setView('dashboard');
       closeModal();

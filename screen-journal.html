@@ -2753,6 +2753,40 @@
       white-space: nowrap;
     }
 
+    .poster-next {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      padding: 24px 9px 8px;
+      font-family: var(--sys);
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: #fff;
+      background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, 0));
+      pointer-events: none;              /* clicks still open the detail view */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;             /* clamp long episode names */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .poster-next-air {
+      color: #F0D28E;          /* same gold as .continue-next .air */
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .poster-next-air.upcoming {
+      color: #9FE0B0;          /* optional: different colour for not-yet-aired episodes */
+    }
+
+    .poster-next-air.unknown {
+      color: rgba(255, 255, 255, .62);
+      font-weight: 400;
+      font-style: italic;
+    }
+
     .media-card-body {
       padding: 7px 8px 9px;
       display: flex;
@@ -9156,7 +9190,7 @@
     let searchResults = [];
     let searchActiveIndex = -1;
     let libraryType = 'all';      // 'all' | 'movie' | 'tv'
-    let libraryStatus = 'all';    // 'all' | 'want' | 'watching' | 'finished' | 'dropped'
+    let libraryStatus = 'watching';    // 'all' | 'want' | 'watching' | 'finished' | 'dropped'
     let librarySort = 'recent';
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
@@ -10283,7 +10317,7 @@
 
     function clearLibraryFilters() {
       libraryType = 'all';
-      libraryStatus = 'all';
+      libraryStatus = 'watching';
       genreFilter = null;
       overviewRenderLimit = GRID_PAGE_SIZE;
       renderKeepScroll();
@@ -10309,9 +10343,9 @@
       const counts = statusCounts(scope);
 
       const statusDefs = [
+        ['watching', 'Watching'],  
+        ['want', 'Next'],
         ['all', 'All'],
-        ['watching', 'Watching'],
-        ['want', 'Up next'],
         ['finished', libraryType === 'movie' ? 'Watched' : 'Finished'],
         ['dropped', 'Dropped']
       ].filter(([key]) => !(libraryType === 'movie' && key === 'watching'));
@@ -10445,7 +10479,7 @@
                 : ' · <span class="air">Air date unknown</span>')
               : '';
       const nextText = next
-        ? `Up next · S${next.season.seasonNumber}E${next.episode.episodeNumber}${next.episode.name ? ' · ' + escapeHtml(next.episode.name) : ''}${air}`
+        ? `Next · S${next.season.seasonNumber}E${next.episode.episodeNumber}${next.episode.name ? ' · ' + escapeHtml(next.episode.name) : ''}${air}`
         : 'All episodes logged';
       return `<div class="continue-card" role="button" tabindex="0" data-title-id="${escapeHtml(t.id)}" onclick="openDetail(${jsArg(t.id)}, 'episodes')"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail(${jsArg(t.id)}, 'episodes');}">
@@ -10501,7 +10535,7 @@
                 : ' · <span class="air">Air date unknown</span>')
               : '';
             const nextText = next
-              ? `Up next · S${next.season.seasonNumber}E${next.episode.episodeNumber}${next.episode.name ? ' · ' + escapeHtml(next.episode.name) : ''}${air}`
+              ? `Next · S${next.season.seasonNumber}E${next.episode.episodeNumber}${next.episode.name ? ' · ' + escapeHtml(next.episode.name) : ''}${air}`
               : 'All episodes logged';
             const open = `closeModal();openDetail(${jsArg(t.id)}, 'episodes')`;
             return `<div class="continue-list-row" role="button" tabindex="0" data-title-id="${escapeHtml(t.id)}" onclick="${open}"
@@ -10528,6 +10562,20 @@
       const watched = watchedEpisodes(t).length;
       const total = totalEpisodes(t);
       const rating = ratingValue(t.myRating);
+      const next = nextEpisode(t);
+      let nextText = '';
+      if (next) {
+        const ep = next.episode;
+        let airHtml = '';
+        if (isValidDate(ep.airDate)) {
+          const upcoming = ep.airDate > todayISO();
+          airHtml = ` · <span class="poster-next-air${upcoming ? ' upcoming' : ''}">${upcoming ? 'Airs' : 'Aired'} ${escapeHtml(formatShortDate(ep.airDate))}</span>`;
+        } else {
+          airHtml = ' · <span class="poster-next-air unknown">Air date unknown</span>';
+        }
+        nextText = `Next · S${next.season.seasonNumber}E${pad2(ep.episodeNumber)}`
+          + airHtml;
+      }
       let sub = '';
       if (t.mediaType === 'tv') {
         sub = total ? watched + '/' + total + ' episodes' : statusLabel(t);
@@ -10542,6 +10590,7 @@
           <span class="type-badge ${t.mediaType}">${t.mediaType === 'tv' ? 'TV' : 'MOVIE'}</span>
           ${rating ? `<span class="rating-badge" title="My rating: ${rating} of 5">★ ${escapeHtml(ratingText(t.myRating))}</span>` : ''}
         </div>
+        ${nextText ? `<div class="poster-next">${nextText}</div>` : ''}
       </div>
       <div class="media-card-body">
         <div class="media-card-title">${escapeHtml(t.title || '(untitled)')}</div>
