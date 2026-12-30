@@ -318,6 +318,55 @@ img, svg { display: block; }
   line-height: 1.45;
 }
 .top-btn.icon-only { width: 38px; padding: 0; }
+.top-btn .ic-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+
+/* "not exported yet" red dot on the data button (prominent on mobile) */
+.export-dot {
+  display: none;
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFA792 0%, #E4492D 46%, #B72A15 100%);
+  box-shadow: 0 0 0 2px var(--paper), 0 2px 7px rgba(196, 43, 22, .5);
+  pointer-events: none;
+  z-index: 2;
+  animation: exportDotBreath 2.4s var(--ease-soft) infinite;
+  will-change: transform;
+}
+.export-dot::before,
+.export-dot::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.export-dot::before {
+  inset: 0;
+  border: 1.5px solid rgba(228, 73, 45, .78);
+  animation: exportDotPing 2.4s cubic-bezier(.2, .65, .3, 1) infinite;
+}
+.export-dot::after {
+  inset: -4px;
+  background: radial-gradient(circle, rgba(233, 76, 48, .46) 0%, rgba(233, 76, 48, 0) 70%);
+  animation: exportDotGlow 2.4s ease-in-out infinite;
+}
+.app.has-unexported .export-dot { display: block; }
+@keyframes exportDotBreath {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.16); filter: brightness(1.14); }
+}
+@keyframes exportDotPing {
+  0% { transform: scale(.8); opacity: .9; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes exportDotGlow {
+  0%, 100% { opacity: .45; transform: scale(.9); }
+  50% { opacity: .95; transform: scale(1.25); }
+}
+
 .theme-btn .theme-moon { display: none; }
 html[data-theme="dark"] .theme-btn .theme-sun { display: none; }
 html[data-theme="dark"] .theme-btn .theme-moon { display: block; }

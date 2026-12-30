@@ -39,8 +39,11 @@
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-8"/></svg>
           <span class="top-btn-label">统计</span>
         </button>
-        <button type="button" class="top-btn" id="dataBtn" aria-label="导入导出与数据管理" title="导入与导出">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+        <button type="button" class="top-btn data-btn" id="dataBtn" aria-label="导入导出与数据管理" title="导入与导出">
+          <span class="ic-wrap">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+            <span class="export-dot" id="exportDot" aria-hidden="true"></span>
+          </span>
           <span class="top-btn-label">数据</span>
         </button>
         <button type="button" class="top-btn icon-only theme-btn" id="themeBtn" aria-label="切换夜间模式" title="切换日间 / 夜间">

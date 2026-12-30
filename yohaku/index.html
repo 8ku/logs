@@ -337,6 +337,55 @@ img, svg { display: block; }
   line-height: 1.45;
 }
 .top-btn.icon-only { width: 38px; padding: 0; }
+.top-btn .ic-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+
+/* "not exported yet" red dot on the data button (prominent on mobile) */
+.export-dot {
+  display: none;
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFA792 0%, #E4492D 46%, #B72A15 100%);
+  box-shadow: 0 0 0 2px var(--paper), 0 2px 7px rgba(196, 43, 22, .5);
+  pointer-events: none;
+  z-index: 2;
+  animation: exportDotBreath 2.4s var(--ease-soft) infinite;
+  will-change: transform;
+}
+.export-dot::before,
+.export-dot::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.export-dot::before {
+  inset: 0;
+  border: 1.5px solid rgba(228, 73, 45, .78);
+  animation: exportDotPing 2.4s cubic-bezier(.2, .65, .3, 1) infinite;
+}
+.export-dot::after {
+  inset: -4px;
+  background: radial-gradient(circle, rgba(233, 76, 48, .46) 0%, rgba(233, 76, 48, 0) 70%);
+  animation: exportDotGlow 2.4s ease-in-out infinite;
+}
+.app.has-unexported .export-dot { display: block; }
+@keyframes exportDotBreath {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.16); filter: brightness(1.14); }
+}
+@keyframes exportDotPing {
+  0% { transform: scale(.8); opacity: .9; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes exportDotGlow {
+  0%, 100% { opacity: .45; transform: scale(.9); }
+  50% { opacity: .95; transform: scale(1.25); }
+}
+
 .theme-btn .theme-moon { display: none; }
 html[data-theme="dark"] .theme-btn .theme-sun { display: none; }
 html[data-theme="dark"] .theme-btn .theme-moon { display: block; }
@@ -2551,6 +2600,48 @@ html[data-theme="dark"] .sc-mini-day.is-current:hover { background: #E8DFD0; col
 
 /* ---------- Data & backup ---------- */
 .data-card { width: min(100%, 520px); }
+.data-export-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  transition: background .2s ease, border-color .2s ease;
+}
+.data-export-status .status-dot {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.data-export-status .status-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.data-export-status b { font-size: 12.5px; font-weight: 600; letter-spacing: .03em; color: var(--ink); }
+.data-export-status small { font-size: 10.5px; line-height: 1.5; color: var(--ink-faint); letter-spacing: .02em; }
+.data-export-status.is-dirty { background: var(--danger-soft); border-color: rgba(179, 64, 46, .24); }
+.data-export-status.is-dirty b { color: var(--danger); }
+.data-export-status.is-dirty small { color: var(--ink-soft); }
+.data-export-status.is-dirty .status-dot {
+  background: radial-gradient(circle at 32% 28%, #FFA792 0%, #E4492D 46%, #B72A15 100%);
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 8px rgba(224, 62, 34, .55);
+  animation: exportDotBreath 2.4s var(--ease-soft) infinite;
+}
+.data-export-status.is-dirty .status-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(228, 73, 45, .75);
+  animation: exportDotPing 2.4s cubic-bezier(.2, .65, .3, 1) infinite;
+}
+.data-export-status.is-clean { background: var(--moss-soft); border-color: rgba(98, 122, 92, .24); }
+.data-export-status.is-clean .status-dot { background: var(--ok); }
+.data-export-status.is-clean b { color: var(--ok); }
 .data-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .data-tile {
   display: flex;
@@ -2706,6 +2797,28 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .top-btn { width: 40px; height: 40px; padding: 0; gap: 0; }
   .top-btn .ic { width: 19px; height: 19px; }
   .top-btn-label, .top-btn kbd { display: none; }
+
+  /* unexported-data red dot: larger, glowing, impossible to miss on a phone */
+  .export-dot {
+    top: -6px;
+    right: -7px;
+    width: 12px;
+    height: 12px;
+    box-shadow: 0 0 0 2.5px var(--paper), 0 0 12px rgba(224, 62, 34, .68), 0 2px 6px rgba(150, 25, 10, .45);
+  }
+  .export-dot::before { border-width: 2px; }
+  .export-dot::after { inset: -5px; }
+  .app.has-unexported .data-btn {
+    color: #C63A22;
+    background: rgba(214, 64, 40, .12);
+    box-shadow: inset 0 0 0 1px rgba(214, 64, 40, .22);
+  }
+  html[data-theme="dark"] .app.has-unexported .data-btn {
+    color: #FF9782;
+    background: rgba(235, 92, 64, .18);
+    box-shadow: inset 0 0 0 1px rgba(255, 138, 115, .28);
+  }
+  .app.has-unexported .data-btn:hover { background: rgba(214, 64, 40, .18); }
 
   .stage {
     gap: 8px;
@@ -3119,8 +3232,11 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-8"/></svg>
           <span class="top-btn-label">统计</span>
         </button>
-        <button type="button" class="top-btn" id="dataBtn" aria-label="导入导出与数据管理" title="导入与导出">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+        <button type="button" class="top-btn data-btn" id="dataBtn" aria-label="导入导出与数据管理" title="导入与导出">
+          <span class="ic-wrap">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+            <span class="export-dot" id="exportDot" aria-hidden="true"></span>
+          </span>
           <span class="top-btn-label">数据</span>
         </button>
         <button type="button" class="top-btn icon-only theme-btn" id="themeBtn" aria-label="切换夜间模式" title="切换日间 / 夜间">
@@ -3494,7 +3610,8 @@ const state = {
   searchIndex: 0,
   stats: { tab: 'week', offset: 0, view: 'calendar' },
   animateNext: false,
-  storageOk: true
+  storageOk: true,
+  exportedFp: ''
 };
 
 function sortedEntries() { return state.entries.slice().sort((a, b) => a.date.localeCompare(b.date)); }
@@ -3521,6 +3638,7 @@ function persistNow() {
     storageWarned = true;
     showToast('浏览器未能写入本地存储，请及时导出备份');
   }
+  refreshExportState();
   return ok;
 }
 
@@ -3537,6 +3655,7 @@ function setSaveIndicator(mode) {
 
 function scheduleSave() {
   setSaveIndicator('saving');
+  refreshExportState();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     saveTimer = null;
@@ -5944,6 +6063,76 @@ function openStats() {
    Backup · import / export (iPhone-friendly) and data management
    ============================================================ */
 let dataImportHandler = null;
+const EXPORTED_FP_KEY = 'yohaku.exported.fp.v1';
+const EXPORTED_AT_KEY = 'yohaku.exported.at.v1';
+
+/* ---------- unexported-change tracking ----------
+   A compact fingerprint of what a backup actually contains (date / weather /
+   title / content). Anything that differs from the last successful export —
+   or was never exported at all — counts as "not backed up yet". */
+function entriesFingerprint() {
+  const list = sortedEntries();
+  let total = 0;
+  let h = 0x811c9dc5;
+  for (const e of list) {
+    const s = e.date + '\u0001' + e.weather + '\u0001' + (e.title || '') + '\u0001' + (e.content || '');
+    total += s.length;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+  }
+  return list.length.toString(36) + '-' + total.toString(36) + '-' + (h >>> 0).toString(36);
+}
+
+function isDataDirty() {
+  if (!state.entries.length) return false;
+  return entriesFingerprint() !== (state.exportedFp || '');
+}
+
+function markDataExported() {
+  state.exportedFp = entriesFingerprint();
+  lsSet(EXPORTED_FP_KEY, state.exportedFp);
+  lsSet(EXPORTED_AT_KEY, new Date().toISOString());
+  refreshExportState();
+}
+
+function formatExportedAt(iso) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+function renderDataExportStatus() {
+  const el = $('#dataExportStatus');
+  if (!el) return;
+  const dirty = isDataDirty();
+  const exportedAt = lsGet(EXPORTED_AT_KEY);
+  if (dirty) {
+    el.className = 'data-export-status is-dirty';
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text"><b>有尚未导出的数据</b><small>关闭页面或清理浏览器前，请先导出备份。</small></span>`;
+  } else if (!state.entries.length) {
+    el.className = 'data-export-status is-neutral';
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text"><b>目前还没有日记</b><small>写下内容后，这里会提醒你是否已导出备份。</small></span>`;
+  } else {
+    const when = formatExportedAt(exportedAt);
+    el.className = 'data-export-status is-clean';
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text"><b>所有日记都已导出备份</b><small>${when ? escapeHtml(when) + ' 导出' : '备份与当前内容一致'}</small></span>`;
+  }
+}
+
+function refreshExportState() {
+  const dirty = isDataDirty();
+  const app = $('#app');
+  if (app) app.classList.toggle('has-unexported', dirty);
+  const btn = $('#dataBtn');
+  if (btn) {
+    btn.classList.toggle('has-export-dot', dirty);
+    btn.setAttribute('aria-label', dirty ? '导入导出与数据管理（有尚未导出的数据）' : '导入导出与数据管理');
+    btn.setAttribute('title', dirty ? '有尚未导出的数据 · 点击导出备份' : '导入与导出');
+  }
+  renderDataExportStatus();
+}
 
 function isIOS() {
   return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -5996,6 +6185,7 @@ async function exportDiary() {
     if (canShareFile) {
       try {
         await share({ files: [file], title: '余白日记备份' });
+        markDataExported();
         showToast('备份已导出');
         return;
       } catch (err) {
@@ -6003,6 +6193,7 @@ async function exportDiary() {
       }
     }
     triggerDownload(blob, filename);
+    markDataExported();
     showToast('备份文件已生成，请在「下载」中保存');
     return;
   }
@@ -6017,6 +6208,7 @@ async function exportDiary() {
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
+      markDataExported();
       showToast('备份已保存');
       return;
     } catch (err) {
@@ -6028,6 +6220,7 @@ async function exportDiary() {
   if (canShareFile && /Android|Mobile/i.test(navigator.userAgent)) {
     try {
       await share({ files: [file], title: '余白日记备份' });
+      markDataExported();
       showToast('备份已导出');
       return;
     } catch (err) {
@@ -6036,6 +6229,7 @@ async function exportDiary() {
   }
 
   triggerDownload(blob, filename);
+  markDataExported();
   showToast('备份已下载');
 }
 
@@ -6072,6 +6266,7 @@ function openDataModal() {
         <button type="button" class="modal-close" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
       </div>
       <p class="modal-lead">日记只保存在这台设备的浏览器里，不会上传到任何地方。换设备、换浏览器或清理站点数据前，记得先导出一份备份。</p>
+      <div class="data-export-status" id="dataExportStatus" aria-live="polite"></div>
       <div class="data-actions">
         <button type="button" class="data-tile primary" id="exportBtn">
           <span class="dt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></span>
@@ -6097,6 +6292,7 @@ function openDataModal() {
       const dropEl = root.querySelector('#importDrop');
       const fileInput = $('#importFile');
       let pending = null;
+      renderDataExportStatus();
 
       function resetDrop() {
         dropEl.innerHTML = '<span>也可以把备份文件拖到这里</span>';
@@ -6176,6 +6372,9 @@ function openDataModal() {
         if (fileInput) fileInput.value = '';
         closeModal(false);
         renderAll({ enter: true });
+        // A full replace makes the diary identical to the backup file it came from.
+        // A merge may still contain local edits that were never exported, so it stays flagged.
+        if (mode === 'replace') markDataExported();
         const diff = state.entries.length - before;
         if (mode === 'replace') showToast(`已替换为备份中的 ${imported.length} 篇日记`);
         else showToast(`已导入 ${imported.length} 篇日记${diff > 0 ? '，共 ' + state.entries.length + ' 篇' : ''}`);
@@ -6506,7 +6705,17 @@ function bindGlobalEvents() {
 
   // release any pending snapshot work when the tab goes away
   window.addEventListener('pagehide', () => { flushSave(); });
-  window.addEventListener('beforeunload', () => { flushSave(); });
+  // Closing / reloading the tab: ask the browser to show its "leave site?" dialog
+  // whenever the diary holds changes that were never exported as a backup.
+  window.addEventListener('beforeunload', (e) => {
+    flushSave();
+    refreshExportState();
+    if (isDataDirty()) {
+      e.preventDefault();
+      e.returnValue = '';
+      return '';
+    }
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushSave();
   });
@@ -6574,6 +6783,7 @@ function boot() {
   state.highlightColor = savedHl || '#F3D27A';
   document.documentElement.style.setProperty('--highlight', state.highlightColor);
 
+  state.exportedFp = lsGet(EXPORTED_FP_KEY) || '';
   const stored = loadStoredEntries();
   if (stored === null) {
     state.entries = buildSeedEntries();
@@ -6599,6 +6809,7 @@ function boot() {
   if (kbd) kbd.textContent = isMacPlatform() ? '⌘K' : 'Ctrl K';
 
   renderAll();
+  refreshExportState();
 
   // late safety: if this is opened inside an iframe or with zero height, resync
   setTimeout(syncViewportHeight, 60);

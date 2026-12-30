@@ -2,6 +2,76 @@
    Backup · import / export (iPhone-friendly) and data management
    ============================================================ */
 let dataImportHandler = null;
+const EXPORTED_FP_KEY = 'yohaku.exported.fp.v1';
+const EXPORTED_AT_KEY = 'yohaku.exported.at.v1';
+
+/* ---------- unexported-change tracking ----------
+   A compact fingerprint of what a backup actually contains (date / weather /
+   title / content). Anything that differs from the last successful export —
+   or was never exported at all — counts as "not backed up yet". */
+function entriesFingerprint() {
+  const list = sortedEntries();
+  let total = 0;
+  let h = 0x811c9dc5;
+  for (const e of list) {
+    const s = e.date + '\u0001' + e.weather + '\u0001' + (e.title || '') + '\u0001' + (e.content || '');
+    total += s.length;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+  }
+  return list.length.toString(36) + '-' + total.toString(36) + '-' + (h >>> 0).toString(36);
+}
+
+function isDataDirty() {
+  if (!state.entries.length) return false;
+  return entriesFingerprint() !== (state.exportedFp || '');
+}
+
+function markDataExported() {
+  state.exportedFp = entriesFingerprint();
+  lsSet(EXPORTED_FP_KEY, state.exportedFp);
+  lsSet(EXPORTED_AT_KEY, new Date().toISOString());
+  refreshExportState();
+}
+
+function formatExportedAt(iso) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+function renderDataExportStatus() {
+  const el = $('#dataExportStatus');
+  if (!el) return;
+  const dirty = isDataDirty();
+  const exportedAt = lsGet(EXPORTED_AT_KEY);
+  if (dirty) {
+    el.className = 'data-export-status is-dirty';
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text"><b>有尚未导出的数据</b><small>关闭页面或清理浏览器前，请先导出备份。</small></span>`;
+  } else if (!state.entries.length) {
+    el.className = 'data-export-status is-neutral';
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text"><b>目前还没有日记</b><small>写下内容后，这里会提醒你是否已导出备份。</small></span>`;
+  } else {
+    const when = formatExportedAt(exportedAt);
+    el.className = 'data-export-status is-clean';
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text"><b>所有日记都已导出备份</b><small>${when ? escapeHtml(when) + ' 导出' : '备份与当前内容一致'}</small></span>`;
+  }
+}
+
+function refreshExportState() {
+  const dirty = isDataDirty();
+  const app = $('#app');
+  if (app) app.classList.toggle('has-unexported', dirty);
+  const btn = $('#dataBtn');
+  if (btn) {
+    btn.classList.toggle('has-export-dot', dirty);
+    btn.setAttribute('aria-label', dirty ? '导入导出与数据管理（有尚未导出的数据）' : '导入导出与数据管理');
+    btn.setAttribute('title', dirty ? '有尚未导出的数据 · 点击导出备份' : '导入与导出');
+  }
+  renderDataExportStatus();
+}
 
 function isIOS() {
   return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -54,6 +124,7 @@ async function exportDiary() {
     if (canShareFile) {
       try {
         await share({ files: [file], title: '余白日记备份' });
+        markDataExported();
         showToast('备份已导出');
         return;
       } catch (err) {
@@ -61,6 +132,7 @@ async function exportDiary() {
       }
     }
     triggerDownload(blob, filename);
+    markDataExported();
     showToast('备份文件已生成，请在「下载」中保存');
     return;
   }
@@ -75,6 +147,7 @@ async function exportDiary() {
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
+      markDataExported();
       showToast('备份已保存');
       return;
     } catch (err) {
@@ -86,6 +159,7 @@ async function exportDiary() {
   if (canShareFile && /Android|Mobile/i.test(navigator.userAgent)) {
     try {
       await share({ files: [file], title: '余白日记备份' });
+      markDataExported();
       showToast('备份已导出');
       return;
     } catch (err) {
@@ -94,6 +168,7 @@ async function exportDiary() {
   }
 
   triggerDownload(blob, filename);
+  markDataExported();
   showToast('备份已下载');
 }
 
@@ -130,6 +205,7 @@ function openDataModal() {
         <button type="button" class="modal-close" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
       </div>
       <p class="modal-lead">日记只保存在这台设备的浏览器里，不会上传到任何地方。换设备、换浏览器或清理站点数据前，记得先导出一份备份。</p>
+      <div class="data-export-status" id="dataExportStatus" aria-live="polite"></div>
       <div class="data-actions">
         <button type="button" class="data-tile primary" id="exportBtn">
           <span class="dt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></span>
@@ -155,6 +231,7 @@ function openDataModal() {
       const dropEl = root.querySelector('#importDrop');
       const fileInput = $('#importFile');
       let pending = null;
+      renderDataExportStatus();
 
       function resetDrop() {
         dropEl.innerHTML = '<span>也可以把备份文件拖到这里</span>';
@@ -234,6 +311,9 @@ function openDataModal() {
         if (fileInput) fileInput.value = '';
         closeModal(false);
         renderAll({ enter: true });
+        // A full replace makes the diary identical to the backup file it came from.
+        // A merge may still contain local edits that were never exported, so it stays flagged.
+        if (mode === 'replace') markDataExported();
         const diff = state.entries.length - before;
         if (mode === 'replace') showToast(`已替换为备份中的 ${imported.length} 篇日记`);
         else showToast(`已导入 ${imported.length} 篇日记${diff > 0 ? '，共 ' + state.entries.length + ' 篇' : ''}`);

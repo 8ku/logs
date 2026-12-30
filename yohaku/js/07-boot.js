@@ -230,7 +230,17 @@ function bindGlobalEvents() {
 
   // release any pending snapshot work when the tab goes away
   window.addEventListener('pagehide', () => { flushSave(); });
-  window.addEventListener('beforeunload', () => { flushSave(); });
+  // Closing / reloading the tab: ask the browser to show its "leave site?" dialog
+  // whenever the diary holds changes that were never exported as a backup.
+  window.addEventListener('beforeunload', (e) => {
+    flushSave();
+    refreshExportState();
+    if (isDataDirty()) {
+      e.preventDefault();
+      e.returnValue = '';
+      return '';
+    }
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushSave();
   });
@@ -298,6 +308,7 @@ function boot() {
   state.highlightColor = savedHl || '#F3D27A';
   document.documentElement.style.setProperty('--highlight', state.highlightColor);
 
+  state.exportedFp = lsGet(EXPORTED_FP_KEY) || '';
   const stored = loadStoredEntries();
   if (stored === null) {
     state.entries = buildSeedEntries();
@@ -323,6 +334,7 @@ function boot() {
   if (kbd) kbd.textContent = isMacPlatform() ? '⌘K' : 'Ctrl K';
 
   renderAll();
+  refreshExportState();
 
   // late safety: if this is opened inside an iframe or with zero height, resync
   setTimeout(syncViewportHeight, 60);

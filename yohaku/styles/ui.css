@@ -1143,6 +1143,48 @@ html[data-theme="dark"] .sc-mini-day.is-current:hover { background: #E8DFD0; col
 
 /* ---------- Data & backup ---------- */
 .data-card { width: min(100%, 520px); }
+.data-export-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  transition: background .2s ease, border-color .2s ease;
+}
+.data-export-status .status-dot {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.data-export-status .status-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.data-export-status b { font-size: 12.5px; font-weight: 600; letter-spacing: .03em; color: var(--ink); }
+.data-export-status small { font-size: 10.5px; line-height: 1.5; color: var(--ink-faint); letter-spacing: .02em; }
+.data-export-status.is-dirty { background: var(--danger-soft); border-color: rgba(179, 64, 46, .24); }
+.data-export-status.is-dirty b { color: var(--danger); }
+.data-export-status.is-dirty small { color: var(--ink-soft); }
+.data-export-status.is-dirty .status-dot {
+  background: radial-gradient(circle at 32% 28%, #FFA792 0%, #E4492D 46%, #B72A15 100%);
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 8px rgba(224, 62, 34, .55);
+  animation: exportDotBreath 2.4s var(--ease-soft) infinite;
+}
+.data-export-status.is-dirty .status-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(228, 73, 45, .75);
+  animation: exportDotPing 2.4s cubic-bezier(.2, .65, .3, 1) infinite;
+}
+.data-export-status.is-clean { background: var(--moss-soft); border-color: rgba(98, 122, 92, .24); }
+.data-export-status.is-clean .status-dot { background: var(--ok); }
+.data-export-status.is-clean b { color: var(--ok); }
 .data-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .data-tile {
   display: flex;

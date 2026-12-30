@@ -333,7 +333,8 @@ const state = {
   searchIndex: 0,
   stats: { tab: 'week', offset: 0, view: 'calendar' },
   animateNext: false,
-  storageOk: true
+  storageOk: true,
+  exportedFp: ''
 };
 
 function sortedEntries() { return state.entries.slice().sort((a, b) => a.date.localeCompare(b.date)); }
@@ -360,6 +361,7 @@ function persistNow() {
     storageWarned = true;
     showToast('浏览器未能写入本地存储，请及时导出备份');
   }
+  refreshExportState();
   return ok;
 }
 
@@ -376,6 +378,7 @@ function setSaveIndicator(mode) {
 
 function scheduleSave() {
   setSaveIndicator('saving');
+  refreshExportState();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     saveTimer = null;
