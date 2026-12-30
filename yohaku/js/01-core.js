@@ -331,7 +331,7 @@ const state = {
   theme: 'light',
   highlightColor: '#F3D27A',
   searchIndex: 0,
-  stats: { tab: 'week', offset: 0 },
+  stats: { tab: 'week', offset: 0, view: 'calendar' },
   animateNext: false,
   storageOk: true
 };

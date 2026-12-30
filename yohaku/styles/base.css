@@ -487,7 +487,7 @@ html[data-theme="dark"] .book::before { box-shadow: inset 14px 0 20px -14px var(
 .page-arrow:disabled { opacity: 0; pointer-events: none; }
 .book-area.is-editing .page-arrow { opacity: 0; pointer-events: none; }
 
-/* fallback page transition (no canvas snapshot support) */
+/* fallback page transition (no snapshot support) */
 @keyframes fallbackOutNext { from { opacity: 1; transform: translateX(0) rotateY(0); } to { opacity: 0; transform: translateX(-7%) rotateY(-5deg); } }
 @keyframes fallbackInNext { from { opacity: 0; transform: translateX(7%) rotateY(5deg); } to { opacity: 1; transform: translateX(0) rotateY(0); } }
 @keyframes fallbackOutPrev { from { opacity: 1; transform: translateX(0) rotateY(0); } to { opacity: 0; transform: translateX(7%) rotateY(5deg); } }

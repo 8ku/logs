@@ -506,7 +506,7 @@ html[data-theme="dark"] .book::before { box-shadow: inset 14px 0 20px -14px var(
 .page-arrow:disabled { opacity: 0; pointer-events: none; }
 .book-area.is-editing .page-arrow { opacity: 0; pointer-events: none; }
 
-/* fallback page transition (no canvas snapshot support) */
+/* fallback page transition (no snapshot support) */
 @keyframes fallbackOutNext { from { opacity: 1; transform: translateX(0) rotateY(0); } to { opacity: 0; transform: translateX(-7%) rotateY(-5deg); } }
 @keyframes fallbackInNext { from { opacity: 0; transform: translateX(7%) rotateY(5deg); } to { opacity: 1; transform: translateX(0) rotateY(0); } }
 @keyframes fallbackOutPrev { from { opacity: 1; transform: translateX(0) rotateY(0); } to { opacity: 0; transform: translateX(7%) rotateY(5deg); } }
@@ -2000,9 +2000,34 @@ html[data-theme="dark"] .cal-day.is-selected { background: #E8DFD0; color: #211E
   animation: modalIn .32s var(--ease) both;
   scrollbar-width: thin;
 }
-.stats-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.stats-head { position: relative; z-index: 8; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; background: var(--modal-bg); }
 .stats-head h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: .06em; margin: 0; color: var(--ink-strong); }
-.stats-toprow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+#statsBody { display: flow-root; }
+/* range tabs + period nav stay pinned while the sheet scrolls */
+.stats-toprow {
+  position: sticky;
+  /* negative top offsets the sheet's top padding so the bar pins flush to the sheet edge */
+  top: -28px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: calc(-14px - var(--safe-top)) -32px 14px;
+  padding: calc(14px + var(--safe-top)) 32px 8px;
+  background: var(--modal-bg);
+}
+.stats-toprow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+  background: linear-gradient(to bottom, var(--modal-bg), transparent);
+  pointer-events: none;
+}
 
 .segmented {
   display: inline-flex;
@@ -2100,7 +2125,7 @@ html[data-theme="dark"] .segmented button.is-active { background: #E8DFD0; color
   border-radius: 18px;
   border: 1px solid var(--rule);
   background: var(--paper);
-  padding: 22px 20px 14px;
+  padding: 15px 18px 14px;
   margin-bottom: 14px;
   overflow: hidden;
 }
@@ -2202,6 +2227,291 @@ html[data-theme="dark"] .bar-fill.is-zero { background: var(--rule); }
 .stats-chart.weekly { gap: 12px; padding-left: 12px; padding-right: 12px; }
 .stats-chart.weekly .bar-fill { width: min(100%, 34px); }
 .stats-chart.monthly .bar-fill { width: min(100%, 38px); }
+
+/* stats · card head + chart / calendar switch */
+.stats-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+.stats-card-title {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .16em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.stats-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  flex: none;
+}
+html[data-theme="dark"] .stats-view-toggle { background: rgba(255, 255, 255, .04); }
+.stats-view-toggle button {
+  height: 27px;
+  padding: 0 11px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.stats-view-toggle button svg {
+  width: 13px; height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stats-view-toggle button:hover { color: var(--ink); }
+.stats-view-toggle button.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 3px 8px -4px rgba(30, 22, 14, .4);
+}
+html[data-theme="dark"] .stats-view-toggle button.is-active { background: #E8DFD0; color: #211E1A; }
+
+/* stats · calendar views */
+.stats-cal { position: relative; }
+.sc-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-bottom: 2px;
+}
+.sc-weekdays span {
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  color: var(--ink-faint);
+  padding: 5px 0;
+}
+.sc-weekdays span.is-weekend { color: var(--accent); opacity: .8; }
+
+.stats-cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 0 2px;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  color: var(--ink-faint);
+}
+.stats-cal-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stats-cal-legend i { flex: none; }
+.sc-legend-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.sc-legend-ring { width: 9px; height: 9px; border-radius: 3px; border: 1px solid var(--accent); }
+.sc-legend-sq { width: 8px; height: 8px; border-radius: 2px; background: var(--ink); }
+.sc-legend-count { margin-left: auto; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* weekly */
+.stats-cal.is-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 4px;
+}
+.sc-week-cell {
+  position: relative;
+  min-width: 0;
+  height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.sc-week-cell:hover { background: var(--hover); }
+.sc-week-cell:active { transform: scale(.97); }
+.sc-week-cell .sc-dow {
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: .12em;
+  padding-left: .12em;
+  color: var(--ink-faint);
+}
+.sc-week-cell .sc-dow.is-weekend { color: var(--accent); opacity: .85; }
+.sc-week-cell .sc-num {
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.sc-week-cell .sc-foot { height: 22px; display: grid; place-items: center; }
+.sc-week-cell .sc-wx .w-icon { width: 22px; height: 22px; color: var(--ink-soft); }
+.sc-week-cell .sc-empty-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--rule-strong); opacity: .55; }
+.sc-week-cell.has-entry { background: var(--accent-wash); border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+.sc-week-cell.has-entry .sc-num { color: var(--ink-strong); font-weight: 600; }
+.sc-week-cell.has-entry .sc-wx .w-icon { color: var(--accent-deep); }
+.sc-week-cell.is-future { opacity: .45; }
+.sc-week-cell.is-today {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.sc-week-cell.is-today .sc-dow { color: var(--accent-deep); opacity: 1; }
+.sc-week-cell.is-today .sc-num { color: var(--accent-deep); font-weight: 700; }
+.sc-week-cell.is-current,
+.sc-week-cell.is-current:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 10px 22px -14px rgba(30, 22, 14, .55);
+}
+html[data-theme="dark"] .sc-week-cell.is-current,
+html[data-theme="dark"] .sc-week-cell.is-current:hover { background: #E8DFD0; border-color: #E8DFD0; color: #211E1A; }
+.sc-week-cell.is-current .sc-dow,
+.sc-week-cell.is-current .sc-num,
+.sc-week-cell.is-current.has-entry .sc-num,
+.sc-week-cell.is-current.is-today .sc-num { color: inherit; }
+.sc-week-cell.is-current .sc-dow { opacity: .68; }
+.sc-week-cell.is-current .sc-wx .w-icon,
+.sc-week-cell.is-current.has-entry .sc-wx .w-icon { color: inherit; opacity: .82; }
+.sc-week-cell.is-current .sc-empty-dot { background: currentColor; opacity: .35; }
+
+/* monthly */
+.sc-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px 0;
+}
+.sc-month-cell {
+  position: relative;
+  height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 11px;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background .15s ease, color .15s ease;
+}
+.sc-month-cell:hover { background: var(--hover); }
+.sc-month-cell .sc-mnum { line-height: 1; }
+.sc-month-cell .sc-mdot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.sc-month-cell.has-entry .sc-mnum { color: var(--ink-strong); font-weight: 600; }
+.sc-month-cell.is-out { opacity: .34; }
+.sc-month-cell.is-future { opacity: .42; }
+.sc-month-cell.is-today { color: var(--accent-deep); font-weight: 700; }
+.sc-month-cell.is-today::before {
+  content: "";
+  position: absolute;
+  inset: 3px 5px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  opacity: .55;
+  pointer-events: none;
+}
+.sc-month-cell.is-current,
+.sc-month-cell.is-current:hover { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .sc-month-cell.is-current,
+html[data-theme="dark"] .sc-month-cell.is-current:hover { background: #E8DFD0; color: #211E1A; }
+.sc-month-cell.is-current .sc-mnum { color: inherit; font-weight: 600; }
+.sc-month-cell.is-current .sc-mdot { background: currentColor; opacity: .75; }
+.sc-month-cell.is-current::before { border-color: transparent; }
+
+/* yearly */
+.stats-cal.is-year {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.sc-mini {
+  min-width: 0;
+  padding: 10px 10px 9px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper-2) 42%, transparent);
+}
+html[data-theme="dark"] .sc-mini { background: rgba(255, 255, 255, .025); }
+.sc-mini-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+  padding: 0 1px;
+}
+.sc-mini-name {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sc-mini-count {
+  font-size: 10px;
+  letter-spacing: .03em;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sc-mini-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-bottom: 2px;
+}
+.sc-mini-week span {
+  text-align: center;
+  font-size: 8px;
+  line-height: 14px;
+  color: var(--ink-faint);
+  opacity: .8;
+}
+.sc-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px 1px;
+}
+.sc-mini-blank { height: 17px; }
+.sc-mini-day {
+  height: 17px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-family: var(--serif);
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  transition: background .14s ease, color .14s ease;
+}
+.sc-mini-day:hover { background: var(--hover); color: var(--ink); }
+.sc-mini-day.is-future { opacity: .36; }
+.sc-mini-day.has-entry { background: var(--accent); color: var(--paper); font-weight: 600; }
+.sc-mini-day.has-entry:hover { background: var(--accent); color: var(--paper); }
+.sc-mini-day.is-today { box-shadow: 0 0 0 1.4px var(--accent); }
+.sc-mini-day.is-today:not(.has-entry):not(.is-current) { color: var(--accent-deep); font-weight: 700; }
+.sc-mini-day.is-current,
+.sc-mini-day.is-current:hover { background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: none; }
+html[data-theme="dark"] .sc-mini-day.is-current,
+html[data-theme="dark"] .sc-mini-day.is-current:hover { background: #E8DFD0; color: #211E1A; }
+.sc-mini-day.is-current.is-today { box-shadow: 0 0 0 1.3px var(--accent); }
 
 .stats-mini {
   display: grid;
@@ -2645,7 +2955,13 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   }
   .stats-head { margin-bottom: 14px; }
   .stats-head h2 { font-size: 23px; }
-  .stats-toprow { gap: 10px; margin-bottom: 18px; }
+  .stats-toprow {
+    top: calc(-18px - var(--safe-top));
+    gap: 10px;
+    margin: calc(-14px - var(--safe-top)) -18px 10px;
+    padding: calc(14px + var(--safe-top)) 18px 8px;
+  }
+  .stats-toprow::after { height: 10px; }
   .segmented { width: 100%; }
   .segmented button { flex: 1; min-width: 0; height: 38px; padding: 0; letter-spacing: .2em; padding-left: .2em; }
   .period-nav { width: 100%; justify-content: space-between; }
@@ -2655,7 +2971,10 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .stats-number { font-size: 64px; }
   .stats-context { font-size: 16px; }
   .stats-sub { text-align: left; margin: 0; flex-basis: 100%; }
-  .stats-chart-card { padding: 18px 10px 10px; border-radius: 16px; margin-bottom: 11px; }
+  .stats-chart-card { padding: 12px 10px 10px; border-radius: 16px; margin-bottom: 11px; }
+  .stats-card-head { margin-bottom: 8px; }
+  .stats-card-title { font-size: 12px; letter-spacing: .12em; }
+  .stats-view-toggle button { height: 26px; padding: 0 9px 0 7px; font-size: 10.5px; }
   .stats-chart { height: 164px; gap: 6px; padding-left: 0; padding-right: 0; }
   .chart-gridlines { top: 16px; bottom: 44px; left: 0; right: 0; }
   .bar-track { width: 100%; }
@@ -2672,6 +2991,22 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .stats-chart.yearly .bar-value { font-size: 9px; top: -18px; }
   .stats-chart.yearly .bar-label { font-size: 8px; letter-spacing: 0; }
   .bar-col.show-value-year .bar-value { display: none; }
+  /* stats calendar views */
+  .stats-cal.is-week { gap: 4px; padding-top: 2px; }
+  .sc-week-cell { height: 96px; gap: 4px; border-radius: 12px; }
+  .sc-week-cell .sc-dow { font-size: 9.5px; letter-spacing: .06em; padding-left: .06em; }
+  .sc-week-cell .sc-num { font-size: 25px; }
+  .sc-week-cell .sc-foot { height: 19px; }
+  .sc-week-cell .sc-wx .w-icon { width: 19px; height: 19px; }
+  .sc-weekdays span { font-size: 10px; }
+  .stats-cal.is-month .sc-weekdays { margin-bottom: 0; }
+  .sc-month-cell { height: 40px; font-size: 14px; }
+  .sc-month-cell.is-today::before { inset: 3px 4px; }
+  .stats-cal.is-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sc-mini { padding: 9px 8px 8px; border-radius: 12px; }
+  .sc-mini-blank, .sc-mini-day { height: 18px; }
+  .sc-mini-day { font-size: 10px; }
+  .stats-cal-legend { gap: 10px; margin-top: 10px; font-size: 10px; }
   .stats-mini { gap: 7px; }
   .mini-card { padding: 11px 10px 10px; border-radius: 13px; }
   .mini-label { font-size: 9.5px; letter-spacing: .05em; }
@@ -2687,6 +3022,13 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .data-tile b { font-size: 14px; }
   .data-tile small { font-size: 10px; }
   .drop-zone { margin-bottom: 10px; }
+}
+
+/* narrow phones: yearly mini-calendars in two columns */
+@media (max-width: 440px) {
+  .stats-cal.is-year { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-mini-blank, .sc-mini-day { height: 20px; }
+  .sc-mini-day { font-size: 10.5px; }
 }
 
 /* very small phones */
@@ -3142,7 +3484,7 @@ const state = {
   theme: 'light',
   highlightColor: '#F3D27A',
   searchIndex: 0,
-  stats: { tab: 'week', offset: 0 },
+  stats: { tab: 'week', offset: 0, view: 'calendar' },
   animateNext: false,
   storageOk: true
 };
@@ -3376,13 +3718,17 @@ function buildSeedEntries() {
 /* ============================================================
    Page curl · iBooks-style 2D canvas page turn
    ------------------------------------------------------------
-   Pages are snapshotted through SVG <foreignObject>, then a
-   rolled sheet is rendered strip-by-strip with lighting, a
-   foreshortened back side, cast shadows and a crisp fold edge.
+   Pages are snapshotted through SVG <foreignObject>. During a
+   turn the leaf is drawn on a canvas as a rolled sheet: the
+   flat front keeps the page content, while the curled-over
+   back is plain paper (base tone + soft curvature lighting,
+   shadows and a crisp crease). Page content is never drawn on
+   the back, so no shrunken "mini page" appears. The revealed
+   page stays in the DOM, full-size and crisp, underneath.
    ============================================================ */
 const XHTML_NS = 'http://www.w3.org/1999/xhtml';
 let cachedCssText = null;
-let activeTurn = null;      // animation or ready snapshot { dir, snaps, progress, anchorY, raf }
+let activeTurn = null;      // animation { dir, snaps, progress, anchorY, raf }
 let activeDrag = null;      // drag session { dir, token, ready, snaps, progress, anchorY, released, target, raf, failed, cancelled }
 let turnToken = 0;
 
@@ -3482,10 +3828,10 @@ function captureTurnSnapshots(dir) {
   if (!currentEl) return Promise.reject(new Error('No current page'));
 
   // The sheet being turned is always the current page; the page underneath is always the target.
-  // Only the sheet is rasterized: the revealed page stays in the DOM, so it is always full-size,
-  // crisp, and rendered with the real web font instead of a snapshot.
-  // Direction only flips the geometry inside drawCurlFrame().
-  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet }));
+  // Only the flat front of the sheet uses the snapshot: the curled-over back is plain paper.
+  // The revealed page stays in the DOM, so it is always full-size, crisp and uses the real web font.
+  const paper = getComputedStyle(book).backgroundColor;
+  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet, paper }));
 }
 
 let turnUnderShown = false;
@@ -3519,7 +3865,7 @@ function curlGeometry(y, f, lean, H, W, k, rev) {
   const foldY = curlFoldAt(y, f, lean, H);
   // d = width of the peeled slice (forward: right of the fold, backward: left of the fold)
   const d = rev ? clamp(foldY, 0, W) : clamp(W - foldY, 0, W);
-  // room = how far the roll can extend past the fold before leaving the page
+  // room = how far the roll can extend away from the fold before leaving the page
   const room = rev ? clamp(W - foldY, 0, W) : clamp(foldY, 0, W);
   const b = Math.min(room, k * d);
   return { foldY, d, b };
@@ -3543,6 +3889,8 @@ function drawCurlFrame(snaps, p, anchorY) {
   const dprX = dw / pw;
   const dprY = dh / ph;
   ctx.setTransform(dprX, 0, 0, dprY, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   // Fully turned: the live target page underneath is already in place.
   if (p >= 0.9995) return;
 
@@ -3551,25 +3899,30 @@ function drawCurlFrame(snaps, p, anchorY) {
   const rev = dir === -1;
   const f = rev ? pw * p : pw * (1 - p);
   const anchor = clamp((anchorY == null ? 0.5 : anchorY), 0, 1);
-  const lean = (anchor - 0.5) * 2 * pw * 0.085 * Math.sin(Math.PI * p);
+  const lean = (anchor - 0.5) * 2 * pw * 0.075 * Math.sin(Math.PI * p);
   const sLean = rev ? -lean : lean;
-  const k = 0.64 + 0.10 * Math.sin(Math.PI * p);
+  const k = 0.46 + 0.09 * Math.sin(Math.PI * p);
   const dark = state.theme === 'dark';
+  const back = snaps.paper || (dark ? 'rgb(34, 32, 28)' : 'rgb(252, 249, 242)');
 
   const foldTop = curlFoldAt(0, f, sLean, ph);
   const foldBottom = curlFoldAt(ph, f, sLean, ph);
-  const bMid = curlGeometry(ph / 2, f, sLean, ph, pw, k, rev).b;
+  const mid = curlGeometry(ph / 2, f, sLean, ph, pw, k, rev);
+  const bMid = mid.b;
+  const foldMid = clamp(f, 0, pw);
+  const inner = rev ? 0 : pw;   // the revealed target page lies on this side
+  const outer = rev ? pw : 0;   // the flat front of the sheet lies on this side
 
-  // 1 · soft shadow cast on the page underneath, along the fold
-  if (bMid > 1 || (f > 0 && f < pw)) {
-    const gx = clamp(f, 0, pw);
+  // 1 · soft shadow cast on the revealed page, fading away from the fold
+  if (f > 0 && f < pw) {
+    const gx = foldMid;
+    const reach = pw * 0.2;
     const sg = rev
-      ? ctx.createLinearGradient(gx + 2, 0, Math.max(0, gx - pw * 0.16), 0)
-      : ctx.createLinearGradient(gx - 2, 0, Math.min(pw, gx + pw * 0.16), 0);
-    sg.addColorStop(0, dark ? 'rgba(0,0,0,.52)' : 'rgba(24,16,8,.34)');
-    sg.addColorStop(0.38, dark ? 'rgba(0,0,0,.2)' : 'rgba(24,16,8,.14)');
-    sg.addColorStop(1, 'rgba(24,16,8,0)');
-    const inner = rev ? 0 : pw;
+      ? ctx.createLinearGradient(gx - 2, 0, Math.max(0, gx - reach), 0)
+      : ctx.createLinearGradient(gx + 2, 0, Math.min(pw, gx + reach), 0);
+    sg.addColorStop(0, dark ? 'rgba(0,0,0,.58)' : 'rgba(28,19,10,.33)');
+    sg.addColorStop(0.35, dark ? 'rgba(0,0,0,.26)' : 'rgba(28,19,10,.13)');
+    sg.addColorStop(1, 'rgba(28,19,10,0)');
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(foldTop, 0);
@@ -3583,8 +3936,28 @@ function drawCurlFrame(snaps, p, anchorY) {
     ctx.restore();
   }
 
-  // 2 · remaining flat front of the sheet
-  const outer = rev ? pw : 0;
+  // 2 · soft shadow cast by the raised roll onto the flat front of the sheet
+  if (bMid > 0.5) {
+    const reach = pw * 0.07;
+    const fg = rev
+      ? ctx.createLinearGradient(Math.min(pw, f + reach), 0, Math.max(0, f - 2), 0)
+      : ctx.createLinearGradient(Math.max(0, f - reach), 0, Math.min(pw, f + 2), 0);
+    fg.addColorStop(0, 'rgba(20,14,8,0)');
+    fg.addColorStop(1, dark ? 'rgba(0,0,0,.5)' : 'rgba(22,15,8,.26)');
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(outer, 0);
+    ctx.lineTo(clamp(foldTop, 0, pw), 0);
+    ctx.lineTo(clamp(foldBottom, 0, pw), ph);
+    ctx.lineTo(outer, ph);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, pw, ph);
+    ctx.restore();
+  }
+
+  // 3 · flat front of the sheet (the only place page content is ever drawn)
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(outer, 0);
@@ -3596,128 +3969,111 @@ function drawCurlFrame(snaps, p, anchorY) {
   ctx.drawImage(sheet, 0, 0, pw, ph);
   // gentle darkening near the curl
   if (p > 0.0005) {
-    const sA = rev ? Math.min(pw, f + pw * 0.1) : Math.max(0, f - pw * 0.1);
-    const sB = rev ? Math.min(pw, f) : Math.max(0, f);
+    const sA = rev ? clamp(f + pw * 0.055, 0, pw) : clamp(f - pw * 0.055, 0, pw);
+    const sB = clamp(f, 0, pw);
     const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
     frontShade.addColorStop(0, 'rgba(20,14,8,0)');
-    frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(20,14,8,.12)');
+    frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.3)' : 'rgba(20,14,8,.14)');
     ctx.fillStyle = frontShade;
     ctx.fillRect(0, 0, pw, ph);
   }
   ctx.restore();
 
-  // 3 · the rolled-back sheet (mirrored, foreshortened, lit)
-  const stripH = 2;
-  for (let y = 0; y < ph; y += stripH) {
-    const gy = curlGeometry(y + stripH * 0.5, f, sLean, ph, pw, k, rev);
-    const foldY = gy.foldY;
-    const b = gy.b;
-    if (b < 0.35 || gy.d < 0.35) continue;
-    // Forward: peel [pw - d, pw] and mirror it left of the fold.
-    // Backward: peel [0, d] and mirror it right of the fold.
-    const srcX = rev ? 0 : pw - gy.d;
-    const srcW = gy.d;
-    const shCss = Math.min(ph - y, stripH + 0.8);
-    const sy = y * dprY;
-    const sh = Math.min(dh - sy, shCss * dprY);
-    ctx.save();
-    ctx.translate(rev ? foldY + b : foldY, y);
-    ctx.scale(-1, 1);
-    ctx.drawImage(sheet, srcX * dprX, sy, srcW * dprX, sh, 0, 0, b, shCss);
-    ctx.restore();
+  // 4 · the curled-over back: plain paper, never page content
+  const samples = [];
+  const N = 48;
+  for (let i = 0; i <= N; i++) {
+    const y = ph * i / N;
+    const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
+    samples.push({
+      y,
+      fold: gy.foldY,
+      outer: rev ? gy.foldY + gy.b : gy.foldY - gy.b
+    });
   }
 
-  // 4 · paper wash + curvature lighting clipped to the back side
-  if (bMid > 1.5) {
+  if (bMid > 0.8) {
     ctx.save();
     ctx.beginPath();
-    let started = false;
-    const stepY = 6;
-    for (let y = 0; y <= ph; y += stepY) {
-      const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
-      if (gy.b < 0.3) continue;
-      const x = rev ? gy.foldY + gy.b : gy.foldY - gy.b;
-      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
-    }
-    for (let y = ph; y >= 0; y -= stepY) {
-      const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
-      if (gy.b < 0.3) continue;
-      ctx.lineTo(gy.foldY, y);
-    }
+    ctx.moveTo(samples[0].outer, samples[0].y);
+    for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].outer, samples[i].y);
+    for (let i = samples.length - 1; i >= 0; i--) ctx.lineTo(samples[i].fold, samples[i].y);
     ctx.closePath();
     ctx.clip();
 
-    // translucent wash (back of the paper, softer than the front)
-    ctx.fillStyle = dark ? 'rgba(17,15,12,.27)' : 'rgba(252,247,238,.26)';
+    // paper back base tone
+    ctx.fillStyle = back;
     ctx.fillRect(0, 0, pw, ph);
 
-    // highlight / shade across the roll (outer edge -> fold in either direction)
-    const outerMid = rev ? Math.min(pw, f + bMid) : Math.max(0, f - bMid);
-    const foldMid = rev ? Math.max(0, Math.min(f, outerMid - 2)) : Math.min(pw, Math.max(f, outerMid + 2));
-    const bg = ctx.createLinearGradient(outerMid, 0, foldMid, 0);
+    // curvature lighting across the roll (outer edge -> fold)
+    const edgeX = rev ? Math.min(pw, foldMid + bMid) : Math.max(0, foldMid - bMid);
+    const bg = ctx.createLinearGradient(edgeX, 0, foldMid, 0);
     if (dark) {
-      bg.addColorStop(0, 'rgba(0,0,0,.5)');
-      bg.addColorStop(0.1, 'rgba(0,0,0,.16)');
-      bg.addColorStop(0.3, 'rgba(255,240,218,.16)');
-      bg.addColorStop(0.52, 'rgba(255,240,218,.05)');
-      bg.addColorStop(0.8, 'rgba(0,0,0,.16)');
-      bg.addColorStop(0.95, 'rgba(0,0,0,.38)');
-      bg.addColorStop(1, 'rgba(0,0,0,.56)');
+      bg.addColorStop(0.00, 'rgba(0,0,0,.55)');
+      bg.addColorStop(0.06, 'rgba(0,0,0,.22)');
+      bg.addColorStop(0.22, 'rgba(255,238,214,.16)');
+      bg.addColorStop(0.46, 'rgba(255,238,214,.05)');
+      bg.addColorStop(0.72, 'rgba(0,0,0,.08)');
+      bg.addColorStop(0.92, 'rgba(0,0,0,.26)');
+      bg.addColorStop(1.00, 'rgba(0,0,0,.46)');
     } else {
-      bg.addColorStop(0, 'rgba(32,22,12,.36)');
-      bg.addColorStop(0.08, 'rgba(84,62,38,.10)');
-      bg.addColorStop(0.26, 'rgba(255,252,246,.26)');
-      bg.addColorStop(0.46, 'rgba(255,252,246,.08)');
-      bg.addColorStop(0.7, 'rgba(60,42,24,.04)');
-      bg.addColorStop(0.89, 'rgba(32,22,12,.24)');
-      bg.addColorStop(1, 'rgba(20,13,6,.46)');
+      bg.addColorStop(0.00, 'rgba(96,72,44,.34)');
+      bg.addColorStop(0.08, 'rgba(96,72,44,.10)');
+      bg.addColorStop(0.26, 'rgba(255,255,252,.54)');
+      bg.addColorStop(0.48, 'rgba(255,254,249,.22)');
+      bg.addColorStop(0.74, 'rgba(110,82,50,.05)');
+      bg.addColorStop(0.92, 'rgba(96,72,44,.18)');
+      bg.addColorStop(1.00, 'rgba(52,38,20,.38)');
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, pw, ph);
 
     // soft darkening at the very top and bottom of the curled sheet
     const vg = ctx.createLinearGradient(0, 0, 0, ph);
-    vg.addColorStop(0, dark ? 'rgba(0,0,0,.34)' : 'rgba(30,20,10,.2)');
-    vg.addColorStop(0.09, 'rgba(0,0,0,0)');
-    vg.addColorStop(0.91, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, dark ? 'rgba(0,0,0,.38)' : 'rgba(30,20,10,.24)');
+    vg.addColorStop(0, dark ? 'rgba(0,0,0,.34)' : 'rgba(60,42,24,.18)');
+    vg.addColorStop(0.10, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.90, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, dark ? 'rgba(0,0,0,.38)' : 'rgba(60,42,24,.2)');
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, pw, ph);
     ctx.restore();
 
-    // outer paper edge (subtle line + glint)
+    // outer paper edge (subtle shadow line + glint just inside it)
+    const inX = rev ? -1.3 : 1.3;
     ctx.save();
     ctx.beginPath();
-    let first = true;
-    for (let y = 0; y <= ph; y += 4) {
-      const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
-      if (gy.b < 0.3) continue;
-      const x = rev ? gy.foldY + gy.b : gy.foldY - gy.b;
-      if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = dark ? 'rgba(255,240,220,.18)' : 'rgba(255,255,255,.5)';
+    ctx.moveTo(samples[0].outer, samples[0].y);
+    for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].outer, samples[i].y);
+    ctx.strokeStyle = dark ? 'rgba(0,0,0,.55)' : 'rgba(84,62,36,.4)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(samples[0].outer + inX, samples[0].y);
+    for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].outer + inX, samples[i].y);
+    ctx.strokeStyle = dark ? 'rgba(255,235,210,.14)' : 'rgba(255,255,255,.55)';
     ctx.lineWidth = 0.9;
     ctx.stroke();
     ctx.restore();
   }
 
-  // 5 · crisp fold edge (paper thickness catches the light)
-  if (p <= 0.0005) return;
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(foldTop, 0);
-  ctx.lineTo(foldBottom, ph);
-  ctx.strokeStyle = dark ? 'rgba(255,236,210,.28)' : 'rgba(255,255,255,.72)';
-  ctx.lineWidth = 1.15;
-  ctx.stroke();
-  ctx.beginPath();
-  const edgeOff = rev ? 1.2 : -1.2;
-  ctx.moveTo(foldTop + edgeOff, 0);
-  ctx.lineTo(foldBottom + edgeOff, ph);
-  ctx.strokeStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(40,28,14,.2)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-  ctx.restore();
+  // 5 · crisp crease along the fold
+  if (p > 0.0005) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(foldTop, 0);
+    ctx.lineTo(foldBottom, ph);
+    ctx.strokeStyle = dark ? 'rgba(255,236,210,.28)' : 'rgba(255,255,255,.72)';
+    ctx.lineWidth = 1.15;
+    ctx.stroke();
+    ctx.beginPath();
+    const edgeOff = rev ? 1.1 : -1.1;
+    ctx.moveTo(foldTop + edgeOff, 0);
+    ctx.lineTo(foldBottom + edgeOff, ph);
+    ctx.strokeStyle = dark ? 'rgba(0,0,0,.48)' : 'rgba(40,28,14,.2)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 /* ---------- canvas setup ---------- */
@@ -3748,6 +4104,7 @@ function cleanupTurn(keepUnder) {
   closeCurlCanvas();
   if (keepUnder) turnUnderShown = false;
   else restoreTurnPage();
+  updateArrows();
 }
 
 function finishTurn(dir, snaps) {
@@ -3768,10 +4125,11 @@ function programmaticTurn(dir) {
     activeDrag = null;
     openCurlCanvas(snaps);
     const start = performance.now();
-    const duration = 860;
+    const duration = 720;
     const turn = { dir, snaps, progress: 0, anchorY: 0.5, raf: 0 };
     activeTurn = turn;
     const tick = (now) => {
+      if (activeTurn !== turn) return;
       const t = clamp((now - start) / duration, 0, 1);
       const p = easeInOutCubic(t);
       turn.progress = p;
@@ -3855,7 +4213,7 @@ function animateDragRelease(session) {
     else cleanupTurn();
     return;
   }
-  const duration = 260 + 260 * Math.abs(to - from);
+  const duration = 260 + 300 * Math.abs(to - from);
   const ease = to === 0 ? easeOutCubic : easeInOutCubic;
   const start = performance.now();
   const tick = (now) => {
@@ -5339,6 +5697,106 @@ function statsData(tab, offset) {
   return weekStatsData(offset);
 }
 
+/* ---------- calendar views (week / month / year) ---------- */
+function statsDayAria(ds) {
+  const p = dateParts(ds);
+  return `${p.y}年${p.m}月${p.d}日 ${WEEK_CN[p.wd]}${ds === todayStr() ? '，今天' : ''}${getEntry(ds) ? '，有日记' : '，空白'}`;
+}
+function statsDayTitle(ds) {
+  const p = dateParts(ds), e = getEntry(ds);
+  if (!e) return `${p.m}月${p.d}日 ${WEEK_CN[p.wd]} · 空白，点击补写`;
+  return `${p.m}月${p.d}日 ${WEEK_CN[p.wd]} · ${e.title.trim() || '有日记'}`;
+}
+function statsCalLegendHTML(data) {
+  return `<div class="stats-cal-legend">
+    <span><i class="sc-legend-dot"></i>有日记</span>
+    <span><i class="sc-legend-ring"></i>今天</span>
+    <span><i class="sc-legend-sq"></i>当前页</span>
+    <span class="sc-legend-count">${data.count} 篇</span>
+  </div>`;
+}
+
+function statsWeekCalHTML(data) {
+  const today = todayStr();
+  let cells = '';
+  for (let i = 0; i < 7; i++) {
+    const ds = addDays(data.start, i);
+    const p = dateParts(ds), e = getEntry(ds);
+    const cls = ['sc-week-cell'];
+    if (e) cls.push('has-entry');
+    if (ds === today) cls.push('is-today');
+    if (ds === state.currentDate) cls.push('is-current');
+    if (ds > today && !e) cls.push('is-future');
+    const wknd = (i === 0 || i === 6) ? ' is-weekend' : '';
+    cells += `<button type="button" class="${cls.join(' ')}" data-stats-date="${ds}" aria-label="${escapeAttr(statsDayAria(ds))}" title="${escapeAttr(statsDayTitle(ds))}">
+      <span class="sc-dow${wknd}">${WEEK_SHORT[i]}</span>
+      <span class="sc-num">${p.d}</span>
+      <span class="sc-foot">${e ? `<span class="sc-wx">${weatherIcon(e.weather)}</span>` : '<i class="sc-empty-dot" aria-hidden="true"></i>'}</span>
+    </button>`;
+  }
+  return `<div class="stats-cal is-week" role="group" aria-label="${escapeAttr(data.label + ' 周历')}">${cells}</div>${statsCalLegendHTML(data)}`;
+}
+
+function statsMonthCalHTML(data) {
+  const first = parseDate(data.start);
+  const y = first.getFullYear(), m = first.getMonth();
+  const startOffset = (first.getDay() + 6) % 7;
+  const gridStart = addDays(data.start, -startOffset);
+  const daysInMonth = parseDate(data.end).getDate();
+  const total = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+  const today = todayStr();
+  let cells = '';
+  for (let i = 0; i < total; i++) {
+    const ds = addDays(gridStart, i);
+    const p = dateParts(ds), e = getEntry(ds);
+    const out = p.m !== m + 1 || p.y !== y;
+    const cls = ['sc-month-cell'];
+    if (out) cls.push('is-out');
+    if (e) cls.push('has-entry');
+    if (ds === today) cls.push('is-today');
+    if (ds === state.currentDate) cls.push('is-current');
+    if (!out && ds > today && !e) cls.push('is-future');
+    cells += `<button type="button" class="${cls.join(' ')}" data-stats-date="${ds}" aria-label="${escapeAttr(statsDayAria(ds))}" title="${escapeAttr(statsDayTitle(ds))}">
+      <span class="sc-mnum">${p.d}</span>${e ? '<i class="sc-mdot" aria-hidden="true"></i>' : ''}
+    </button>`;
+  }
+  return `<div class="stats-cal is-month" role="group" aria-label="${escapeAttr(data.label + ' 月历')}">
+    <div class="sc-weekdays" aria-hidden="true">${WEEK_SHORT.map((w, i) => `<span${i === 0 || i === 6 ? ' class="is-weekend"' : ''}>${w}</span>`).join('')}</div>
+    <div class="sc-month-grid">${cells}</div>
+  </div>${statsCalLegendHTML(data)}`;
+}
+
+function statsYearCalHTML(data) {
+  const y = parseDate(data.start).getFullYear();
+  const today = todayStr();
+  let months = '';
+  for (let m = 1; m <= 12; m++) {
+    const first = new Date(y, m - 1, 1, 12);
+    const daysInMonth = new Date(y, m, 0, 12).getDate();
+    const offset = (first.getDay() + 6) % 7;
+    const prefix = `${y}-${pad2(m)}`;
+    let cells = '';
+    for (let i = 0; i < offset; i++) cells += '<span class="sc-mini-blank" aria-hidden="true"></span>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${prefix}-${pad2(d)}`;
+      const e = getEntry(ds);
+      const cls = ['sc-mini-day'];
+      if (e) cls.push('has-entry');
+      if (ds === today) cls.push('is-today');
+      if (ds === state.currentDate) cls.push('is-current');
+      if (ds > today && !e) cls.push('is-future');
+      cells += `<button type="button" class="${cls.join(' ')}" data-stats-date="${ds}" aria-label="${escapeAttr(statsDayAria(ds))}" title="${escapeAttr(statsDayTitle(ds))}"><span>${d}</span></button>`;
+    }
+    const count = data.buckets[m - 1].count;
+    months += `<div class="sc-mini">
+      <div class="sc-mini-head" title="${y}年${m}月 · ${count} 篇"><span class="sc-mini-name">${m}月</span><span class="sc-mini-count">${count ? count + ' 篇' : ''}</span></div>
+      <div class="sc-mini-week" aria-hidden="true">${WEEK_SHORT.map(w => `<span>${w}</span>`).join('')}</div>
+      <div class="sc-mini-grid">${cells}</div>
+    </div>`;
+  }
+  return `<div class="stats-cal is-year" role="group" aria-label="${escapeAttr(data.label + ' 年历')}">${months}</div>${statsCalLegendHTML(data)}`;
+}
+
 function statsBodyHTML() {
   const tab = state.stats.tab, offset = state.stats.offset;
   const data = statsData(tab, offset);
@@ -5374,6 +5832,20 @@ function statsBodyHTML() {
   }).join('');
 
   const chartLabel = data.buckets.map(b => b.title).join('；');
+  const view = state.stats.view === 'chart' ? 'chart' : 'calendar';
+  const viewToggle = `<div class="stats-view-toggle" role="tablist" aria-label="统计视图">
+    <button type="button" role="tab" aria-selected="${view === 'chart'}" class="${view === 'chart' ? 'is-active' : ''}" data-stats-view="chart"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 14.5v-5M9 14.5v-11M13.5 14.5v-7"/></svg>图表</button>
+    <button type="button" role="tab" aria-selected="${view === 'calendar'}" class="${view === 'calendar' ? 'is-active' : ''}" data-stats-view="calendar"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.6" y="3.8" width="12.8" height="11.4" rx="2.2"/><path d="M2.6 7.4h12.8M6 2.3v3M12 2.3v3"/></svg>日历</button>
+  </div>`;
+  const cardTitle = view === 'chart'
+    ? (tab === 'week' ? '每日篇数' : tab === 'month' ? '每周篇数' : '每月篇数')
+    : (tab === 'week' ? '周历' : tab === 'month' ? '月历' : '年历');
+  const cardBody = view === 'calendar'
+    ? (tab === 'week' ? statsWeekCalHTML(data) : tab === 'month' ? statsMonthCalHTML(data) : statsYearCalHTML(data))
+    : `<div class="stats-chart ${data.chartClass}" role="img" aria-label="${escapeAttr(data.context + '日记篇数：' + chartLabel)}">
+        <div class="chart-gridlines" aria-hidden="true"><span></span><span></span><span></span></div>
+        ${bars}
+      </div>`;
 
   return `
     <div class="stats-toprow">
@@ -5396,10 +5868,11 @@ function statsBodyHTML() {
       <p class="stats-sub">${subLine}</p>
     </div>
     <div class="stats-chart-card">
-      <div class="stats-chart ${data.chartClass}" role="img" aria-label="${escapeAttr(data.context + '日记篇数：' + chartLabel)}">
-        <div class="chart-gridlines" aria-hidden="true"><span></span><span></span><span></span></div>
-        ${bars}
+      <div class="stats-card-head">
+        <span class="stats-card-title">${cardTitle}</span>
+        ${viewToggle}
       </div>
+      ${cardBody}
     </div>
     <div class="stats-mini">
       <div class="mini-card"><span class="mini-label">连续记录</span><span class="mini-val">${fmt(currentStreak())}<small>天</small></span></div>
@@ -5434,7 +5907,13 @@ function openStats() {
         const tabBtn = e.target.closest('[data-stats-tab]');
         if (tabBtn) {
           const key = tabBtn.dataset.statsTab;
-          if (key !== state.stats.tab) { state.stats.tab = key; state.stats.offset = 0; paint(); }
+          if (key !== state.stats.tab) { state.stats.tab = key; state.stats.offset = 0; paint(); sheet.scrollTop = 0; }
+          return;
+        }
+        const viewBtn = e.target.closest('[data-stats-view]');
+        if (viewBtn) {
+          const key = viewBtn.dataset.statsView;
+          if (key !== state.stats.view) { state.stats.view = key; paint(); }
           return;
         }
         const nav = e.target.closest('[data-stats-nav]');
@@ -5448,6 +5927,14 @@ function openStats() {
         if (e.target.closest('[data-stats-reset]')) {
           state.stats.offset = 0;
           paint();
+          return;
+        }
+        const day = e.target.closest('[data-stats-date]');
+        if (day) {
+          const date = day.dataset.statsDate;
+          closeModal(false);
+          if (getEntry(date)) navigateToDate(date);
+          else openNewModal(date);
         }
       });
     }

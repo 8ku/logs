@@ -1,13 +1,17 @@
 /* ============================================================
    Page curl · iBooks-style 2D canvas page turn
    ------------------------------------------------------------
-   Pages are snapshotted through SVG <foreignObject>, then a
-   rolled sheet is rendered strip-by-strip with lighting, a
-   foreshortened back side, cast shadows and a crisp fold edge.
+   Pages are snapshotted through SVG <foreignObject>. During a
+   turn the leaf is drawn on a canvas as a rolled sheet: the
+   flat front keeps the page content, while the curled-over
+   back is plain paper (base tone + soft curvature lighting,
+   shadows and a crisp crease). Page content is never drawn on
+   the back, so no shrunken "mini page" appears. The revealed
+   page stays in the DOM, full-size and crisp, underneath.
    ============================================================ */
 const XHTML_NS = 'http://www.w3.org/1999/xhtml';
 let cachedCssText = null;
-let activeTurn = null;      // animation or ready snapshot { dir, snaps, progress, anchorY, raf }
+let activeTurn = null;      // animation { dir, snaps, progress, anchorY, raf }
 let activeDrag = null;      // drag session { dir, token, ready, snaps, progress, anchorY, released, target, raf, failed, cancelled }
 let turnToken = 0;
 
@@ -107,10 +111,10 @@ function captureTurnSnapshots(dir) {
   if (!currentEl) return Promise.reject(new Error('No current page'));
 
   // The sheet being turned is always the current page; the page underneath is always the target.
-  // Only the sheet is rasterized: the revealed page stays in the DOM, so it is always full-size,
-  // crisp, and rendered with the real web font instead of a snapshot.
-  // Direction only flips the geometry inside drawCurlFrame().
-  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet }));
+  // Only the flat front of the sheet uses the snapshot: the curled-over back is plain paper.
+  // The revealed page stays in the DOM, so it is always full-size, crisp and uses the real web font.
+  const paper = getComputedStyle(book).backgroundColor;
+  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet, paper }));
 }
 
 let turnUnderShown = false;
@@ -144,7 +148,7 @@ function curlGeometry(y, f, lean, H, W, k, rev) {
   const foldY = curlFoldAt(y, f, lean, H);
   // d = width of the peeled slice (forward: right of the fold, backward: left of the fold)
   const d = rev ? clamp(foldY, 0, W) : clamp(W - foldY, 0, W);
-  // room = how far the roll can extend past the fold before leaving the page
+  // room = how far the roll can extend away from the fold before leaving the page
   const room = rev ? clamp(W - foldY, 0, W) : clamp(foldY, 0, W);
   const b = Math.min(room, k * d);
   return { foldY, d, b };
@@ -168,6 +172,8 @@ function drawCurlFrame(snaps, p, anchorY) {
   const dprX = dw / pw;
   const dprY = dh / ph;
   ctx.setTransform(dprX, 0, 0, dprY, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   // Fully turned: the live target page underneath is already in place.
   if (p >= 0.9995) return;
 
@@ -176,25 +182,30 @@ function drawCurlFrame(snaps, p, anchorY) {
   const rev = dir === -1;
   const f = rev ? pw * p : pw * (1 - p);
   const anchor = clamp((anchorY == null ? 0.5 : anchorY), 0, 1);
-  const lean = (anchor - 0.5) * 2 * pw * 0.085 * Math.sin(Math.PI * p);
+  const lean = (anchor - 0.5) * 2 * pw * 0.075 * Math.sin(Math.PI * p);
   const sLean = rev ? -lean : lean;
-  const k = 0.64 + 0.10 * Math.sin(Math.PI * p);
+  const k = 0.46 + 0.09 * Math.sin(Math.PI * p);
   const dark = state.theme === 'dark';
+  const back = snaps.paper || (dark ? 'rgb(34, 32, 28)' : 'rgb(252, 249, 242)');
 
   const foldTop = curlFoldAt(0, f, sLean, ph);
   const foldBottom = curlFoldAt(ph, f, sLean, ph);
-  const bMid = curlGeometry(ph / 2, f, sLean, ph, pw, k, rev).b;
+  const mid = curlGeometry(ph / 2, f, sLean, ph, pw, k, rev);
+  const bMid = mid.b;
+  const foldMid = clamp(f, 0, pw);
+  const inner = rev ? 0 : pw;   // the revealed target page lies on this side
+  const outer = rev ? pw : 0;   // the flat front of the sheet lies on this side
 
-  // 1 · soft shadow cast on the page underneath, along the fold
-  if (bMid > 1 || (f > 0 && f < pw)) {
-    const gx = clamp(f, 0, pw);
+  // 1 · soft shadow cast on the revealed page, fading away from the fold
+  if (f > 0 && f < pw) {
+    const gx = foldMid;
+    const reach = pw * 0.2;
     const sg = rev
-      ? ctx.createLinearGradient(gx + 2, 0, Math.max(0, gx - pw * 0.16), 0)
-      : ctx.createLinearGradient(gx - 2, 0, Math.min(pw, gx + pw * 0.16), 0);
-    sg.addColorStop(0, dark ? 'rgba(0,0,0,.52)' : 'rgba(24,16,8,.34)');
-    sg.addColorStop(0.38, dark ? 'rgba(0,0,0,.2)' : 'rgba(24,16,8,.14)');
-    sg.addColorStop(1, 'rgba(24,16,8,0)');
-    const inner = rev ? 0 : pw;
+      ? ctx.createLinearGradient(gx - 2, 0, Math.max(0, gx - reach), 0)
+      : ctx.createLinearGradient(gx + 2, 0, Math.min(pw, gx + reach), 0);
+    sg.addColorStop(0, dark ? 'rgba(0,0,0,.58)' : 'rgba(28,19,10,.33)');
+    sg.addColorStop(0.35, dark ? 'rgba(0,0,0,.26)' : 'rgba(28,19,10,.13)');
+    sg.addColorStop(1, 'rgba(28,19,10,0)');
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(foldTop, 0);
@@ -208,8 +219,28 @@ function drawCurlFrame(snaps, p, anchorY) {
     ctx.restore();
   }
 
-  // 2 · remaining flat front of the sheet
-  const outer = rev ? pw : 0;
+  // 2 · soft shadow cast by the raised roll onto the flat front of the sheet
+  if (bMid > 0.5) {
+    const reach = pw * 0.07;
+    const fg = rev
+      ? ctx.createLinearGradient(Math.min(pw, f + reach), 0, Math.max(0, f - 2), 0)
+      : ctx.createLinearGradient(Math.max(0, f - reach), 0, Math.min(pw, f + 2), 0);
+    fg.addColorStop(0, 'rgba(20,14,8,0)');
+    fg.addColorStop(1, dark ? 'rgba(0,0,0,.5)' : 'rgba(22,15,8,.26)');
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(outer, 0);
+    ctx.lineTo(clamp(foldTop, 0, pw), 0);
+    ctx.lineTo(clamp(foldBottom, 0, pw), ph);
+    ctx.lineTo(outer, ph);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, pw, ph);
+    ctx.restore();
+  }
+
+  // 3 · flat front of the sheet (the only place page content is ever drawn)
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(outer, 0);
@@ -221,128 +252,111 @@ function drawCurlFrame(snaps, p, anchorY) {
   ctx.drawImage(sheet, 0, 0, pw, ph);
   // gentle darkening near the curl
   if (p > 0.0005) {
-    const sA = rev ? Math.min(pw, f + pw * 0.1) : Math.max(0, f - pw * 0.1);
-    const sB = rev ? Math.min(pw, f) : Math.max(0, f);
+    const sA = rev ? clamp(f + pw * 0.055, 0, pw) : clamp(f - pw * 0.055, 0, pw);
+    const sB = clamp(f, 0, pw);
     const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
     frontShade.addColorStop(0, 'rgba(20,14,8,0)');
-    frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(20,14,8,.12)');
+    frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.3)' : 'rgba(20,14,8,.14)');
     ctx.fillStyle = frontShade;
     ctx.fillRect(0, 0, pw, ph);
   }
   ctx.restore();
 
-  // 3 · the rolled-back sheet (mirrored, foreshortened, lit)
-  const stripH = 2;
-  for (let y = 0; y < ph; y += stripH) {
-    const gy = curlGeometry(y + stripH * 0.5, f, sLean, ph, pw, k, rev);
-    const foldY = gy.foldY;
-    const b = gy.b;
-    if (b < 0.35 || gy.d < 0.35) continue;
-    // Forward: peel [pw - d, pw] and mirror it left of the fold.
-    // Backward: peel [0, d] and mirror it right of the fold.
-    const srcX = rev ? 0 : pw - gy.d;
-    const srcW = gy.d;
-    const shCss = Math.min(ph - y, stripH + 0.8);
-    const sy = y * dprY;
-    const sh = Math.min(dh - sy, shCss * dprY);
-    ctx.save();
-    ctx.translate(rev ? foldY + b : foldY, y);
-    ctx.scale(-1, 1);
-    ctx.drawImage(sheet, srcX * dprX, sy, srcW * dprX, sh, 0, 0, b, shCss);
-    ctx.restore();
+  // 4 · the curled-over back: plain paper, never page content
+  const samples = [];
+  const N = 48;
+  for (let i = 0; i <= N; i++) {
+    const y = ph * i / N;
+    const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
+    samples.push({
+      y,
+      fold: gy.foldY,
+      outer: rev ? gy.foldY + gy.b : gy.foldY - gy.b
+    });
   }
 
-  // 4 · paper wash + curvature lighting clipped to the back side
-  if (bMid > 1.5) {
+  if (bMid > 0.8) {
     ctx.save();
     ctx.beginPath();
-    let started = false;
-    const stepY = 6;
-    for (let y = 0; y <= ph; y += stepY) {
-      const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
-      if (gy.b < 0.3) continue;
-      const x = rev ? gy.foldY + gy.b : gy.foldY - gy.b;
-      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
-    }
-    for (let y = ph; y >= 0; y -= stepY) {
-      const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
-      if (gy.b < 0.3) continue;
-      ctx.lineTo(gy.foldY, y);
-    }
+    ctx.moveTo(samples[0].outer, samples[0].y);
+    for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].outer, samples[i].y);
+    for (let i = samples.length - 1; i >= 0; i--) ctx.lineTo(samples[i].fold, samples[i].y);
     ctx.closePath();
     ctx.clip();
 
-    // translucent wash (back of the paper, softer than the front)
-    ctx.fillStyle = dark ? 'rgba(17,15,12,.27)' : 'rgba(252,247,238,.26)';
+    // paper back base tone
+    ctx.fillStyle = back;
     ctx.fillRect(0, 0, pw, ph);
 
-    // highlight / shade across the roll (outer edge -> fold in either direction)
-    const outerMid = rev ? Math.min(pw, f + bMid) : Math.max(0, f - bMid);
-    const foldMid = rev ? Math.max(0, Math.min(f, outerMid - 2)) : Math.min(pw, Math.max(f, outerMid + 2));
-    const bg = ctx.createLinearGradient(outerMid, 0, foldMid, 0);
+    // curvature lighting across the roll (outer edge -> fold)
+    const edgeX = rev ? Math.min(pw, foldMid + bMid) : Math.max(0, foldMid - bMid);
+    const bg = ctx.createLinearGradient(edgeX, 0, foldMid, 0);
     if (dark) {
-      bg.addColorStop(0, 'rgba(0,0,0,.5)');
-      bg.addColorStop(0.1, 'rgba(0,0,0,.16)');
-      bg.addColorStop(0.3, 'rgba(255,240,218,.16)');
-      bg.addColorStop(0.52, 'rgba(255,240,218,.05)');
-      bg.addColorStop(0.8, 'rgba(0,0,0,.16)');
-      bg.addColorStop(0.95, 'rgba(0,0,0,.38)');
-      bg.addColorStop(1, 'rgba(0,0,0,.56)');
+      bg.addColorStop(0.00, 'rgba(0,0,0,.55)');
+      bg.addColorStop(0.06, 'rgba(0,0,0,.22)');
+      bg.addColorStop(0.22, 'rgba(255,238,214,.16)');
+      bg.addColorStop(0.46, 'rgba(255,238,214,.05)');
+      bg.addColorStop(0.72, 'rgba(0,0,0,.08)');
+      bg.addColorStop(0.92, 'rgba(0,0,0,.26)');
+      bg.addColorStop(1.00, 'rgba(0,0,0,.46)');
     } else {
-      bg.addColorStop(0, 'rgba(32,22,12,.36)');
-      bg.addColorStop(0.08, 'rgba(84,62,38,.10)');
-      bg.addColorStop(0.26, 'rgba(255,252,246,.26)');
-      bg.addColorStop(0.46, 'rgba(255,252,246,.08)');
-      bg.addColorStop(0.7, 'rgba(60,42,24,.04)');
-      bg.addColorStop(0.89, 'rgba(32,22,12,.24)');
-      bg.addColorStop(1, 'rgba(20,13,6,.46)');
+      bg.addColorStop(0.00, 'rgba(96,72,44,.34)');
+      bg.addColorStop(0.08, 'rgba(96,72,44,.10)');
+      bg.addColorStop(0.26, 'rgba(255,255,252,.54)');
+      bg.addColorStop(0.48, 'rgba(255,254,249,.22)');
+      bg.addColorStop(0.74, 'rgba(110,82,50,.05)');
+      bg.addColorStop(0.92, 'rgba(96,72,44,.18)');
+      bg.addColorStop(1.00, 'rgba(52,38,20,.38)');
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, pw, ph);
 
     // soft darkening at the very top and bottom of the curled sheet
     const vg = ctx.createLinearGradient(0, 0, 0, ph);
-    vg.addColorStop(0, dark ? 'rgba(0,0,0,.34)' : 'rgba(30,20,10,.2)');
-    vg.addColorStop(0.09, 'rgba(0,0,0,0)');
-    vg.addColorStop(0.91, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, dark ? 'rgba(0,0,0,.38)' : 'rgba(30,20,10,.24)');
+    vg.addColorStop(0, dark ? 'rgba(0,0,0,.34)' : 'rgba(60,42,24,.18)');
+    vg.addColorStop(0.10, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.90, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, dark ? 'rgba(0,0,0,.38)' : 'rgba(60,42,24,.2)');
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, pw, ph);
     ctx.restore();
 
-    // outer paper edge (subtle line + glint)
+    // outer paper edge (subtle shadow line + glint just inside it)
+    const inX = rev ? -1.3 : 1.3;
     ctx.save();
     ctx.beginPath();
-    let first = true;
-    for (let y = 0; y <= ph; y += 4) {
-      const gy = curlGeometry(y, f, sLean, ph, pw, k, rev);
-      if (gy.b < 0.3) continue;
-      const x = rev ? gy.foldY + gy.b : gy.foldY - gy.b;
-      if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = dark ? 'rgba(255,240,220,.18)' : 'rgba(255,255,255,.5)';
+    ctx.moveTo(samples[0].outer, samples[0].y);
+    for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].outer, samples[i].y);
+    ctx.strokeStyle = dark ? 'rgba(0,0,0,.55)' : 'rgba(84,62,36,.4)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(samples[0].outer + inX, samples[0].y);
+    for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].outer + inX, samples[i].y);
+    ctx.strokeStyle = dark ? 'rgba(255,235,210,.14)' : 'rgba(255,255,255,.55)';
     ctx.lineWidth = 0.9;
     ctx.stroke();
     ctx.restore();
   }
 
-  // 5 · crisp fold edge (paper thickness catches the light)
-  if (p <= 0.0005) return;
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(foldTop, 0);
-  ctx.lineTo(foldBottom, ph);
-  ctx.strokeStyle = dark ? 'rgba(255,236,210,.28)' : 'rgba(255,255,255,.72)';
-  ctx.lineWidth = 1.15;
-  ctx.stroke();
-  ctx.beginPath();
-  const edgeOff = rev ? 1.2 : -1.2;
-  ctx.moveTo(foldTop + edgeOff, 0);
-  ctx.lineTo(foldBottom + edgeOff, ph);
-  ctx.strokeStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(40,28,14,.2)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-  ctx.restore();
+  // 5 · crisp crease along the fold
+  if (p > 0.0005) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(foldTop, 0);
+    ctx.lineTo(foldBottom, ph);
+    ctx.strokeStyle = dark ? 'rgba(255,236,210,.28)' : 'rgba(255,255,255,.72)';
+    ctx.lineWidth = 1.15;
+    ctx.stroke();
+    ctx.beginPath();
+    const edgeOff = rev ? 1.1 : -1.1;
+    ctx.moveTo(foldTop + edgeOff, 0);
+    ctx.lineTo(foldBottom + edgeOff, ph);
+    ctx.strokeStyle = dark ? 'rgba(0,0,0,.48)' : 'rgba(40,28,14,.2)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 /* ---------- canvas setup ---------- */
@@ -373,6 +387,7 @@ function cleanupTurn(keepUnder) {
   closeCurlCanvas();
   if (keepUnder) turnUnderShown = false;
   else restoreTurnPage();
+  updateArrows();
 }
 
 function finishTurn(dir, snaps) {
@@ -393,10 +408,11 @@ function programmaticTurn(dir) {
     activeDrag = null;
     openCurlCanvas(snaps);
     const start = performance.now();
-    const duration = 860;
+    const duration = 720;
     const turn = { dir, snaps, progress: 0, anchorY: 0.5, raf: 0 };
     activeTurn = turn;
     const tick = (now) => {
+      if (activeTurn !== turn) return;
       const t = clamp((now - start) / duration, 0, 1);
       const p = easeInOutCubic(t);
       turn.progress = p;
@@ -480,7 +496,7 @@ function animateDragRelease(session) {
     else cleanupTurn();
     return;
   }
-  const duration = 260 + 260 * Math.abs(to - from);
+  const duration = 260 + 300 * Math.abs(to - from);
   const ease = to === 0 ? easeOutCubic : easeInOutCubic;
   const start = performance.now();
   const tick = (now) => {

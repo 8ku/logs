@@ -254,6 +254,106 @@ function statsData(tab, offset) {
   return weekStatsData(offset);
 }
 
+/* ---------- calendar views (week / month / year) ---------- */
+function statsDayAria(ds) {
+  const p = dateParts(ds);
+  return `${p.y}年${p.m}月${p.d}日 ${WEEK_CN[p.wd]}${ds === todayStr() ? '，今天' : ''}${getEntry(ds) ? '，有日记' : '，空白'}`;
+}
+function statsDayTitle(ds) {
+  const p = dateParts(ds), e = getEntry(ds);
+  if (!e) return `${p.m}月${p.d}日 ${WEEK_CN[p.wd]} · 空白，点击补写`;
+  return `${p.m}月${p.d}日 ${WEEK_CN[p.wd]} · ${e.title.trim() || '有日记'}`;
+}
+function statsCalLegendHTML(data) {
+  return `<div class="stats-cal-legend">
+    <span><i class="sc-legend-dot"></i>有日记</span>
+    <span><i class="sc-legend-ring"></i>今天</span>
+    <span><i class="sc-legend-sq"></i>当前页</span>
+    <span class="sc-legend-count">${data.count} 篇</span>
+  </div>`;
+}
+
+function statsWeekCalHTML(data) {
+  const today = todayStr();
+  let cells = '';
+  for (let i = 0; i < 7; i++) {
+    const ds = addDays(data.start, i);
+    const p = dateParts(ds), e = getEntry(ds);
+    const cls = ['sc-week-cell'];
+    if (e) cls.push('has-entry');
+    if (ds === today) cls.push('is-today');
+    if (ds === state.currentDate) cls.push('is-current');
+    if (ds > today && !e) cls.push('is-future');
+    const wknd = (i === 0 || i === 6) ? ' is-weekend' : '';
+    cells += `<button type="button" class="${cls.join(' ')}" data-stats-date="${ds}" aria-label="${escapeAttr(statsDayAria(ds))}" title="${escapeAttr(statsDayTitle(ds))}">
+      <span class="sc-dow${wknd}">${WEEK_SHORT[i]}</span>
+      <span class="sc-num">${p.d}</span>
+      <span class="sc-foot">${e ? `<span class="sc-wx">${weatherIcon(e.weather)}</span>` : '<i class="sc-empty-dot" aria-hidden="true"></i>'}</span>
+    </button>`;
+  }
+  return `<div class="stats-cal is-week" role="group" aria-label="${escapeAttr(data.label + ' 周历')}">${cells}</div>${statsCalLegendHTML(data)}`;
+}
+
+function statsMonthCalHTML(data) {
+  const first = parseDate(data.start);
+  const y = first.getFullYear(), m = first.getMonth();
+  const startOffset = (first.getDay() + 6) % 7;
+  const gridStart = addDays(data.start, -startOffset);
+  const daysInMonth = parseDate(data.end).getDate();
+  const total = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+  const today = todayStr();
+  let cells = '';
+  for (let i = 0; i < total; i++) {
+    const ds = addDays(gridStart, i);
+    const p = dateParts(ds), e = getEntry(ds);
+    const out = p.m !== m + 1 || p.y !== y;
+    const cls = ['sc-month-cell'];
+    if (out) cls.push('is-out');
+    if (e) cls.push('has-entry');
+    if (ds === today) cls.push('is-today');
+    if (ds === state.currentDate) cls.push('is-current');
+    if (!out && ds > today && !e) cls.push('is-future');
+    cells += `<button type="button" class="${cls.join(' ')}" data-stats-date="${ds}" aria-label="${escapeAttr(statsDayAria(ds))}" title="${escapeAttr(statsDayTitle(ds))}">
+      <span class="sc-mnum">${p.d}</span>${e ? '<i class="sc-mdot" aria-hidden="true"></i>' : ''}
+    </button>`;
+  }
+  return `<div class="stats-cal is-month" role="group" aria-label="${escapeAttr(data.label + ' 月历')}">
+    <div class="sc-weekdays" aria-hidden="true">${WEEK_SHORT.map((w, i) => `<span${i === 0 || i === 6 ? ' class="is-weekend"' : ''}>${w}</span>`).join('')}</div>
+    <div class="sc-month-grid">${cells}</div>
+  </div>${statsCalLegendHTML(data)}`;
+}
+
+function statsYearCalHTML(data) {
+  const y = parseDate(data.start).getFullYear();
+  const today = todayStr();
+  let months = '';
+  for (let m = 1; m <= 12; m++) {
+    const first = new Date(y, m - 1, 1, 12);
+    const daysInMonth = new Date(y, m, 0, 12).getDate();
+    const offset = (first.getDay() + 6) % 7;
+    const prefix = `${y}-${pad2(m)}`;
+    let cells = '';
+    for (let i = 0; i < offset; i++) cells += '<span class="sc-mini-blank" aria-hidden="true"></span>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${prefix}-${pad2(d)}`;
+      const e = getEntry(ds);
+      const cls = ['sc-mini-day'];
+      if (e) cls.push('has-entry');
+      if (ds === today) cls.push('is-today');
+      if (ds === state.currentDate) cls.push('is-current');
+      if (ds > today && !e) cls.push('is-future');
+      cells += `<button type="button" class="${cls.join(' ')}" data-stats-date="${ds}" aria-label="${escapeAttr(statsDayAria(ds))}" title="${escapeAttr(statsDayTitle(ds))}"><span>${d}</span></button>`;
+    }
+    const count = data.buckets[m - 1].count;
+    months += `<div class="sc-mini">
+      <div class="sc-mini-head" title="${y}年${m}月 · ${count} 篇"><span class="sc-mini-name">${m}月</span><span class="sc-mini-count">${count ? count + ' 篇' : ''}</span></div>
+      <div class="sc-mini-week" aria-hidden="true">${WEEK_SHORT.map(w => `<span>${w}</span>`).join('')}</div>
+      <div class="sc-mini-grid">${cells}</div>
+    </div>`;
+  }
+  return `<div class="stats-cal is-year" role="group" aria-label="${escapeAttr(data.label + ' 年历')}">${months}</div>${statsCalLegendHTML(data)}`;
+}
+
 function statsBodyHTML() {
   const tab = state.stats.tab, offset = state.stats.offset;
   const data = statsData(tab, offset);
@@ -289,6 +389,20 @@ function statsBodyHTML() {
   }).join('');
 
   const chartLabel = data.buckets.map(b => b.title).join('；');
+  const view = state.stats.view === 'chart' ? 'chart' : 'calendar';
+  const viewToggle = `<div class="stats-view-toggle" role="tablist" aria-label="统计视图">
+    <button type="button" role="tab" aria-selected="${view === 'chart'}" class="${view === 'chart' ? 'is-active' : ''}" data-stats-view="chart"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 14.5v-5M9 14.5v-11M13.5 14.5v-7"/></svg>图表</button>
+    <button type="button" role="tab" aria-selected="${view === 'calendar'}" class="${view === 'calendar' ? 'is-active' : ''}" data-stats-view="calendar"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.6" y="3.8" width="12.8" height="11.4" rx="2.2"/><path d="M2.6 7.4h12.8M6 2.3v3M12 2.3v3"/></svg>日历</button>
+  </div>`;
+  const cardTitle = view === 'chart'
+    ? (tab === 'week' ? '每日篇数' : tab === 'month' ? '每周篇数' : '每月篇数')
+    : (tab === 'week' ? '周历' : tab === 'month' ? '月历' : '年历');
+  const cardBody = view === 'calendar'
+    ? (tab === 'week' ? statsWeekCalHTML(data) : tab === 'month' ? statsMonthCalHTML(data) : statsYearCalHTML(data))
+    : `<div class="stats-chart ${data.chartClass}" role="img" aria-label="${escapeAttr(data.context + '日记篇数：' + chartLabel)}">
+        <div class="chart-gridlines" aria-hidden="true"><span></span><span></span><span></span></div>
+        ${bars}
+      </div>`;
 
   return `
     <div class="stats-toprow">
@@ -311,10 +425,11 @@ function statsBodyHTML() {
       <p class="stats-sub">${subLine}</p>
     </div>
     <div class="stats-chart-card">
-      <div class="stats-chart ${data.chartClass}" role="img" aria-label="${escapeAttr(data.context + '日记篇数：' + chartLabel)}">
-        <div class="chart-gridlines" aria-hidden="true"><span></span><span></span><span></span></div>
-        ${bars}
+      <div class="stats-card-head">
+        <span class="stats-card-title">${cardTitle}</span>
+        ${viewToggle}
       </div>
+      ${cardBody}
     </div>
     <div class="stats-mini">
       <div class="mini-card"><span class="mini-label">连续记录</span><span class="mini-val">${fmt(currentStreak())}<small>天</small></span></div>
@@ -349,7 +464,13 @@ function openStats() {
         const tabBtn = e.target.closest('[data-stats-tab]');
         if (tabBtn) {
           const key = tabBtn.dataset.statsTab;
-          if (key !== state.stats.tab) { state.stats.tab = key; state.stats.offset = 0; paint(); }
+          if (key !== state.stats.tab) { state.stats.tab = key; state.stats.offset = 0; paint(); sheet.scrollTop = 0; }
+          return;
+        }
+        const viewBtn = e.target.closest('[data-stats-view]');
+        if (viewBtn) {
+          const key = viewBtn.dataset.statsView;
+          if (key !== state.stats.view) { state.stats.view = key; paint(); }
           return;
         }
         const nav = e.target.closest('[data-stats-nav]');
@@ -363,6 +484,14 @@ function openStats() {
         if (e.target.closest('[data-stats-reset]')) {
           state.stats.offset = 0;
           paint();
+          return;
+        }
+        const day = e.target.closest('[data-stats-date]');
+        if (day) {
+          const date = day.dataset.statsDate;
+          closeModal(false);
+          if (getEntry(date)) navigateToDate(date);
+          else openNewModal(date);
         }
       });
     }

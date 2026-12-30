@@ -290,7 +290,13 @@
   }
   .stats-head { margin-bottom: 14px; }
   .stats-head h2 { font-size: 23px; }
-  .stats-toprow { gap: 10px; margin-bottom: 18px; }
+  .stats-toprow {
+    top: calc(-18px - var(--safe-top));
+    gap: 10px;
+    margin: calc(-14px - var(--safe-top)) -18px 10px;
+    padding: calc(14px + var(--safe-top)) 18px 8px;
+  }
+  .stats-toprow::after { height: 10px; }
   .segmented { width: 100%; }
   .segmented button { flex: 1; min-width: 0; height: 38px; padding: 0; letter-spacing: .2em; padding-left: .2em; }
   .period-nav { width: 100%; justify-content: space-between; }
@@ -300,7 +306,10 @@
   .stats-number { font-size: 64px; }
   .stats-context { font-size: 16px; }
   .stats-sub { text-align: left; margin: 0; flex-basis: 100%; }
-  .stats-chart-card { padding: 18px 10px 10px; border-radius: 16px; margin-bottom: 11px; }
+  .stats-chart-card { padding: 12px 10px 10px; border-radius: 16px; margin-bottom: 11px; }
+  .stats-card-head { margin-bottom: 8px; }
+  .stats-card-title { font-size: 12px; letter-spacing: .12em; }
+  .stats-view-toggle button { height: 26px; padding: 0 9px 0 7px; font-size: 10.5px; }
   .stats-chart { height: 164px; gap: 6px; padding-left: 0; padding-right: 0; }
   .chart-gridlines { top: 16px; bottom: 44px; left: 0; right: 0; }
   .bar-track { width: 100%; }
@@ -317,6 +326,22 @@
   .stats-chart.yearly .bar-value { font-size: 9px; top: -18px; }
   .stats-chart.yearly .bar-label { font-size: 8px; letter-spacing: 0; }
   .bar-col.show-value-year .bar-value { display: none; }
+  /* stats calendar views */
+  .stats-cal.is-week { gap: 4px; padding-top: 2px; }
+  .sc-week-cell { height: 96px; gap: 4px; border-radius: 12px; }
+  .sc-week-cell .sc-dow { font-size: 9.5px; letter-spacing: .06em; padding-left: .06em; }
+  .sc-week-cell .sc-num { font-size: 25px; }
+  .sc-week-cell .sc-foot { height: 19px; }
+  .sc-week-cell .sc-wx .w-icon { width: 19px; height: 19px; }
+  .sc-weekdays span { font-size: 10px; }
+  .stats-cal.is-month .sc-weekdays { margin-bottom: 0; }
+  .sc-month-cell { height: 40px; font-size: 14px; }
+  .sc-month-cell.is-today::before { inset: 3px 4px; }
+  .stats-cal.is-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sc-mini { padding: 9px 8px 8px; border-radius: 12px; }
+  .sc-mini-blank, .sc-mini-day { height: 18px; }
+  .sc-mini-day { font-size: 10px; }
+  .stats-cal-legend { gap: 10px; margin-top: 10px; font-size: 10px; }
   .stats-mini { gap: 7px; }
   .mini-card { padding: 11px 10px 10px; border-radius: 13px; }
   .mini-label { font-size: 9.5px; letter-spacing: .05em; }
@@ -332,6 +357,13 @@
   .data-tile b { font-size: 14px; }
   .data-tile small { font-size: 10px; }
   .drop-zone { margin-bottom: 10px; }
+}
+
+/* narrow phones: yearly mini-calendars in two columns */
+@media (max-width: 440px) {
+  .stats-cal.is-year { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-mini-blank, .sc-mini-day { height: 20px; }
+  .sc-mini-day { font-size: 10.5px; }
 }
 
 /* very small phones */
