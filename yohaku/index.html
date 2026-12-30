@@ -2454,7 +2454,7 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .tool-btn { height: 38px; padding: 0 6px; font-size: 12px; gap: 4px; }
   .tool-btn.tool-hl { padding-right: 3px; }
   .tool-caret { height: 38px; width: 18px; }
-  .editor-wrap { padding: 12px 18px 20px 27px; min-height: 48%; }
+  .editor-wrap { padding: 12px 18px 8px 27px; min-height: 48%; }
   .editor { font-size: 16px; line-height: 2; min-height: 160px; }
   .editor-tip { font-size: 10px; letter-spacing: .03em; margin-top: 12px; }
   .hl-pop { width: 232px; }
@@ -4013,7 +4013,6 @@ function editPageHTML(entry, pageNo, total) {
       </div>
       <div class="editor-wrap">
         <textarea id="editor" class="editor" spellcheck="false" placeholder="今天发生了什么？&#10;&#10;支持 Markdown：**加粗**、==高亮==、&lt;u&gt;下划线&lt;/u&gt;、[链接](https://example.com)" aria-label="日记正文">${escapeHtml(entry.content)}</textarea>
-        <div class="editor-tip">内容会自动保存 · 选中文字后点击上方按钮格式化</div>
       </div>
     </div>
     <footer class="page-foot">

@@ -104,7 +104,6 @@ function editPageHTML(entry, pageNo, total) {
       </div>
       <div class="editor-wrap">
         <textarea id="editor" class="editor" spellcheck="false" placeholder="今天发生了什么？&#10;&#10;支持 Markdown：**加粗**、==高亮==、&lt;u&gt;下划线&lt;/u&gt;、[链接](https://example.com)" aria-label="日记正文">${escapeHtml(entry.content)}</textarea>
-        <div class="editor-tip">内容会自动保存 · 选中文字后点击上方按钮格式化</div>
       </div>
     </div>
     <footer class="page-foot">
