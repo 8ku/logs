@@ -39,7 +39,9 @@ function snapshotRoot(el, W, H) {
   }
   root.setAttribute('style', parts.join(';'));
   const styleEl = document.createElementNS(XHTML_NS, 'style');
-  styleEl.textContent = getCssText();
+  // SVG images cannot load external resources; strip remote @font-face rules so a
+  // pending/blocked web-font request can never stall or break the snapshot.
+  styleEl.textContent = getCssText().replace(/@font-face\s*\{[^}]*\}/gi, '');
   root.appendChild(styleEl);
 
   const clone = el.cloneNode(true);
@@ -105,27 +107,32 @@ function captureTurnSnapshots(dir) {
   if (!currentEl) return Promise.reject(new Error('No current page'));
 
   // The sheet being turned is always the current page; the page underneath is always the target.
+  // Only the sheet is rasterized: the revealed page stays in the DOM, so it is always full-size,
+  // crisp, and rendered with the real web font instead of a snapshot.
   // Direction only flips the geometry inside drawCurlFrame().
-  const sheetEl = currentEl;
-  const tempHolder = document.createElement('div');
-  tempHolder.style.cssText = 'position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;visibility:visible;';
-  tempHolder.innerHTML = displayPageHTML(targetEntry, idx + dir + 1, list.length, { noEnter: true });
-  book.appendChild(tempHolder);
-  const underEl = tempHolder.firstElementChild;
+  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet }));
+}
 
-  // force layout for the temporary page
-  void tempHolder.offsetWidth;
+let turnUnderShown = false;
 
-  return Promise.all([
-    rasterizeElement(sheetEl, W, H, dpr),
-    rasterizeElement(underEl, W, H, dpr)
-  ]).then(([sheet, under]) => {
-    if (tempHolder && tempHolder.parentNode) tempHolder.remove();
-    return { dir, W, H, dpr, sheet, under };
-  }).catch(err => {
-    if (tempHolder && tempHolder.parentNode) tempHolder.remove();
-    throw err;
-  });
+function showTurnUnderPage(dir) {
+  const host = $('#pageHost');
+  const list = sortedEntries();
+  const idx = list.findIndex(e => e.date === state.currentDate);
+  const target = list[idx + dir];
+  if (!host || !target) return false;
+  host.innerHTML = displayPageHTML(target, idx + dir + 1, list.length, { noEnter: true });
+  const sc = host.querySelector('.page-scroll');
+  if (sc) sc.scrollTop = 0;
+  turnUnderShown = true;
+  return true;
+}
+
+function restoreTurnPage() {
+  if (!turnUnderShown) return;
+  turnUnderShown = false;
+  const cur = $('#pageHost .page');
+  if (!cur || cur.dataset.date !== state.currentDate) renderPage();
 }
 
 /* ---------- curl geometry ---------- */
@@ -146,21 +153,22 @@ function curlGeometry(y, f, lean, H, W, k, rev) {
 function drawCurlFrame(snaps, p, anchorY) {
   const canvas = $('#turnCanvas');
   if (!canvas) return;
-  const { W, H, dpr, sheet, under, dir } = snaps;
+  const { W, H, dpr, sheet, dir } = snaps;
   const ctx = canvas.getContext('2d');
   const dw = canvas.width, dh = canvas.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, dw, dh);
 
-  if (p <= 0.0005) return;
+  if (p < 0) return;
 
   // Work in CSS-pixel coordinates; the transform maps onto the HiDPI canvas.
+  // The canvas stays transparent where the sheet has been peeled away: the live
+  // target page in #pageHost shows through with its real fonts and layout.
   const pw = W, ph = H;
   const dprX = dw / pw;
   const dprY = dh / ph;
   ctx.setTransform(dprX, 0, 0, dprY, 0, 0);
-  ctx.drawImage(under, 0, 0, pw, ph);
-  // Fully turned: show only the target page, which is committed right after this frame.
+  // Fully turned: the live target page underneath is already in place.
   if (p >= 0.9995) return;
 
   // dir = +1: fold sweeps right -> left (next page is revealed on the right).
@@ -212,13 +220,15 @@ function drawCurlFrame(snaps, p, anchorY) {
   ctx.clip();
   ctx.drawImage(sheet, 0, 0, pw, ph);
   // gentle darkening near the curl
-  const sA = rev ? Math.min(pw, f + pw * 0.1) : Math.max(0, f - pw * 0.1);
-  const sB = rev ? Math.min(pw, f) : Math.max(0, f);
-  const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
-  frontShade.addColorStop(0, 'rgba(20,14,8,0)');
-  frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(20,14,8,.12)');
-  ctx.fillStyle = frontShade;
-  ctx.fillRect(0, 0, pw, ph);
+  if (p > 0.0005) {
+    const sA = rev ? Math.min(pw, f + pw * 0.1) : Math.max(0, f - pw * 0.1);
+    const sB = rev ? Math.min(pw, f) : Math.max(0, f);
+    const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
+    frontShade.addColorStop(0, 'rgba(20,14,8,0)');
+    frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(20,14,8,.12)');
+    ctx.fillStyle = frontShade;
+    ctx.fillRect(0, 0, pw, ph);
+  }
   ctx.restore();
 
   // 3 · the rolled-back sheet (mirrored, foreshortened, lit)
@@ -317,6 +327,7 @@ function drawCurlFrame(snaps, p, anchorY) {
   }
 
   // 5 · crisp fold edge (paper thickness catches the light)
+  if (p <= 0.0005) return;
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(foldTop, 0);
@@ -339,6 +350,7 @@ function openCurlCanvas(snaps) {
   const canvas = $('#turnCanvas');
   canvas.width = Math.round(snaps.W * snaps.dpr);
   canvas.height = Math.round(snaps.H * snaps.dpr);
+  if (!showTurnUnderPage(snaps.dir)) return;
   canvas.classList.add('is-on');
   drawCurlFrame(snaps, 0, 0.5);
 }
@@ -354,15 +366,17 @@ function closeCurlCanvas() {
 function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
-function cleanupTurn() {
+function cleanupTurn(keepUnder) {
   if (activeTurn && activeTurn.raf) cancelAnimationFrame(activeTurn.raf);
   activeTurn = null;
   activeDrag = null;
   closeCurlCanvas();
+  if (keepUnder) turnUnderShown = false;
+  else restoreTurnPage();
 }
 
 function finishTurn(dir, snaps) {
-  cleanupTurn();
+  cleanupTurn(true);
   applyTurnCommit(dir);
 }
 
@@ -501,7 +515,7 @@ function cancelTurnDrag(session, immediate) {
   session.cancelled = true;
   if (activeDrag === session) activeDrag = null;
   if (immediate || !session.ready) {
-    if (activeDrag == null) closeCurlCanvas();
+    if (activeDrag == null) { closeCurlCanvas(); restoreTurnPage(); }
   } else {
     // animate it back closed, but no longer tied to the pointer
     activeDrag = session;

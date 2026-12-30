@@ -1,6 +1,6 @@
 # 余白 YOHAKU · 日记
 
-一个离线可用、单文件、日式审美的中文日记应用。成品是根目录的 `index.html`（无 CDN、无外部字体、无依赖，双击即可使用）。
+一个离线可用、单文件、日式审美的中文日记应用。成品是根目录的 `index.html`（无 CDN、无第三方脚本依赖；衬线字体 Jigmo 为 GitHub 上的远程字体，首次加载需联网，失败时自动回退系统宋体）。
 
 ## 功能
 
@@ -24,14 +24,14 @@
 
 ## 开发与构建
 
-源码在 `yohaku/`，零依赖构建脚本会把样式和脚本内联进根目录的 `index.html`：
+源码就在本目录，零依赖构建脚本会把样式和脚本内联进同目录的 `index.html`（如果上一级目录里放着一份与旧构建完全相同的 `index.html`，也会一并同步）：
 
 ```bash
-node yohaku/build.mjs
+node build.mjs
 ```
 
-- `yohaku/template.html`：HTML 外壳
-- `yohaku/styles/`：`base.css`、`page.css`、`ui.css`、`responsive.css`
-- `yohaku/js/`：`01-core.js`（工具 / Markdown / 存储 / 示例）、`02-turn.js`（Canvas 卷页）、`03-page.js`（页面与编辑器）、`04-modals.js`（弹窗 / 天气 / 新建 / 链接 / 目录）、`05-search-stats.js`（搜索与统计）、`06-data.js`（导入导出）、`07-boot.js`（启动 / 主题 / 事件 / 快捷键）
+- `template.html`：HTML 外壳
+- `styles/`：`base.css`（含 GitHub 上的 Jigmo 远程字体声明）、`page.css`、`ui.css`、`responsive.css`
+- `js/`：`01-core.js`（工具 / Markdown / 存储 / 示例）、`02-turn.js`（Canvas 卷页）、`03-page.js`（页面与编辑器）、`04-modals.js`（弹窗 / 天气 / 新建 / 链接 / 目录）、`05-search-stats.js`（搜索与统计）、`06-data.js`（导入导出）、`07-boot.js`（启动 / 主题 / 事件 / 快捷键）
 
 本地预览可用 `node tests/serve.mjs`（默认 `http://localhost:8790`）。修改源码后请重新运行构建命令。

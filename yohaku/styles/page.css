@@ -419,23 +419,57 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 .edit-scroll > .edit-top,
 .edit-scroll > .editor-toolbar { flex: none; }
 .edit-top {
-  padding: clamp(20px, 3.6vh, 34px) clamp(20px, 4.2vw, 42px) 4px clamp(30px, 5.2vw, 54px);
+  padding: clamp(12px, 2.2vh, 20px) clamp(20px, 4.2vw, 42px) 2px clamp(30px, 5.2vw, 54px);
 }
+.edit-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+.edit-meta .weather-chip {
+  height: 32px;
+  padding: 0 10px 0 7px;
+  margin: 0;
+  font-size: 12px;
+}
+.edit-meta .weather-chip .w-icon { width: 22px; height: 22px; }
+.edit-date {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: .04em;
+  padding: 4px 2px 4px 0;
+  min-height: 34px;
+  outline: none;
+  cursor: pointer;
+  transition: color .16s ease;
+}
+.edit-date:hover,
+.edit-date:focus { color: var(--accent-deep); }
+.edit-date::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+.edit-date::-webkit-calendar-picker-indicator:hover { opacity: .85; }
 .page.is-editing .page::before { opacity: .7; }
 
 .title-input {
   display: block;
   width: 100%;
-  margin: 20px 0 8px;
-  padding: 2px 0 8px;
+  margin: 6px 0 4px;
+  padding: 2px 0 6px;
   border: 0;
   border-bottom: 1px solid var(--rule);
   border-radius: 0;
   background: transparent;
   font-family: var(--serif);
-  font-size: clamp(22px, 2.5vw, 28px);
+  font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.35;
   letter-spacing: .04em;
   color: var(--ink-strong);
   outline: none;
@@ -453,7 +487,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 9px clamp(16px, 3.6vw, 36px) 9px clamp(26px, 4.6vw, 48px);
+  padding: 6px clamp(16px, 3.6vw, 36px) 6px clamp(26px, 4.6vw, 48px);
   background: color-mix(in srgb, var(--paper) 91%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -468,7 +502,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   min-width: 0;
 }
 .tool-btn {
-  height: 36px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -499,7 +533,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 }
 .tool-caret {
   width: 20px;
-  height: 36px;
+  height: 34px;
   display: grid;
   place-items: center;
   border-radius: 4px 8px 8px 4px;
@@ -597,7 +631,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 .hl-pop-tip { margin: 9px 1px 0; font-size: 10.5px; line-height: 1.55; color: var(--ink-faint); letter-spacing: .02em; }
 
 .editor-wrap {
-  padding: 14px clamp(18px, 4vw, 40px) 24px clamp(28px, 5vw, 52px);
+  padding: 10px clamp(18px, 4vw, 40px) 20px clamp(28px, 5vw, 52px);
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;

@@ -11,6 +11,10 @@
   <meta name="apple-mobile-web-app-title" content="余白">
   <title>余白 · 日记</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B0472F'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' text-anchor='middle' fill='%23FBF5EA'%3E余%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="imgs/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="imgs/apple-touch-icon.png">
   <style>
 /* ---- base.css ---- */
 /* ============================================================
@@ -1095,23 +1099,57 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 .edit-scroll > .edit-top,
 .edit-scroll > .editor-toolbar { flex: none; }
 .edit-top {
-  padding: clamp(20px, 3.6vh, 34px) clamp(20px, 4.2vw, 42px) 4px clamp(30px, 5.2vw, 54px);
+  padding: clamp(12px, 2.2vh, 20px) clamp(20px, 4.2vw, 42px) 2px clamp(30px, 5.2vw, 54px);
 }
+.edit-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+.edit-meta .weather-chip {
+  height: 32px;
+  padding: 0 10px 0 7px;
+  margin: 0;
+  font-size: 12px;
+}
+.edit-meta .weather-chip .w-icon { width: 22px; height: 22px; }
+.edit-date {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: .04em;
+  padding: 4px 2px 4px 0;
+  min-height: 34px;
+  outline: none;
+  cursor: pointer;
+  transition: color .16s ease;
+}
+.edit-date:hover,
+.edit-date:focus { color: var(--accent-deep); }
+.edit-date::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+.edit-date::-webkit-calendar-picker-indicator:hover { opacity: .85; }
 .page.is-editing .page::before { opacity: .7; }
 
 .title-input {
   display: block;
   width: 100%;
-  margin: 20px 0 8px;
-  padding: 2px 0 8px;
+  margin: 6px 0 4px;
+  padding: 2px 0 6px;
   border: 0;
   border-bottom: 1px solid var(--rule);
   border-radius: 0;
   background: transparent;
   font-family: var(--serif);
-  font-size: clamp(22px, 2.5vw, 28px);
+  font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.35;
   letter-spacing: .04em;
   color: var(--ink-strong);
   outline: none;
@@ -1129,7 +1167,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 9px clamp(16px, 3.6vw, 36px) 9px clamp(26px, 4.6vw, 48px);
+  padding: 6px clamp(16px, 3.6vw, 36px) 6px clamp(26px, 4.6vw, 48px);
   background: color-mix(in srgb, var(--paper) 91%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -1144,7 +1182,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   min-width: 0;
 }
 .tool-btn {
-  height: 36px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1175,7 +1213,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 }
 .tool-caret {
   width: 20px;
-  height: 36px;
+  height: 34px;
   display: grid;
   place-items: center;
   border-radius: 4px 8px 8px 4px;
@@ -1273,7 +1311,7 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 .hl-pop-tip { margin: 9px 1px 0; font-size: 10.5px; line-height: 1.55; color: var(--ink-faint); letter-spacing: .02em; }
 
 .editor-wrap {
-  padding: 14px clamp(18px, 4vw, 40px) 24px clamp(28px, 5vw, 52px);
+  padding: 10px clamp(18px, 4vw, 40px) 20px clamp(28px, 5vw, 52px);
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -2376,6 +2414,53 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .editor-tip { font-size: 10px; letter-spacing: .03em; margin-top: 12px; }
   .hl-pop { width: 232px; }
 
+
+    /* ===== 手机端编辑：隐藏 topbar、压缩 edit-top，把高度让给正文 ===== */
+
+  /* 1) 编辑时隐藏 topbar，但把状态栏安全区补回来 */
+  .app.is-editing .topbar { display: none; }
+  .app.is-editing .stage {
+    padding-top: calc(6px + var(--safe-top));
+    padding-bottom: 6px;
+    gap: 6px;
+  }
+
+  /* 2) 手机编辑：隐藏大号日期头，换成一行紧凑的「日期 + 天气」 */
+  .app.is-editing .edit-top { padding: 4px 18px 0 27px; }
+  .app.is-editing .edit-top .page-head { display: none; }
+  .app.is-editing .edit-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .app.is-editing .edit-meta .weather-chip { height: 30px; font-size: 11.5px; padding: 0 9px 0 6px; margin: 0; }
+
+  .edit-date {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: .03em;
+    padding: 4px 0;
+    min-height: 34px;
+    outline: none;
+  }
+  .edit-date:focus { color: var(--accent-deep); }
+  .edit-date::-webkit-calendar-picker-indicator { opacity: .55; }
+
+  .app.is-editing .title-input {
+    margin: 2px 0 0;
+    padding: 4px 0 6px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+
+
   .dock {
     width: 100%;
     max-width: 560px;
@@ -3254,7 +3339,9 @@ function snapshotRoot(el, W, H) {
   }
   root.setAttribute('style', parts.join(';'));
   const styleEl = document.createElementNS(XHTML_NS, 'style');
-  styleEl.textContent = getCssText();
+  // SVG images cannot load external resources; strip remote @font-face rules so a
+  // pending/blocked web-font request can never stall or break the snapshot.
+  styleEl.textContent = getCssText().replace(/@font-face\s*\{[^}]*\}/gi, '');
   root.appendChild(styleEl);
 
   const clone = el.cloneNode(true);
@@ -3320,27 +3407,32 @@ function captureTurnSnapshots(dir) {
   if (!currentEl) return Promise.reject(new Error('No current page'));
 
   // The sheet being turned is always the current page; the page underneath is always the target.
+  // Only the sheet is rasterized: the revealed page stays in the DOM, so it is always full-size,
+  // crisp, and rendered with the real web font instead of a snapshot.
   // Direction only flips the geometry inside drawCurlFrame().
-  const sheetEl = currentEl;
-  const tempHolder = document.createElement('div');
-  tempHolder.style.cssText = 'position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;visibility:visible;';
-  tempHolder.innerHTML = displayPageHTML(targetEntry, idx + dir + 1, list.length, { noEnter: true });
-  book.appendChild(tempHolder);
-  const underEl = tempHolder.firstElementChild;
+  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet }));
+}
 
-  // force layout for the temporary page
-  void tempHolder.offsetWidth;
+let turnUnderShown = false;
 
-  return Promise.all([
-    rasterizeElement(sheetEl, W, H, dpr),
-    rasterizeElement(underEl, W, H, dpr)
-  ]).then(([sheet, under]) => {
-    if (tempHolder && tempHolder.parentNode) tempHolder.remove();
-    return { dir, W, H, dpr, sheet, under };
-  }).catch(err => {
-    if (tempHolder && tempHolder.parentNode) tempHolder.remove();
-    throw err;
-  });
+function showTurnUnderPage(dir) {
+  const host = $('#pageHost');
+  const list = sortedEntries();
+  const idx = list.findIndex(e => e.date === state.currentDate);
+  const target = list[idx + dir];
+  if (!host || !target) return false;
+  host.innerHTML = displayPageHTML(target, idx + dir + 1, list.length, { noEnter: true });
+  const sc = host.querySelector('.page-scroll');
+  if (sc) sc.scrollTop = 0;
+  turnUnderShown = true;
+  return true;
+}
+
+function restoreTurnPage() {
+  if (!turnUnderShown) return;
+  turnUnderShown = false;
+  const cur = $('#pageHost .page');
+  if (!cur || cur.dataset.date !== state.currentDate) renderPage();
 }
 
 /* ---------- curl geometry ---------- */
@@ -3361,21 +3453,22 @@ function curlGeometry(y, f, lean, H, W, k, rev) {
 function drawCurlFrame(snaps, p, anchorY) {
   const canvas = $('#turnCanvas');
   if (!canvas) return;
-  const { W, H, dpr, sheet, under, dir } = snaps;
+  const { W, H, dpr, sheet, dir } = snaps;
   const ctx = canvas.getContext('2d');
   const dw = canvas.width, dh = canvas.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, dw, dh);
 
-  if (p <= 0.0005) return;
+  if (p < 0) return;
 
   // Work in CSS-pixel coordinates; the transform maps onto the HiDPI canvas.
+  // The canvas stays transparent where the sheet has been peeled away: the live
+  // target page in #pageHost shows through with its real fonts and layout.
   const pw = W, ph = H;
   const dprX = dw / pw;
   const dprY = dh / ph;
   ctx.setTransform(dprX, 0, 0, dprY, 0, 0);
-  ctx.drawImage(under, 0, 0, pw, ph);
-  // Fully turned: show only the target page, which is committed right after this frame.
+  // Fully turned: the live target page underneath is already in place.
   if (p >= 0.9995) return;
 
   // dir = +1: fold sweeps right -> left (next page is revealed on the right).
@@ -3427,13 +3520,15 @@ function drawCurlFrame(snaps, p, anchorY) {
   ctx.clip();
   ctx.drawImage(sheet, 0, 0, pw, ph);
   // gentle darkening near the curl
-  const sA = rev ? Math.min(pw, f + pw * 0.1) : Math.max(0, f - pw * 0.1);
-  const sB = rev ? Math.min(pw, f) : Math.max(0, f);
-  const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
-  frontShade.addColorStop(0, 'rgba(20,14,8,0)');
-  frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(20,14,8,.12)');
-  ctx.fillStyle = frontShade;
-  ctx.fillRect(0, 0, pw, ph);
+  if (p > 0.0005) {
+    const sA = rev ? Math.min(pw, f + pw * 0.1) : Math.max(0, f - pw * 0.1);
+    const sB = rev ? Math.min(pw, f) : Math.max(0, f);
+    const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
+    frontShade.addColorStop(0, 'rgba(20,14,8,0)');
+    frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(20,14,8,.12)');
+    ctx.fillStyle = frontShade;
+    ctx.fillRect(0, 0, pw, ph);
+  }
   ctx.restore();
 
   // 3 · the rolled-back sheet (mirrored, foreshortened, lit)
@@ -3532,6 +3627,7 @@ function drawCurlFrame(snaps, p, anchorY) {
   }
 
   // 5 · crisp fold edge (paper thickness catches the light)
+  if (p <= 0.0005) return;
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(foldTop, 0);
@@ -3554,6 +3650,7 @@ function openCurlCanvas(snaps) {
   const canvas = $('#turnCanvas');
   canvas.width = Math.round(snaps.W * snaps.dpr);
   canvas.height = Math.round(snaps.H * snaps.dpr);
+  if (!showTurnUnderPage(snaps.dir)) return;
   canvas.classList.add('is-on');
   drawCurlFrame(snaps, 0, 0.5);
 }
@@ -3569,15 +3666,17 @@ function closeCurlCanvas() {
 function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
-function cleanupTurn() {
+function cleanupTurn(keepUnder) {
   if (activeTurn && activeTurn.raf) cancelAnimationFrame(activeTurn.raf);
   activeTurn = null;
   activeDrag = null;
   closeCurlCanvas();
+  if (keepUnder) turnUnderShown = false;
+  else restoreTurnPage();
 }
 
 function finishTurn(dir, snaps) {
-  cleanupTurn();
+  cleanupTurn(true);
   applyTurnCommit(dir);
 }
 
@@ -3716,7 +3815,7 @@ function cancelTurnDrag(session, immediate) {
   session.cancelled = true;
   if (activeDrag === session) activeDrag = null;
   if (immediate || !session.ready) {
-    if (activeDrag == null) closeCurlCanvas();
+    if (activeDrag == null) { closeCurlCanvas(); restoreTurnPage(); }
   } else {
     // animate it back closed, but no longer tied to the pointer
     activeDrag = session;
@@ -3812,7 +3911,10 @@ function editPageHTML(entry, pageNo, total) {
   return `<div class="page is-editing" data-date="${entry.date}">
     <div class="page-scroll edit-scroll" id="editScroll">
       <div class="edit-top">
-        ${pageHeadHTML(entry, true)}
+        <div class="edit-meta">
+          <input type="date" class="edit-date" id="editDate" value="${entry.date}" min="1900-01-01" max="2100-12-31" aria-label="修改这一页的日期" title="修改这一页的日期">
+          ${weatherChipHTML(entry.weather, true)}
+        </div>
         <input class="title-input" id="titleInput" type="text" maxlength="80" placeholder="无题 · 标题可留空" value="${escapeAttr(entry.title)}" aria-label="日记标题" autocomplete="off" enterkeyhint="next">
       </div>
       <div class="editor-toolbar" role="toolbar" aria-label="文字格式工具">
@@ -3875,6 +3977,7 @@ function renderPage(opts = {}) {
   if (pageEl && enter) pageEl.classList.add('enter');
 
   $('#bookWrap').parentElement.classList.toggle('is-editing', !!state.editing && !!entry);
+  $('#app').classList.toggle('is-editing', !!state.editing && !!entry);
   document.title = entry
     ? `${entry.title.trim() || cnMonthDay(entry.date)} · 余白`
     : '余白 · 日记';
@@ -4070,6 +4173,30 @@ function createEntry(date) {
   rememberLastDate();
   renderAll({ focusEditor: true, selection: { start: 0, end: 0 } });
   return entry;
+}
+
+function changeEntryDate(newDate, input) {
+  const entry = currentEntry();
+  if (!entry || !state.editing) return;
+  if (!isValidDate(newDate)) { if (input) input.value = entry.date; return; }
+  if (newDate === entry.date) return;
+  if (getEntry(newDate)) {
+    if (input) input.value = entry.date;
+    showToast(`${cnMonthDay(newDate)} 已经有日记了，请换一天`);
+    return;
+  }
+  const ta = getEditor();
+  const sel = ta ? { start: ta.selectionStart, end: ta.selectionEnd } : { start: 0, end: 0 };
+  const sc = $('#editScroll');
+  const scrollTop = sc ? sc.scrollTop : 0;
+  entry.date = newDate;
+  entry.updatedAt = new Date().toISOString();
+  state.entries.sort((a, b) => a.date.localeCompare(b.date));
+  state.currentDate = newDate;
+  persistNow();
+  rememberLastDate();
+  renderAll({ focusEditor: true, selection: sel, scrollTop });
+  showToast(`这一页已改到 ${cnMonthDay(newDate)}`);
 }
 
 function applyWeatherChoice(key) {
@@ -5764,11 +5891,16 @@ function bindGlobalEvents() {
       if (e.target && e.target.id === 'editor') rememberEditorSelection(e.target);
     }, true);
   });
+
+    host.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'editDate') changeEntryDate(e.target.value, e.target);
+  });
+
   document.addEventListener('selectionchange', () => {
     const ta = getEditor();
     if (ta && document.activeElement === ta) rememberEditorSelection(ta);
   });
-
+  
   // paste plain text into title to avoid stray markup / newlines
   host.addEventListener('keydown', (e) => {
     if (e.target && e.target.id === 'titleInput' && e.key === 'Enter') {
@@ -5813,7 +5945,13 @@ function bindGlobalEvents() {
   window.addEventListener('resize', scheduleViewportSync);
   window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 120));
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', scheduleViewportSync);
+    const syncAppH = () => {
+      const h = window.visualViewport.height + 'px';
+      if (state.editing && window.innerWidth <= 760) document.documentElement.style.setProperty('--app-h', h);
+      else document.documentElement.style.removeProperty('--app-h');
+    };
+    window.visualViewport.addEventListener('resize', syncAppH);
+    window.visualViewport.addEventListener('scroll', syncAppH);
   }
 }
 

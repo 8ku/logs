@@ -186,11 +186,16 @@ function bindGlobalEvents() {
       if (e.target && e.target.id === 'editor') rememberEditorSelection(e.target);
     }, true);
   });
+
+    host.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'editDate') changeEntryDate(e.target.value, e.target);
+  });
+
   document.addEventListener('selectionchange', () => {
     const ta = getEditor();
     if (ta && document.activeElement === ta) rememberEditorSelection(ta);
   });
-
+  
   // paste plain text into title to avoid stray markup / newlines
   host.addEventListener('keydown', (e) => {
     if (e.target && e.target.id === 'titleInput' && e.key === 'Enter') {
@@ -235,7 +240,13 @@ function bindGlobalEvents() {
   window.addEventListener('resize', scheduleViewportSync);
   window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 120));
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', scheduleViewportSync);
+    const syncAppH = () => {
+      const h = window.visualViewport.height + 'px';
+      if (state.editing && window.innerWidth <= 760) document.documentElement.style.setProperty('--app-h', h);
+      else document.documentElement.style.removeProperty('--app-h');
+    };
+    window.visualViewport.addEventListener('resize', syncAppH);
+    window.visualViewport.addEventListener('scroll', syncAppH);
   }
 }
 

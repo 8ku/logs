@@ -104,6 +104,53 @@
   .editor-tip { font-size: 10px; letter-spacing: .03em; margin-top: 12px; }
   .hl-pop { width: 232px; }
 
+
+    /* ===== 手机端编辑：隐藏 topbar、压缩 edit-top，把高度让给正文 ===== */
+
+  /* 1) 编辑时隐藏 topbar，但把状态栏安全区补回来 */
+  .app.is-editing .topbar { display: none; }
+  .app.is-editing .stage {
+    padding-top: calc(6px + var(--safe-top));
+    padding-bottom: 6px;
+    gap: 6px;
+  }
+
+  /* 2) 手机编辑：隐藏大号日期头，换成一行紧凑的「日期 + 天气」 */
+  .app.is-editing .edit-top { padding: 4px 18px 0 27px; }
+  .app.is-editing .edit-top .page-head { display: none; }
+  .app.is-editing .edit-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .app.is-editing .edit-meta .weather-chip { height: 30px; font-size: 11.5px; padding: 0 9px 0 6px; margin: 0; }
+
+  .edit-date {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: .03em;
+    padding: 4px 0;
+    min-height: 34px;
+    outline: none;
+  }
+  .edit-date:focus { color: var(--accent-deep); }
+  .edit-date::-webkit-calendar-picker-indicator { opacity: .55; }
+
+  .app.is-editing .title-input {
+    margin: 2px 0 0;
+    padding: 4px 0 6px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+
+
   .dock {
     width: 100%;
     max-width: 560px;

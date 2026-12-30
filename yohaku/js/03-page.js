@@ -77,7 +77,10 @@ function editPageHTML(entry, pageNo, total) {
   return `<div class="page is-editing" data-date="${entry.date}">
     <div class="page-scroll edit-scroll" id="editScroll">
       <div class="edit-top">
-        ${pageHeadHTML(entry, true)}
+        <div class="edit-meta">
+          <input type="date" class="edit-date" id="editDate" value="${entry.date}" min="1900-01-01" max="2100-12-31" aria-label="修改这一页的日期" title="修改这一页的日期">
+          ${weatherChipHTML(entry.weather, true)}
+        </div>
         <input class="title-input" id="titleInput" type="text" maxlength="80" placeholder="无题 · 标题可留空" value="${escapeAttr(entry.title)}" aria-label="日记标题" autocomplete="off" enterkeyhint="next">
       </div>
       <div class="editor-toolbar" role="toolbar" aria-label="文字格式工具">
@@ -140,6 +143,7 @@ function renderPage(opts = {}) {
   if (pageEl && enter) pageEl.classList.add('enter');
 
   $('#bookWrap').parentElement.classList.toggle('is-editing', !!state.editing && !!entry);
+  $('#app').classList.toggle('is-editing', !!state.editing && !!entry);
   document.title = entry
     ? `${entry.title.trim() || cnMonthDay(entry.date)} · 余白`
     : '余白 · 日记';
@@ -335,6 +339,30 @@ function createEntry(date) {
   rememberLastDate();
   renderAll({ focusEditor: true, selection: { start: 0, end: 0 } });
   return entry;
+}
+
+function changeEntryDate(newDate, input) {
+  const entry = currentEntry();
+  if (!entry || !state.editing) return;
+  if (!isValidDate(newDate)) { if (input) input.value = entry.date; return; }
+  if (newDate === entry.date) return;
+  if (getEntry(newDate)) {
+    if (input) input.value = entry.date;
+    showToast(`${cnMonthDay(newDate)} 已经有日记了，请换一天`);
+    return;
+  }
+  const ta = getEditor();
+  const sel = ta ? { start: ta.selectionStart, end: ta.selectionEnd } : { start: 0, end: 0 };
+  const sc = $('#editScroll');
+  const scrollTop = sc ? sc.scrollTop : 0;
+  entry.date = newDate;
+  entry.updatedAt = new Date().toISOString();
+  state.entries.sort((a, b) => a.date.localeCompare(b.date));
+  state.currentDate = newDate;
+  persistNow();
+  rememberLastDate();
+  renderAll({ focusEditor: true, selection: sel, scrollTop });
+  showToast(`这一页已改到 ${cnMonthDay(newDate)}`);
 }
 
 function applyWeatherChoice(key) {

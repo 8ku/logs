@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /* 余白 YOHAKU · zero-dependency single-file build
-   Usage: node yohaku/build.mjs
-   Inlines yohaku/styles/*.css and yohaku/js/*.js into ../index.html */
+   Usage: node build.mjs
+   Inlines styles/*.css and js/*.js into ./index.html */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '..');
+const root = here;
 
 const CSS_FILES = ['base.css', 'page.css', 'ui.css', 'responsive.css'];
 const JS_FILES = [
@@ -41,6 +41,12 @@ html = html.split('/*__CSS__*/').join(css.trim());
 html = html.split('/*__JS__*/').join(js.trim());
 
 const out = resolve(root, 'index.html');
+const prev = existsSync(out) ? readFileSync(out, 'utf8') : null;
 writeFileSync(out, html, 'utf8');
+const parentOut = resolve(root, '..', 'index.html');
+if (prev && existsSync(parentOut) && readFileSync(parentOut, 'utf8') === prev) {
+  writeFileSync(parentOut, html, 'utf8');
+  console.log(`Synced ${parentOut}`);
+}
 const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
 console.log(`Built ${out} (${kb} KB)`);
