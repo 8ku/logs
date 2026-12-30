@@ -683,14 +683,19 @@ function initTurnGestures() {
       progress: 0, anchorY: 0.5,
       lastX: e.clientX, lastT: performance.now()
     };
+    // Once a turn has started, keep receiving move/up events even if the finger
+    // or cursor leaves the book (touch pointers are only implicitly captured to
+    // the original target, which may be a text node deep inside the page).
+    if (!p.captured) {
+      try { book.setPointerCapture(p.id); p.captured = true; } catch (err) {}
+    }
     return s;
   }
 
   book.addEventListener('pointerdown', (e) => {
-    if (state.editing || state.currentDate == null || activeTurn) return;
+    if (state.editing || state.currentDate == null || activeTurn || activeDrag) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest('a, button, input, textarea, select')) return;
-    if (activeDrag && activeDrag.ready) return;
     const rect = book.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -769,9 +774,28 @@ function initTurnGestures() {
 
   book.addEventListener('pointerup', (e) => finishPointer(e, false));
   book.addEventListener('pointercancel', (e) => finishPointer(e, true));
+  book.addEventListener('lostpointercapture', (e) => {
+    // Capture events bubble: when we move capture from the touched element to the
+    // book, the old target's lostpointercapture passes through here first. Only a
+    // loss on the book itself means the drag can no longer receive the pointer.
+    if (e.target !== book) return;
+    if (session && pending && e.pointerId === pending.id) finishPointer(e, true);
+  });
 
-  // Never let the browser turn a reading swipe into a native drag (ghost thumbnail).
+  // Never let the browser turn a reading swipe into a native drag: on touch
+  // devices a long-press or text drag can float a ghost copy of the page in a
+  // corner of the screen. Keep selection, callout and drag gestures out of the
+  // reading page while editing stays untouched.
   book.addEventListener('dragstart', (e) => {
     if (!state.editing) e.preventDefault();
   });
+  const touchLike = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+  if (touchLike) {
+    book.addEventListener('selectstart', (e) => {
+      if (!state.editing) e.preventDefault();
+    });
+    book.addEventListener('contextmenu', (e) => {
+      if (!state.editing) e.preventDefault();
+    });
+  }
 }

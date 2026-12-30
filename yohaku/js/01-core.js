@@ -152,7 +152,7 @@ function renderInline(src) {
   s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, label, urlRaw) => {
     const href = normalizeUrl(urlRaw.replace(/&amp;/g, '&'));
     if (!href) return m;
-    const html = `<a class="md-link" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">${inlineEmphasis(label)}<span class="ext-arrow" aria-hidden="true">↗</span></a>`;
+    const html = `<a class="md-link" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer" draggable="false">${inlineEmphasis(label)}<span class="ext-arrow" aria-hidden="true">↗</span></a>`;
     links.push(html);
     return `\u0000L${links.length - 1}\u0000`;
   });

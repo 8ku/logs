@@ -1,142 +1,61 @@
 /* ============================================================
-   Page curl · iBooks-style 2D canvas page turn
+   Page curl · iBooks-style page turn on live DOM
    ------------------------------------------------------------
-   Pages are snapshotted through SVG <foreignObject>. During a
-   turn the leaf is drawn on a canvas as a rolled sheet: the
-   flat front keeps the page content, while the curled-over
-   back is plain paper (base tone + soft curvature lighting,
-   shadows and a crisp crease). Page content is never drawn on
-   the back, so no shrunken "mini page" appears. The revealed
-   page stays in the DOM, full-size and crisp, underneath.
+   Nothing is snapshotted or rasterized. The flat front of the
+   turning leaf is the real page in #pageHost; each frame only
+   moves a clip-path silhouette across it to hide the peeled
+   part. The target page is inserted underneath as a visual-only
+   live copy (#turnUnder, ids stripped). The canvas overlay
+   paints lighting only — cast shadows, the plain-paper rolled
+   back and the crease — never page content, so no shrunken
+   "mini page" can appear on any browser engine.
    ============================================================ */
-const XHTML_NS = 'http://www.w3.org/1999/xhtml';
-let cachedCssText = null;
-let activeTurn = null;      // animation { dir, snaps, progress, anchorY, raf }
-let activeDrag = null;      // drag session { dir, token, ready, snaps, progress, anchorY, released, target, raf, failed, cancelled }
+let activeTurn = null;      // animation { dir, W, H, dpr, paper, progress, anchorY, raf }
+let activeDrag = null;      // drag session { dir, ready, turn, progress, anchorY, released, target, raf, failed, cancelled }
 let turnToken = 0;
+let turnUnder = null;       // live target page shown beneath the turning leaf
 
 function prefersReducedMotion() {
   return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-function getCssText() {
-  if (cachedCssText == null) {
-    cachedCssText = $$('style').map(s => s.textContent || '').join('\n');
-  }
-  return cachedCssText;
+function supportsClipCurl() {
+  try {
+    if (typeof CSS === 'undefined' || !CSS.supports) return false;
+    const poly = 'polygon(0px 0px, 10px 0px, 10px 10px)';
+    return CSS.supports('clip-path', poly) || CSS.supports('-webkit-clip-path', poly);
+  } catch (e) { return false; }
 }
 
-function snapshotRoot(el, W, H) {
-  const root = document.createElementNS(XHTML_NS, 'div');
-  const cs = getComputedStyle(document.documentElement);
-  const parts = [
-    'width:' + W + 'px', 'height:' + H + 'px', 'overflow:hidden', 'position:relative',
-    'background:' + getComputedStyle(el).backgroundColor,
-    'font-family:' + getComputedStyle(document.body).fontFamily
-  ];
-  for (let i = 0; i < cs.length; i++) {
-    const prop = cs[i];
-    if (prop.slice(0, 2) === '--') {
-      const v = cs.getPropertyValue(prop).trim();
-      if (v) parts.push(prop + ':' + v);
-    }
-  }
-  root.setAttribute('style', parts.join(';'));
-  const styleEl = document.createElementNS(XHTML_NS, 'style');
-  // SVG images cannot load external resources; strip remote @font-face rules so a
-  // pending/blocked web-font request can never stall or break the snapshot.
-  styleEl.textContent = getCssText().replace(/@font-face\s*\{[^}]*\}/gi, '');
-  root.appendChild(styleEl);
-
-  const clone = el.cloneNode(true);
-  const ecs = getComputedStyle(el);
-  clone.style.width = '100%';
-  clone.style.height = '100%';
-  clone.style.opacity = '1';
-  clone.style.visibility = 'visible';
-  clone.style.transform = 'none';
-  clone.style.background = ecs.background;
-  clone.style.backgroundColor = ecs.backgroundColor;
-  clone.style.backgroundImage = ecs.backgroundImage;
-  clone.style.boxShadow = 'none';
-  clone.style.borderRadius = '0';
-  clone.removeAttribute('id');
-  $$('[id]', clone).forEach(n => n.removeAttribute('id'));
-  root.appendChild(clone);
-  return root;
+/* ---------- live target page underneath ---------- */
+function removeTurnUnder() {
+  if (turnUnder && turnUnder.parentNode) turnUnder.parentNode.removeChild(turnUnder);
+  turnUnder = null;
 }
-
-function rasterizeElement(el, W, H, dpr) {
-  return new Promise((resolve, reject) => {
-    let svg;
-    try {
-      const root = snapshotRoot(el, W, H);
-      const xml = new XMLSerializer().serializeToString(root);
-      const fixedXml = /xmlns=/.test(xml.slice(0, xml.indexOf('>') + 1)) ? xml : xml.replace('<div ', '<div xmlns="' + XHTML_NS + '" ');
-      svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * dpr}" height="${H * dpr}" viewBox="0 0 ${W} ${H}">` +
-        `<foreignObject x="0" y="0" width="${W}" height="${H}">${fixedXml}</foreignObject></svg>`;
-    } catch (e) { reject(e); return; }
-
-    const img = new Image();
-    img.decoding = 'sync';
-    img.onload = () => {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(W * dpr);
-        canvas.height = Math.round(H * dpr);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        // touch a pixel to make sure the canvas is readable (not tainted)
-        ctx.getImageData(0, 0, 1, 1);
-        resolve(canvas);
-      } catch (e) { reject(e); }
-    };
-    img.onerror = () => reject(new Error('Page snapshot could not be rendered'));
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  });
-}
-
-function captureTurnSnapshots(dir) {
-  const book = $('#book');
-  const rect = book.getBoundingClientRect();
-  const W = Math.round(rect.width);
-  const H = Math.round(rect.height);
-  if (W < 20 || H < 20) return Promise.reject(new Error('No page size'));
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const list = sortedEntries();
-  const idx = list.findIndex(e => e.date === state.currentDate);
-  const targetEntry = list[idx + dir];
-  if (!targetEntry) return Promise.reject(new Error('No neighbour page'));
-  const currentEl = $('#pageHost .page');
-  if (!currentEl) return Promise.reject(new Error('No current page'));
-
-  // The sheet being turned is always the current page; the page underneath is always the target.
-  // Only the flat front of the sheet uses the snapshot: the curled-over back is plain paper.
-  // The revealed page stays in the DOM, so it is always full-size, crisp and uses the real web font.
-  const paper = getComputedStyle(book).backgroundColor;
-  return rasterizeElement(currentEl, W, H, dpr).then(sheet => ({ dir, W, H, dpr, sheet, paper }));
-}
-
-let turnUnderShown = false;
 
 function showTurnUnderPage(dir) {
+  removeTurnUnder();
   const host = $('#pageHost');
+  if (!host || !host.parentNode) return false;
   const list = sortedEntries();
   const idx = list.findIndex(e => e.date === state.currentDate);
   const target = list[idx + dir];
-  if (!host || !target) return false;
-  host.innerHTML = displayPageHTML(target, idx + dir + 1, list.length, { noEnter: true });
-  const sc = host.querySelector('.page-scroll');
-  if (sc) sc.scrollTop = 0;
-  turnUnderShown = true;
-  return true;
-}
+  if (!target) return false;
 
-function restoreTurnPage() {
-  if (!turnUnderShown) return;
-  turnUnderShown = false;
-  const cur = $('#pageHost .page');
-  if (!cur || cur.dataset.date !== state.currentDate) renderPage();
+  const wrap = document.createElement('div');
+  wrap.className = 'page-host turn-under';
+  wrap.id = 'turnUnder';
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.setAttribute('inert', '');
+  wrap.innerHTML = displayPageHTML(target, idx + dir + 1, list.length, { noEnter: true });
+  // The stand-in is visual only: strip ids so the live page keeps the only
+  // #pageScroll, and keep it out of focus, selection and hit-testing.
+  $$('[id]', wrap).forEach(n => n.removeAttribute('id'));
+  const sc = wrap.querySelector('.page-scroll');
+  if (sc) sc.scrollTop = 0;
+  host.parentNode.insertBefore(wrap, host);
+  turnUnder = wrap;
+  return true;
 }
 
 /* ---------- curl geometry ---------- */
@@ -154,45 +73,89 @@ function curlGeometry(y, f, lean, H, W, k, rev) {
   return { foldY, d, b };
 }
 
-function drawCurlFrame(snaps, p, anchorY) {
+function curlFrameGeom(turn, p, anchorY) {
+  const pw = turn.W, ph = turn.H;
+  const rev = turn.dir === -1;
+  // dir = +1: fold sweeps right -> left (next page revealed on the right).
+  // dir = -1: the same geometry mirrored horizontally; fold sweeps left -> right.
+  const f = rev ? pw * p : pw * (1 - p);
+  const anchor = clamp(anchorY == null ? 0.5 : anchorY, 0, 1);
+  const lean = (anchor - 0.5) * 2 * pw * 0.075 * Math.sin(Math.PI * p);
+  const sLean = rev ? -lean : lean;
+  const k = 0.46 + 0.09 * Math.sin(Math.PI * p);
+  return {
+    rev, f, k, sLean,
+    foldTop: curlFoldAt(0, f, sLean, ph),
+    foldBottom: curlFoldAt(ph, f, sLean, ph),
+    mid: curlGeometry(ph / 2, f, sLean, ph, pw, k, rev),
+    foldMid: clamp(f, 0, pw)
+  };
+}
+
+/* Clip the live front page (#pageHost) to the part of the leaf that has not
+   been peeled away yet. Forward turns keep the left side (outer edge = 0),
+   backward turns keep the right side (outer edge = W). The silhouette runs
+   2px past the page edges so no hairline seam shows while dragging. */
+function setFrontClip(turn, geom, p) {
+  const host = $('#pageHost');
+  if (!host) return;
+  let clip = '';
+  if (p <= 0.0005) {
+    clip = '';
+  } else if (p >= 0.9995 || !geom || !turn) {
+    clip = 'polygon(0px 0px, 0px 0px, 0px 0px)';
+  } else {
+    const h2 = (turn.H + 2).toFixed(2);
+    const ft = geom.foldTop.toFixed(2);
+    const fb = geom.foldBottom.toFixed(2);
+    if (geom.rev) {
+      // backward: flat front stays on the right of the fold
+      const w2 = (turn.W + 2).toFixed(2);
+      clip = `polygon(${ft}px -2px, ${w2}px -2px, ${w2}px ${h2}px, ${fb}px ${h2}px)`;
+    } else {
+      // forward: flat front stays on the left of the fold
+      clip = `polygon(-2px -2px, ${ft}px -2px, ${fb}px ${h2}px, -2px ${h2}px)`;
+    }
+  }
+  host.style.webkitClipPath = clip;
+  host.style.clipPath = clip;
+}
+
+function drawCurlFrame(turn, p, anchorY) {
   const canvas = $('#turnCanvas');
-  if (!canvas) return;
-  const { W, H, dpr, sheet, dir } = snaps;
+  if (!canvas || !turn) return;
   const ctx = canvas.getContext('2d');
   const dw = canvas.width, dh = canvas.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, dw, dh);
 
-  if (p < 0) return;
+  p = clamp(p, 0, 1);
+  if (p <= 0.0005) { setFrontClip(turn, null, 0); return; }
+  if (p >= 0.9995) { setFrontClip(turn, null, 1); return; }
+
+  const pw = turn.W, ph = turn.H;
+  const geom = curlFrameGeom(turn, p, anchorY);
+  setFrontClip(turn, geom, p);
 
   // Work in CSS-pixel coordinates; the transform maps onto the HiDPI canvas.
-  // The canvas stays transparent where the sheet has been peeled away: the live
-  // target page in #pageHost shows through with its real fonts and layout.
-  const pw = W, ph = H;
+  // The canvas is transparent wherever the sheet has been peeled away: the
+  // live target page in #turnUnder shows through with its real fonts and layout.
   const dprX = dw / pw;
   const dprY = dh / ph;
   ctx.setTransform(dprX, 0, 0, dprY, 0, 0);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  // Fully turned: the live target page underneath is already in place.
-  if (p >= 0.9995) return;
 
-  // dir = +1: fold sweeps right -> left (next page is revealed on the right).
-  // dir = -1: the same geometry mirrored horizontally; fold sweeps left -> right.
-  const rev = dir === -1;
-  const f = rev ? pw * p : pw * (1 - p);
-  const anchor = clamp((anchorY == null ? 0.5 : anchorY), 0, 1);
-  const lean = (anchor - 0.5) * 2 * pw * 0.075 * Math.sin(Math.PI * p);
-  const sLean = rev ? -lean : lean;
-  const k = 0.46 + 0.09 * Math.sin(Math.PI * p);
+  const rev = geom.rev;
+  const f = geom.f;
+  const foldTop = geom.foldTop;
+  const foldBottom = geom.foldBottom;
+  const foldMid = geom.foldMid;
+  const bMid = geom.mid.b;
+  const k = geom.k;
+  const sLean = geom.sLean;
   const dark = state.theme === 'dark';
-  const back = snaps.paper || (dark ? 'rgb(34, 32, 28)' : 'rgb(252, 249, 242)');
-
-  const foldTop = curlFoldAt(0, f, sLean, ph);
-  const foldBottom = curlFoldAt(ph, f, sLean, ph);
-  const mid = curlGeometry(ph / 2, f, sLean, ph, pw, k, rev);
-  const bMid = mid.b;
-  const foldMid = clamp(f, 0, pw);
+  const back = turn.paper || (dark ? 'rgb(34, 32, 28)' : 'rgb(252, 249, 242)');
   const inner = rev ? 0 : pw;   // the revealed target page lies on this side
   const outer = rev ? pw : 0;   // the flat front of the sheet lies on this side
 
@@ -240,27 +203,26 @@ function drawCurlFrame(snaps, p, anchorY) {
     ctx.restore();
   }
 
-  // 3 · flat front of the sheet (the only place page content is ever drawn)
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(outer, 0);
-  ctx.lineTo(clamp(foldTop, 0, pw), 0);
-  ctx.lineTo(clamp(foldBottom, 0, pw), ph);
-  ctx.lineTo(outer, ph);
-  ctx.closePath();
-  ctx.clip();
-  ctx.drawImage(sheet, 0, 0, pw, ph);
-  // gentle darkening near the curl
-  if (p > 0.0005) {
+  // 3 · gentle darkening of the live front page near the curl
+  // (the front page itself stays in #pageHost; setFrontClip shapes its edge)
+  {
     const sA = rev ? clamp(f + pw * 0.055, 0, pw) : clamp(f - pw * 0.055, 0, pw);
     const sB = clamp(f, 0, pw);
     const frontShade = ctx.createLinearGradient(sA, 0, sB, 0);
     frontShade.addColorStop(0, 'rgba(20,14,8,0)');
     frontShade.addColorStop(1, dark ? 'rgba(0,0,0,.3)' : 'rgba(20,14,8,.14)');
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(outer, 0);
+    ctx.lineTo(clamp(foldTop, 0, pw), 0);
+    ctx.lineTo(clamp(foldBottom, 0, pw), ph);
+    ctx.lineTo(outer, ph);
+    ctx.closePath();
+    ctx.clip();
     ctx.fillStyle = frontShade;
     ctx.fillRect(0, 0, pw, ph);
+    ctx.restore();
   }
-  ctx.restore();
 
   // 4 · the curled-over back: plain paper, never page content
   const samples = [];
@@ -360,38 +322,52 @@ function drawCurlFrame(snaps, p, anchorY) {
 }
 
 /* ---------- canvas setup ---------- */
-function openCurlCanvas(snaps) {
+function openCurlCanvas(dir) {
+  const book = $('#book');
   const canvas = $('#turnCanvas');
-  canvas.width = Math.round(snaps.W * snaps.dpr);
-  canvas.height = Math.round(snaps.H * snaps.dpr);
-  if (!showTurnUnderPage(snaps.dir)) return;
+  if (!book || !canvas) return null;
+  const rect = book.getBoundingClientRect();
+  const W = Math.round(rect.width), H = Math.round(rect.height);
+  if (W < 20 || H < 20) return null;
+  if (!showTurnUnderPage(dir)) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
   canvas.classList.add('is-on');
-  drawCurlFrame(snaps, 0, 0.5);
+  const turn = {
+    dir, W, H, dpr,
+    paper: getComputedStyle(book).backgroundColor,
+    progress: 0, anchorY: 0.5, raf: 0
+  };
+  drawCurlFrame(turn, 0, 0.5);
+  return turn;
 }
 function closeCurlCanvas() {
   const canvas = $('#turnCanvas');
-  if (!canvas) return;
-  canvas.classList.remove('is-on');
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (canvas) {
+    canvas.classList.remove('is-on');
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  setFrontClip(null, null, 0);
 }
 
 function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
-function cleanupTurn(keepUnder) {
+function cleanupTurn() {
   if (activeTurn && activeTurn.raf) cancelAnimationFrame(activeTurn.raf);
+  if (activeDrag && activeDrag.raf) cancelAnimationFrame(activeDrag.raf);
   activeTurn = null;
   activeDrag = null;
   closeCurlCanvas();
-  if (keepUnder) turnUnderShown = false;
-  else restoreTurnPage();
+  removeTurnUnder();
   updateArrows();
 }
 
-function finishTurn(dir, snaps) {
-  cleanupTurn(true);
+function finishTurn(dir) {
+  cleanupTurn();
   applyTurnCommit(dir);
 }
 
@@ -399,36 +375,26 @@ function finishTurn(dir, snaps) {
 function programmaticTurn(dir) {
   if (!neighborDate(dir) || state.editing) return;
   if (activeTurn || activeDrag) return;
-  if (prefersReducedMotion()) { applyTurnCommit(dir); return; }
-  const token = ++turnToken;
-  const placeholder = { dir, ready: false };
-  activeDrag = placeholder;
-  captureTurnSnapshots(dir).then(snaps => {
-    if (token !== turnToken || activeDrag !== placeholder) return;
-    activeDrag = null;
-    openCurlCanvas(snaps);
-    const start = performance.now();
-    const duration = 720;
-    const turn = { dir, snaps, progress: 0, anchorY: 0.5, raf: 0 };
-    activeTurn = turn;
-    const tick = (now) => {
-      if (activeTurn !== turn) return;
-      const t = clamp((now - start) / duration, 0, 1);
-      const p = easeInOutCubic(t);
-      turn.progress = p;
-      drawCurlFrame(snaps, p, 0.5);
-      if (t < 1) {
-        turn.raf = requestAnimationFrame(tick);
-      } else {
-        finishTurn(dir, snaps);
-      }
-    };
-    turn.raf = requestAnimationFrame(tick);
-  }).catch(() => {
-    if (token !== turnToken || activeDrag !== placeholder) return;
-    activeDrag = null;
-    fallbackTurn(dir);
-  });
+  if (prefersReducedMotion() || !supportsClipCurl()) { applyTurnCommit(dir); return; }
+  const turn = openCurlCanvas(dir);
+  if (!turn) { fallbackTurn(dir); return; }
+  const start = performance.now();
+  const duration = 720;
+  activeTurn = turn;
+  updateArrows();
+  const tick = (now) => {
+    if (activeTurn !== turn) return;
+    const t = clamp((now - start) / duration, 0, 1);
+    const p = easeInOutCubic(t);
+    turn.progress = p;
+    drawCurlFrame(turn, p, 0.5);
+    if (t < 1) {
+      turn.raf = requestAnimationFrame(tick);
+    } else {
+      finishTurn(turn.dir);
+    }
+  };
+  turn.raf = requestAnimationFrame(tick);
 }
 
 function fallbackTurn(dir) {
@@ -451,29 +417,24 @@ function fallbackTurn(dir) {
 function beginTurnDrag(dir) {
   if (!neighborDate(dir) || state.editing) return null;
   if (prefersReducedMotion()) return null;
-  const token = ++turnToken;
+  if (!supportsClipCurl()) {
+    // No clip-path: still track the swipe and hand off to the fade fallback.
+    const failed = {
+      dir, ready: false, turn: null, progress: 0, anchorY: 0.5,
+      released: false, target: 0, raf: 0, failed: true, cancelled: false
+    };
+    activeDrag = failed;
+    updateArrows();
+    return failed;
+  }
+  const turn = openCurlCanvas(dir);
+  if (!turn) return null;
   const session = {
-    dir, token, ready: false, snaps: null, progress: 0, anchorY: 0.5,
-    released: false, target: 0, raf: 0, startTime: 0, from: 0, failed: false, cancelled: false
+    dir, ready: true, turn, progress: 0, anchorY: 0.5,
+    released: false, target: 0, raf: 0, failed: false, cancelled: false
   };
   activeDrag = session;
-  captureTurnSnapshots(dir).then(snaps => {
-    if (session.cancelled || token !== turnToken) return;
-    session.snaps = snaps;
-    session.ready = true;
-    openCurlCanvas(snaps);
-    if (session.released) {
-      animateDragRelease(session);
-    } else {
-      drawCurlFrame(snaps, session.progress, session.anchorY);
-    }
-  }).catch(() => {
-    if (session.cancelled || token !== turnToken) return;
-    session.failed = true;
-    if (session.released) {
-      if (session.target >= 0.5) fallbackTurn(session.dir); else cleanupTurn();
-    }
-  });
+  updateArrows();
   return session;
 }
 
@@ -481,18 +442,18 @@ function updateTurnDrag(session, progress, anchorY) {
   if (!session) return;
   session.progress = clamp(progress, 0, 1);
   if (anchorY != null) session.anchorY = anchorY;
-  if (session.ready && !session.released) {
-    drawCurlFrame(session.snaps, session.progress, session.anchorY);
+  if (session.ready && !session.released && session.turn) {
+    drawCurlFrame(session.turn, session.progress, session.anchorY);
   }
 }
 
 function animateDragRelease(session) {
-  if (!session || !session.ready) return;
+  if (!session || !session.ready || !session.turn) return;
   if (session.raf) cancelAnimationFrame(session.raf);
   const from = session.progress;
   const to = clamp(session.target, 0, 1);
   if (Math.abs(to - from) < 0.001) {
-    if (to >= 0.999) finishTurn(session.dir, session.snaps);
+    if (to >= 0.999) finishTurn(session.dir);
     else cleanupTurn();
     return;
   }
@@ -504,12 +465,12 @@ function animateDragRelease(session) {
     const t = clamp((now - start) / duration, 0, 1);
     const p = from + (to - from) * ease(t);
     session.progress = p;
-    drawCurlFrame(session.snaps, p, session.anchorY);
+    drawCurlFrame(session.turn, p, session.anchorY);
     if (t < 1) {
       session.raf = requestAnimationFrame(tick);
     } else {
       session.raf = 0;
-      if (to >= 0.999) finishTurn(session.dir, session.snaps);
+      if (to >= 0.999) finishTurn(session.dir);
       else cleanupTurn();
     }
   };
@@ -522,7 +483,12 @@ function releaseTurnDrag(session, target) {
   session.target = clamp(target, 0, 1);
   if (session.ready) animateDragRelease(session);
   else if (session.failed) {
-    if (session.target >= 0.5) fallbackTurn(session.dir); else cleanupTurn();
+    if (session.target >= 0.5) {
+      if (activeDrag === session) activeDrag = null;
+      fallbackTurn(session.dir);
+    } else {
+      cleanupTurn();
+    }
   }
 }
 
@@ -531,7 +497,7 @@ function cancelTurnDrag(session, immediate) {
   session.cancelled = true;
   if (activeDrag === session) activeDrag = null;
   if (immediate || !session.ready) {
-    if (activeDrag == null) { closeCurlCanvas(); restoreTurnPage(); }
+    if (activeDrag == null && !activeTurn) cleanupTurn();
   } else {
     // animate it back closed, but no longer tied to the pointer
     activeDrag = session;
