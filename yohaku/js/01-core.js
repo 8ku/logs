@@ -364,10 +364,14 @@ function persistNow() {
 }
 
 function setSaveIndicator(mode) {
-  const el = $('#autosave');
-  if (!el) return;
-  el.classList.toggle('is-saving', mode === 'saving');
-  el.innerHTML = `<i></i>${mode === 'saving' ? '正在保存' : '已自动保存'}`;
+  const saving = mode === 'saving';
+  const label = saving ? '正在保存' : '已自动保存';
+  $$('.autosave').forEach(el => {
+    el.classList.toggle('is-saving', saving);
+    el.setAttribute('aria-label', label);
+    el.setAttribute('title', label);
+    el.innerHTML = `<i></i><span>${label}</span>`;
+  });
 }
 
 function scheduleSave() {

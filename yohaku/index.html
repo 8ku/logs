@@ -437,6 +437,23 @@ html[data-theme="dark"] .book-wrap::after {
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  /* Reading pages must never start a native text/link drag while swiping:
+     mobile browsers would otherwise float a page thumbnail under the finger. */
+}
+.page.display,
+.page.display * {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+/* Touch devices: swiping must never highlight or drag the page text. */
+@media (hover: none), (pointer: coarse) {
+  .page.display,
+  .page.display * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 .book::before {
   content: "";
@@ -1108,6 +1125,34 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   gap: 10px;
   min-height: 32px;
 }
+.edit-meta-left { display: contents; }
+.edit-meta-actions { display: none; }
+.meta-icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.meta-icon-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.meta-icon-btn.danger { color: var(--danger); background: var(--accent-wash); }
+.meta-icon-btn.danger:hover,
+.meta-icon-btn.danger:active { background: var(--danger-soft); }
+.meta-icon-btn.primary { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .meta-icon-btn.primary { background: #E8DFD0; color: #211E1A; }
+.meta-icon-btn.primary:hover { opacity: .88; }
+.meta-icon-btn:active { transform: scale(.94); }
 .edit-meta .weather-chip {
   height: 32px;
   padding: 0 10px 0 7px;
@@ -2399,7 +2444,7 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .edit-top { padding: 18px 18px 2px 27px; }
   .title-input { font-size: 22px; margin-top: 15px; padding-bottom: 7px; }
   .editor-toolbar {
-    padding: 7px 6px 7px 14px;
+    padding: 0 6px 0 14px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -2432,9 +2477,31 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
+  .app.is-editing .edit-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .app.is-editing .edit-meta-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    margin-left: auto;
+  }
+  .app.is-editing .edit-meta .edit-autosave {
+    flex: none;
+    min-width: 0;
+    width: 8px;
+    gap: 0;
+    overflow: hidden;
+  }
+  .app.is-editing .edit-meta .edit-autosave span { display: none; }
   .app.is-editing .edit-meta .weather-chip { height: 30px; font-size: 11.5px; padding: 0 9px 0 6px; margin: 0; }
+  .app.is-editing .dock { display: none; }
 
   .edit-date {
     -webkit-appearance: none;
@@ -2634,6 +2701,10 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .weather-chip { padding: 0 8px 0 5px; font-size: 11.5px; }
   .prose { font-size: 16px; }
   .edit-top { padding-left: 23px; padding-right: 14px; }
+  .app.is-editing .edit-meta-left { gap: 4px; }
+  .app.is-editing .edit-meta-actions { gap: 2px; }
+  .app.is-editing .edit-meta .meta-icon-btn { width: 32px; height: 32px; }
+  .app.is-editing .edit-meta .weather-chip { padding: 0 7px 0 5px; gap: 3px; }
   .editor-wrap { padding-left: 23px; padding-right: 14px; }
   .page-foot { padding-left: 23px; padding-right: 15px; }
   .editor-toolbar { padding-left: 12px; padding-right: 4px; }
@@ -3104,10 +3175,14 @@ function persistNow() {
 }
 
 function setSaveIndicator(mode) {
-  const el = $('#autosave');
-  if (!el) return;
-  el.classList.toggle('is-saving', mode === 'saving');
-  el.innerHTML = `<i></i>${mode === 'saving' ? '正在保存' : '已自动保存'}`;
+  const saving = mode === 'saving';
+  const label = saving ? '正在保存' : '已自动保存';
+  $$('.autosave').forEach(el => {
+    el.classList.toggle('is-saving', saving);
+    el.setAttribute('aria-label', label);
+    el.setAttribute('title', label);
+    el.innerHTML = `<i></i><span>${label}</span>`;
+  });
 }
 
 function scheduleSave() {
@@ -3912,8 +3987,15 @@ function editPageHTML(entry, pageNo, total) {
     <div class="page-scroll edit-scroll" id="editScroll">
       <div class="edit-top">
         <div class="edit-meta">
-          <input type="date" class="edit-date" id="editDate" value="${entry.date}" min="1900-01-01" max="2100-12-31" aria-label="修改这一页的日期" title="修改这一页的日期">
-          ${weatherChipHTML(entry.weather, true)}
+          <div class="edit-meta-left">
+            <input type="date" class="edit-date" id="editDate" value="${entry.date}" min="1900-01-01" max="2100-12-31" aria-label="修改这一页的日期" title="修改这一页的日期">
+            ${weatherChipHTML(entry.weather, true)}
+          </div>
+          <div class="edit-meta-actions">
+            <span class="autosave edit-autosave" role="status" aria-label="已自动保存" title="已自动保存"><i></i><span>已自动保存</span></span>
+            <button type="button" class="meta-icon-btn danger" data-action="delete" aria-label="删除本页" title="删除本页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.1a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9L17.2 7M10 10.8v5.4M14 10.8v5.4"/></svg></button>
+            <button type="button" class="meta-icon-btn primary" data-action="done" aria-label="完成" title="完成"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></button>
+          </div>
         </div>
         <input class="title-input" id="titleInput" type="text" maxlength="80" placeholder="无题 · 标题可留空" value="${escapeAttr(entry.title)}" aria-label="日记标题" autocomplete="off" enterkeyhint="next">
       </div>
@@ -4597,6 +4679,11 @@ function initTurnGestures() {
 
   book.addEventListener('pointerup', (e) => finishPointer(e, false));
   book.addEventListener('pointercancel', (e) => finishPointer(e, true));
+
+  // Never let the browser turn a reading swipe into a native drag (ghost thumbnail).
+  book.addEventListener('dragstart', (e) => {
+    if (!state.editing) e.preventDefault();
+  });
 }
 
 /* ---- 04-modals.js ---- */

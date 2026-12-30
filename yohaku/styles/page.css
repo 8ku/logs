@@ -428,6 +428,34 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   gap: 10px;
   min-height: 32px;
 }
+.edit-meta-left { display: contents; }
+.edit-meta-actions { display: none; }
+.meta-icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.meta-icon-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.meta-icon-btn.danger { color: var(--danger); background: var(--accent-wash); }
+.meta-icon-btn.danger:hover,
+.meta-icon-btn.danger:active { background: var(--danger-soft); }
+.meta-icon-btn.primary { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .meta-icon-btn.primary { background: #E8DFD0; color: #211E1A; }
+.meta-icon-btn.primary:hover { opacity: .88; }
+.meta-icon-btn:active { transform: scale(.94); }
 .edit-meta .weather-chip {
   height: 32px;
   padding: 0 10px 0 7px;

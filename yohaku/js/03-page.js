@@ -78,8 +78,15 @@ function editPageHTML(entry, pageNo, total) {
     <div class="page-scroll edit-scroll" id="editScroll">
       <div class="edit-top">
         <div class="edit-meta">
-          <input type="date" class="edit-date" id="editDate" value="${entry.date}" min="1900-01-01" max="2100-12-31" aria-label="修改这一页的日期" title="修改这一页的日期">
-          ${weatherChipHTML(entry.weather, true)}
+          <div class="edit-meta-left">
+            <input type="date" class="edit-date" id="editDate" value="${entry.date}" min="1900-01-01" max="2100-12-31" aria-label="修改这一页的日期" title="修改这一页的日期">
+            ${weatherChipHTML(entry.weather, true)}
+          </div>
+          <div class="edit-meta-actions">
+            <span class="autosave edit-autosave" role="status" aria-label="已自动保存" title="已自动保存"><i></i><span>已自动保存</span></span>
+            <button type="button" class="meta-icon-btn danger" data-action="delete" aria-label="删除本页" title="删除本页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.1a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9L17.2 7M10 10.8v5.4M14 10.8v5.4"/></svg></button>
+            <button type="button" class="meta-icon-btn primary" data-action="done" aria-label="完成" title="完成"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></button>
+          </div>
         </div>
         <input class="title-input" id="titleInput" type="text" maxlength="80" placeholder="无题 · 标题可留空" value="${escapeAttr(entry.title)}" aria-label="日记标题" autocomplete="off" enterkeyhint="next">
       </div>
@@ -763,4 +770,9 @@ function initTurnGestures() {
 
   book.addEventListener('pointerup', (e) => finishPointer(e, false));
   book.addEventListener('pointercancel', (e) => finishPointer(e, true));
+
+  // Never let the browser turn a reading swipe into a native drag (ghost thumbnail).
+  book.addEventListener('dragstart', (e) => {
+    if (!state.editing) e.preventDefault();
+  });
 }

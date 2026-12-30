@@ -2437,15 +2437,19 @@ mark {
 
 /* ===== Notes ===== */
 .notes-toc {
+  position: sticky;
+  top: calc(var(--toc-top, 120px) + 12px);
+  z-index: 38;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  margin-bottom: 14px;
-  position: static;
+  align-items: flex-end;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 14px auto;
 }
 
 .notes-toc-launcher {
-  align-self: flex-start;
+  align-self: flex-end;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -2455,10 +2459,11 @@ mark {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg-card);
-  box-shadow: none;
+  box-shadow: var(--shadow-soft);
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .notes-toc-launcher:hover {
@@ -2486,13 +2491,14 @@ mark {
 .notes-toc-panel {
   display: none;
   flex-direction: column;
-  width: 100%;
-  max-height: none;
+  width: min(340px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: calc(100dvh - var(--toc-top, 120px) - 100px - env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: none;
+  box-shadow: var(--shadow);
 }
 
 .notes-toc.open .notes-toc-panel {
@@ -3931,6 +3937,21 @@ details.more-details .more-fields {
     width: 40px;
     height: 40px;
     min-height: 40px;
+  }
+
+  .notes-toc {
+    top: calc(var(--toc-top, 100px) + 10px);
+  }
+
+  .notes-toc-launcher {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .notes-toc-panel {
+    width: min(360px, calc(100vw - 32px));
   }
 
   .row {
@@ -9762,7 +9783,16 @@ Index ............................... 251`;
     function syncTopbarHeight() {
       const topbar = document.querySelector('header.topbar');
       if (!topbar) return;
-      document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+      const root = document.documentElement;
+      const topbarH = topbar.offsetHeight;
+      root.style.setProperty('--topbar-h', topbarH + 'px');
+
+      // Bottom edge of the sticky header stack: on phones the topbar stops
+      // sticking in the detail view, so only count it when it is sticky.
+      const topbarSticky = getComputedStyle(topbar).position === 'sticky';
+      const detailSticky = document.querySelector('.detail-sticky');
+      const stackH = (topbarSticky ? topbarH : 0) + (detailSticky ? detailSticky.offsetHeight : 0);
+      root.style.setProperty('--toc-top', stackH + 'px');
     }
 
     /* ===================== Main render dispatcher ===================== */

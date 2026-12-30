@@ -418,6 +418,23 @@ html[data-theme="dark"] .book-wrap::after {
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  /* Reading pages must never start a native text/link drag while swiping:
+     mobile browsers would otherwise float a page thumbnail under the finger. */
+}
+.page.display,
+.page.display * {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+/* Touch devices: swiping must never highlight or drag the page text. */
+@media (hover: none), (pointer: coarse) {
+  .page.display,
+  .page.display * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 .book::before {
   content: "";
