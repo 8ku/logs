@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="themeColorMeta" content="#EAE4D9">
+  <meta name="description" content="余白 · 一本安静、优雅的本地日记。每日一页，支持 Markdown、翻页、全局搜索、统计与备份导入导出。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="余白">
+  <title>余白 · 日记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B0472F'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' text-anchor='middle' fill='%23FBF5EA'%3E余%3C/text%3E%3C/svg%3E">
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <button type="button" class="brand" id="brandBtn" aria-label="余白 · 回到今天">
+        <span class="brand-seal" aria-hidden="true">余</span>
+        <span class="brand-words">
+          <span class="brand-name">余白</span>
+          <span class="brand-sub">YOHAKU · DIARY</span>
+        </span>
+      </button>
+      <div class="top-actions" role="toolbar" aria-label="应用功能">
+        <button type="button" class="top-btn" id="searchBtn" aria-label="搜索全部日记" title="搜索全部日记">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.3 4.3"/></svg>
+          <span class="top-btn-label">搜索</span>
+          <kbd id="searchKbd">⌘K</kbd>
+        </button>
+        <button type="button" class="top-btn" id="statsBtn" aria-label="日记统计" title="日记统计">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-8"/></svg>
+          <span class="top-btn-label">统计</span>
+        </button>
+        <button type="button" class="top-btn" id="dataBtn" aria-label="导入导出与数据管理" title="导入与导出">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+          <span class="top-btn-label">数据</span>
+        </button>
+        <button type="button" class="top-btn icon-only theme-btn" id="themeBtn" aria-label="切换夜间模式" title="切换日间 / 夜间">
+          <svg class="ic theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+          <svg class="ic theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8.1 8.1 0 0 1 9.4 4.5a8.2 8.2 0 1 0 10.1 10.1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="book-area">
+        <button type="button" class="page-arrow prev" id="arrowPrev" aria-label="上一篇日记" title="上一篇（←）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <div class="book-wrap" id="bookWrap">
+          <span class="spine-line" aria-hidden="true"></span>
+          <div class="book" id="book">
+            <div class="page-host" id="pageHost"></div>
+            <canvas class="turn-canvas" id="turnCanvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <button type="button" class="page-arrow next" id="arrowNext" aria-label="下一篇日记" title="下一篇（→）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <nav class="dock" id="dock" aria-label="阅读控制"></nav>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="confirmRoot"></div>
+  <div id="toastRoot" class="toast-root" role="region" aria-live="polite" aria-label="通知"></div>
+  <input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
+
+  <script>
+/*__JS__*/
+  </script>
+</body>
+</html>

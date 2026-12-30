@@ -1,0 +1,321 @@
+/* ============================================================
+   Responsive · tablet & phone
+   ============================================================ */
+@media (max-width: 1040px) and (min-width: 761px) {
+  .page-arrow.prev { left: -56px; }
+  .page-arrow.next { right: -56px; }
+  .page-arrow { width: 40px; height: 40px; margin-top: -20px; }
+  .stage { padding-left: 70px; padding-right: 70px; }
+}
+
+@media (max-height: 640px) and (min-width: 761px) {
+  .topbar { height: calc(54px + var(--safe-top)); }
+  .stage { gap: 10px; padding-top: 4px; padding-bottom: 10px; }
+  .book-area { --book-h: min(calc(var(--app-h) - 146px), 820px); }
+  .page-scroll { padding-top: 20px; }
+  .title-rule { margin-top: 12px; margin-bottom: 14px; }
+  .dock { min-height: 48px; padding: 3px 5px; }
+  .dock-icon, .dock-center { height: 40px; }
+}
+
+/* ---------- Phone (and narrow portrait) ---------- */
+@media (max-width: 760px) {
+  .topbar {
+    height: calc(54px + var(--safe-top));
+    padding: var(--safe-top) 10px 0 16px;
+    gap: 8px;
+  }
+  .brand { gap: 9px; padding: 4px 6px 4px 0; }
+  .brand-seal { width: 31px; height: 31px; font-size: 19px; border-radius: 7px; }
+  .brand-name { font-size: 19px; letter-spacing: .17em; }
+  .brand-sub { display: none; }
+  .top-actions { gap: 0; }
+  .top-btn { width: 40px; height: 40px; padding: 0; gap: 0; }
+  .top-btn .ic { width: 19px; height: 19px; }
+  .top-btn-label, .top-btn kbd { display: none; }
+
+  .stage {
+    gap: 8px;
+    padding: 4px 16px 8px 20px;
+    justify-content: center;
+  }
+  .book-area {
+    flex: 1 1 auto;
+    height: auto;
+    width: 100%;
+    max-width: 560px;
+    min-height: 0;
+    align-self: center;
+    --book-h: auto;
+  }
+  .book-wrap {
+    width: 100%;
+    height: 100%;
+  }
+  .book-wrap::before { inset: -6px -5px -8px -13px; border-radius: 7px 11px 11px 7px; }
+  .book-wrap::after { right: -4px; bottom: -4px; }
+  .book-wrap .spine-line { left: -7px; top: 8px; bottom: 10px; }
+  .book { border-radius: 3px 9px 9px 3px; }
+  .page-arrow { display: none; }
+
+  .page::before { left: 13px; }
+  .page-scroll {
+    padding: 22px 19px 10px 27px;
+  }
+  .page-head { gap: 8px; }
+  .date-lockup { gap: 10px; }
+  .date-day { font-size: 47px; }
+  .date-ym { font-size: 10.5px; letter-spacing: .1em; }
+  .date-week { font-size: 13px; gap: 5px; }
+  .date-week em { display: none; }
+  .weather-chip { height: 34px; padding: 0 10px 0 6px; font-size: 12px; gap: 4px; margin-top: 2px; }
+  .weather-chip .w-icon { width: 23px; height: 23px; }
+  .entry-title { font-size: 23px; margin-top: 22px; line-height: 1.5; }
+  .title-rule { margin: 13px 0 16px; }
+  .prose { font-size: 16.5px; line-height: 2.04; }
+  .prose p { margin-bottom: 1em; }
+  .empty-note { padding-top: 34px; }
+  .empty-note .enso { width: 48px; height: 48px; }
+  .empty-note p { font-size: 14.5px; }
+
+  .page-foot {
+    padding: 8px 19px 12px 27px;
+    font-size: 9px;
+    letter-spacing: .18em;
+  }
+  .page-foot .foot-mark { font-size: 10.5px; }
+
+  /* editor */
+  .edit-top { padding: 18px 18px 2px 27px; }
+  .title-input { font-size: 22px; margin-top: 15px; padding-bottom: 7px; }
+  .editor-toolbar {
+    padding: 7px 6px 7px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .editor-toolbar::-webkit-scrollbar { display: none; }
+  .tool-scroll { gap: 1px; }
+  .tool-btn { height: 38px; padding: 0 6px; font-size: 12px; gap: 4px; }
+  .tool-btn.tool-hl { padding-right: 3px; }
+  .tool-caret { height: 38px; width: 18px; }
+  .editor-wrap { padding: 12px 18px 20px 27px; min-height: 48%; }
+  .editor { font-size: 16px; line-height: 2; min-height: 160px; }
+  .editor-tip { font-size: 10px; letter-spacing: .03em; margin-top: 12px; }
+  .hl-pop { width: 232px; }
+
+  .dock {
+    width: 100%;
+    max-width: 560px;
+    min-height: 54px;
+    justify-content: space-between;
+    padding: 6px 8px;
+    gap: 1px;
+    border-radius: 20px;
+    margin-bottom: 0;
+  }
+  .dock.is-edit { padding: 6px 8px 6px 14px; gap: 6px; }
+  .dock-icon { width: 42px; height: 42px; }
+  .dock-center { min-width: 92px; flex: 1; max-width: 150px; padding: 0 4px; }
+  .dock-count { font-size: 13px; }
+  .dock-sub { font-size: 9.5px; letter-spacing: .05em; }
+  .dock-divider { margin: 0 3px; height: 20px; }
+  .dock-new { width: 40px; padding: 0; justify-content: center; }
+  .dock-new span { display: none; }
+  .dock-edit { height: 40px; padding: 0 14px 0 12px; font-size: 13px; }
+  .autosave { flex: 1; justify-content: center; min-width: 0; font-size: 11px; }
+  .dock.is-edit .btn-primary { padding: 0 22px; }
+
+  .toast-root { bottom: calc(82px + var(--safe-bottom)); }
+
+  /* modals → bottom sheets */
+  .modal-backdrop:not(.confirm-backdrop):not(.search-backdrop):not(.stats-backdrop):not(.contents-backdrop) {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: none;
+    max-height: calc(var(--app-h, 100dvh) - 34px);
+    border-radius: 22px 22px 0 0;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    padding: 22px 20px calc(20px + var(--safe-bottom));
+    animation: sheetUp .34s var(--ease) both;
+  }
+  .link-modal, .new-modal { padding-bottom: calc(18px + var(--safe-bottom)); }
+  @keyframes sheetUp { from { opacity: .6; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .modal-lead { margin-bottom: 15px; }
+  .weather-grid { gap: 6px; }
+  .weather-opt { padding: 12px 2px 9px; border-radius: 13px; }
+  .weather-opt .w-icon { width: 38px; height: 38px; }
+  .weather-opt .w-label { font-size: 13px; }
+  .weather-opt .w-en { display: none; }
+  .field input[type="text"], .field input[type="url"], .field input[type="date"] { height: 48px; }
+
+  .confirm-backdrop { padding: 24px; align-items: center; }
+
+  /* contents full-screen sheet */
+  .contents-backdrop { align-items: stretch; padding: 0; }
+  .contents-card {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    padding-top: var(--safe-top);
+    animation: sheetUp .3s var(--ease) both;
+  }
+  .contents-head { padding: 18px 20px 8px; align-items: center; }
+  .contents-head h2 { font-size: 23px; }
+  .contents-grid { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .cal-panel { padding: 4px 16px 12px; flex: none; }
+  .cal-nav { margin-bottom: 6px; }
+  .cal-title { font-size: 16px; min-width: 112px; }
+  .cal-day { height: 43px; font-size: 15px; }
+  .cal-day.is-today::before { inset: 4px 8px; }
+  .cal-legend { margin-top: 8px; padding-left: 4px; gap: 12px; font-size: 10px; }
+  .entry-list-panel {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 12px 12px 16px;
+    flex: none;
+    min-height: 0;
+  }
+  .entry-list { max-height: none; overflow: visible; margin-right: 0; padding-right: 0; }
+  .entry-row { padding: 11px 10px; }
+  .contents-foot { display: none; }
+
+  /* search full-screen */
+  .search-backdrop { padding: 0; align-items: stretch; }
+  .search-card {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    padding-top: var(--safe-top);
+    animation: sheetUp .3s var(--ease) both;
+  }
+  .search-bar { padding: 12px 10px 12px 18px; gap: 8px; }
+  .search-input { font-size: 16px; height: 36px; }
+  .search-esc { display: none; }
+  .search-close { display: grid; }
+  .search-meta { padding: 11px 20px 7px; }
+  .search-results { flex: 1; padding: 2px 8px calc(16px + var(--safe-bottom)); }
+  .search-row { padding: 13px 10px; gap: 11px; }
+  .sr-day { font-size: 23px; }
+  .sr-title { font-size: 15.5px; }
+  .sr-snippet { font-size: 12.5px; -webkit-line-clamp: 3; }
+  .sr-side { display: none; }
+
+  /* stats full-screen */
+  .stats-backdrop { padding: 0; align-items: stretch; }
+  .stats-sheet {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    padding: calc(18px + var(--safe-top)) 18px calc(28px + var(--safe-bottom));
+    animation: sheetUp .3s var(--ease) both;
+  }
+  .stats-head { margin-bottom: 14px; }
+  .stats-head h2 { font-size: 23px; }
+  .stats-toprow { gap: 10px; margin-bottom: 18px; }
+  .segmented { width: 100%; }
+  .segmented button { flex: 1; min-width: 0; height: 38px; padding: 0; letter-spacing: .2em; padding-left: .2em; }
+  .period-nav { width: 100%; justify-content: space-between; }
+  .period-label { flex: 1; min-width: 0; font-size: 12px; }
+  .period-now { margin-left: 0; }
+  .stats-hero { margin-bottom: 14px; gap: 8px; }
+  .stats-number { font-size: 64px; }
+  .stats-context { font-size: 16px; }
+  .stats-sub { text-align: left; margin: 0; flex-basis: 100%; }
+  .stats-chart-card { padding: 18px 10px 10px; border-radius: 16px; margin-bottom: 11px; }
+  .stats-chart { height: 164px; gap: 6px; padding-left: 0; padding-right: 0; }
+  .chart-gridlines { top: 16px; bottom: 44px; left: 0; right: 0; }
+  .bar-track { width: 100%; }
+  .bar-fill { width: min(100%, 24px); border-radius: 6px 6px 2px 2px; }
+  .bar-value { font-size: 11px; top: -19px; }
+  .bar-label { height: 36px; font-size: 9.5px; }
+  .bar-label b { font-size: 10.5px; }
+  .bar-col.is-current .bar-label b { color: var(--accent-deep); }
+  .stats-chart.weekly { gap: 8px; padding-left: 4px; padding-right: 4px; }
+  .stats-chart.weekly .bar-fill { width: min(100%, 27px); }
+  .stats-chart.monthly .bar-fill { width: min(100%, 34px); }
+  .stats-chart.yearly { gap: 2px; }
+  .stats-chart.yearly .bar-fill { width: min(100%, 14px); }
+  .stats-chart.yearly .bar-value { font-size: 9px; top: -18px; }
+  .stats-chart.yearly .bar-label { font-size: 8px; letter-spacing: 0; }
+  .bar-col.show-value-year .bar-value { display: none; }
+  .stats-mini { gap: 7px; }
+  .mini-card { padding: 11px 10px 10px; border-radius: 13px; }
+  .mini-label { font-size: 9.5px; letter-spacing: .05em; }
+  .mini-val { font-size: 19px; }
+  .mini-val small { font-size: 9.5px; margin-left: 2px; }
+  .stats-note { font-size: 12px; margin-top: 13px; }
+
+  /* data modal */
+  .data-card { padding-bottom: calc(18px + var(--safe-bottom)); }
+  .data-actions { gap: 8px; }
+  .data-tile { padding: 12px 11px; gap: 9px; border-radius: 13px; }
+  .data-tile .dt-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .data-tile b { font-size: 14px; }
+  .data-tile small { font-size: 10px; }
+  .drop-zone { margin-bottom: 10px; }
+}
+
+/* very small phones */
+@media (max-width: 370px) {
+  .topbar { padding-left: 12px; padding-right: 6px; }
+  .top-btn { width: 37px; height: 38px; }
+  .stage { padding-left: 18px; padding-right: 12px; }
+  .page-scroll { padding-left: 23px; padding-right: 15px; }
+  .page::before { left: 11px; }
+  .date-day { font-size: 42px; }
+  .date-lockup { gap: 8px; }
+  .weather-chip { padding: 0 8px 0 5px; font-size: 11.5px; }
+  .prose { font-size: 16px; }
+  .edit-top { padding-left: 23px; padding-right: 14px; }
+  .editor-wrap { padding-left: 23px; padding-right: 14px; }
+  .page-foot { padding-left: 23px; padding-right: 15px; }
+  .editor-toolbar { padding-left: 12px; padding-right: 4px; }
+  .tool-btn { padding: 0 5px; font-size: 12px; gap: 3px; }
+  .dock-edit { padding: 0 11px 0 10px; }
+  .dock-center { min-width: 78px; }
+  .dock-icon { width: 39px; height: 39px; }
+  .dock-new { width: 36px; }
+  .weather-opt .w-icon { width: 34px; height: 34px; }
+  .cal-panel { padding-left: 12px; padding-right: 12px; }
+  .cal-day { height: 40px; }
+}
+
+/* tiny phones (320px): keep the whole formatting toolbar visible without scrolling */
+@media (max-width: 340px) {
+  .editor-toolbar { padding-left: 9px; padding-right: 2px; gap: 2px; }
+  .tool-scroll { gap: 0; }
+  .tool-btn { padding: 0 3px; font-size: 11.5px; gap: 2px; }
+  .tool-btn.tool-hl { padding-right: 1px; }
+  .tool-caret { width: 15px; }
+}
+
+/* short landscape phones: keep page usable */
+@media (max-height: 520px) and (max-width: 900px) {
+  .topbar { height: calc(44px + var(--safe-top)); }
+  .brand-seal { width: 27px; height: 27px; font-size: 16px; }
+  .brand-name { font-size: 17px; }
+  .top-btn { height: 36px; }
+  .stage { flex-direction: row; gap: 10px; padding: 2px 12px 6px; }
+  .book-area { flex: 1; height: 100%; width: auto; max-width: none; }
+  .dock { flex-direction: column; width: 58px; min-height: 0; border-radius: 20px; padding: 6px 4px; }
+  .dock-center { order: 0; min-width: 0; width: 46px; height: 40px; }
+  .dock-sub { display: none; }
+  .dock-divider { display: none; }
+  .dock-icon, .dock-new { width: 44px; height: 40px; }
+  .dock-new span { display: none; }
+  .dock-edit { width: 46px; padding: 0; height: 40px; }
+  .dock-edit span { display: none; }
+  .dock.is-edit { flex-direction: row; width: auto; padding: 5px 8px; }
+  .autosave { display: none; }
+  .toast-root { bottom: 18px; }
+}
