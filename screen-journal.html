@@ -11588,20 +11588,41 @@
       if (current) openSeasonIds.add(current.id);
     }
 
+    // Bring an episode row into view once the detail view has rendered, with a
+    // brief highlight so it is easy to spot.
+    function scrollToEpisodeRow(titleId, season, episode, opts = {}) {
+      if (!season || !episode) return;
+      requestAnimationFrame(() => {
+        const target = document.getElementById(episodeAnchorId(titleId, season, episode));
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (opts.flash) {
+          target.classList.add('flash');
+          setTimeout(() => target.classList.remove('flash'), 1600);
+        }
+      });
+    }
+
     function openDetail(id, tab) {
       if (currentView !== 'detail') {
         captureListScroll();
         if (currentView === 'overview') markTitleId = id;
       }
+      const t = getTitle(id);
       detailTitleId = id;
       currentView = 'detail';
       detailEditMode = false;
-      detailTab = tab || 'info';
+      // TV shows open on the Episodes tab, scrolled to the next unwatched
+      // episode ("Next up") so watching progress is immediately in view.
+      detailTab = tab || (t && t.mediaType === 'tv' ? 'episodes' : 'info');
       initOpenSeasons();
+      const next = (detailTab === 'episodes' && t && t.mediaType === 'tv') ? nextEpisode(t) : null;
+      if (next) openSeasonIds.add(next.season.id);
       render();
       document.querySelectorAll('nav.tabbar button').forEach(b => b.classList.remove('active'));
       window.scrollTo(0, 0);
       syncTopbarHeight();
+      if (next) scrollToEpisodeRow(id, next.season, next.episode, { flash: true });
     }
 
     function openDetailAtNote(titleId, context) {
@@ -11648,15 +11669,7 @@
       document.querySelectorAll('nav.tabbar button').forEach(b => b.classList.remove('active'));
       syncTopbarHeight();
 
-      if (season && episode) {
-        requestAnimationFrame(() => {
-          const target = document.getElementById(episodeAnchorId(titleId, season, episode));
-          if (!target) return;
-          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          target.classList.add('flash');
-          setTimeout(() => target.classList.remove('flash'), 1600);
-        });
-      }
+      scrollToEpisodeRow(titleId, season, episode, { flash: true });
     }
 
     function toggleDetailEdit() {
