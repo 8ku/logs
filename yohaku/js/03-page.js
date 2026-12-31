@@ -12,9 +12,18 @@ function weatherChipHTML(key, clickable) {
   return `<div class="weather-chip" role="img" aria-label="天气：${w.label}">${inner}</div>`;
 }
 
-function pageHeadHTML(entry, editable) {
+function weatherBadgeHTML(key) {
+  const k = WEATHER[key] ? key : 'sunny';
+  const w = WEATHER[k];
+  return `<div class="weather-badge" role="img" aria-label="天气：${w.label}">
+    ${weatherIcon(k)}
+    <span class="wb-text"><span class="wb-label">${w.label}</span><span class="wb-en">${w.en}</span></span>
+  </div>`;
+}
+
+function pageHeadHTML(entry) {
   const p = dateParts(entry.date);
-  return `<header class="page-head">
+  return `<header class="page-head display-head">
     <time class="date-lockup" datetime="${entry.date}" aria-label="${p.y}年${p.m}月${p.d}日 ${WEEK_CN[p.wd]}">
       <span class="date-day" aria-hidden="true">${p.d}</span>
       <span class="date-meta">
@@ -22,7 +31,7 @@ function pageHeadHTML(entry, editable) {
         <span class="date-week">${WEEK_CN[p.wd]} <em>${WEEK_EN[p.wd]}</em></span>
       </span>
     </time>
-    ${weatherChipHTML(entry.weather, editable)}
+    ${weatherBadgeHTML(entry.weather)}
   </header>`;
 }
 
@@ -42,15 +51,21 @@ function displayPageHTML(entry, pageNo, total, opts = {}) {
   const titleHtml = entry.title.trim() ? `<h1 class="entry-title">${escapeHtml(entry.title.trim())}</h1>` : '';
   return `<div class="page display" data-date="${entry.date}">
     <div class="page-scroll" id="pageScroll">
-      ${pageHeadHTML(entry, true)}
+      ${pageHeadHTML(entry)}
       ${titleHtml}
       <div class="title-rule" aria-hidden="true"><span></span></div>
       <article class="prose md">${body}</article>
     </div>
     <footer class="page-foot">
-      <span>No. ${String(pageNo).padStart(2, '0')}</span>
-      <span class="foot-mark">余 白</span>
-      <span>${p.y}</span>
+      <span class="foot-no">No. ${String(pageNo).padStart(2, '0')}</span>
+      <span class="foot-year">${p.y}</span>
+      <span class="foot-end">
+        <span class="foot-tools">
+          <button type="button" class="foot-btn foot-btn-delete" data-action="delete" aria-label="删除这一页" title="删除这一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.1a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9L17.2 7M10 10.8v5.4M14 10.8v5.4"/></svg></button>
+          <button type="button" class="foot-btn" data-action="edit" aria-label="编辑这一页" title="编辑这一页（E）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.6 5.4 3 3M4 20l1-4.2L16.4 4.4a1.5 1.5 0 0 1 2.2 0l1 1a1.5 1.5 0 0 1 0 2.2L8.2 19 4 20Z"/></svg></button>
+          
+        </span>
+      </span>
     </footer>
   </div>`;
 }
@@ -84,11 +99,14 @@ function editPageHTML(entry, pageNo, total) {
           </div>
           <div class="edit-meta-actions">
             <span class="autosave edit-autosave" role="status" aria-label="已自动保存" title="已自动保存"><i></i><span>已自动保存</span></span>
-            <button type="button" class="meta-icon-btn danger" data-action="delete" aria-label="删除本页" title="删除本页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.1a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9L17.2 7M10 10.8v5.4M14 10.8v5.4"/></svg></button>
-            <button type="button" class="meta-icon-btn primary" data-action="done" aria-label="完成" title="完成"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></button>
+            <button type="button" class="meta-icon-btn ghost" data-action="cancel" aria-label="取消编辑" title="取消编辑（放弃本次修改）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
+            <button type="button" class="meta-icon-btn primary" data-action="done" aria-label="保存" title="保存"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></button>
           </div>
         </div>
         <input class="title-input" id="titleInput" type="text" maxlength="80" placeholder="无题 · 标题可留空" value="${escapeAttr(entry.title)}" aria-label="日记标题" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div class="editor-wrap">
+        <textarea id="editor" class="editor" spellcheck="false" placeholder="今天发生了什么？&#10;&#10;支持 Markdown：**加粗**、==高亮==、&lt;u&gt;下划线&lt;/u&gt;、[链接](https://example.com)" aria-label="日记正文">${escapeHtml(entry.content)}</textarea>
       </div>
       <div class="editor-toolbar" role="toolbar" aria-label="文字格式工具">
         <div class="tool-scroll">
@@ -101,9 +119,6 @@ function editPageHTML(entry, pageNo, total) {
           <button type="button" class="tool-btn" data-format="divider" title="插入分隔线 ---" aria-label="分隔线"><svg class="tb-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path d="M8 4.5v7" opacity=".35"/></svg><span>分隔线</span></button>
           <button type="button" class="tool-btn" data-format="link" title="插入外部链接" aria-label="外部链接"><svg class="tb-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2a3 3 0 0 0 4.2 0l1.8-1.8a3 3 0 0 0-4.2-4.2l-1 1"/><path d="M9.2 6.8a3 3 0 0 0-4.2 0L3.2 8.6a3 3 0 0 0 4.2 4.2l1-1"/></svg><span>链接</span></button>
         </div>
-      </div>
-      <div class="editor-wrap">
-        <textarea id="editor" class="editor" spellcheck="false" placeholder="今天发生了什么？&#10;&#10;支持 Markdown：**加粗**、==高亮==、&lt;u&gt;下划线&lt;/u&gt;、[链接](https://example.com)" aria-label="日记正文">${escapeHtml(entry.content)}</textarea>
       </div>
     </div>
     <footer class="page-foot">
@@ -123,7 +138,7 @@ function emptyBookHTML() {
         <button type="button" class="ink-btn" data-action="new">＋ 写下第一篇</button>
       </div>
     </div>
-    <footer class="page-foot"><span>No. —</span><span class="foot-mark">余 白</span><span>${new Date().getFullYear()}</span></footer>
+    <footer class="page-foot"><span>No. —</span><span>${new Date().getFullYear()}</span></footer>
   </div>`;
 }
 
@@ -192,9 +207,9 @@ function renderDock() {
   if (state.editing) {
     dock.classList.add('is-edit');
     dock.innerHTML = `
-      <button type="button" class="dock-text danger" data-action="delete">删除本页</button>
       <span class="autosave" id="autosave"><i></i>已自动保存</span>
-      <button type="button" class="btn-primary" data-action="done">完成</button>`;
+      <button type="button" class="dock-text dock-cancel" data-action="cancel">取消</button>
+      <button type="button" class="btn-primary" data-action="done">保存</button>`;
   } else {
     const list = sortedEntries();
     const idx = list.findIndex(e => e.date === state.currentDate);
@@ -209,8 +224,7 @@ function renderDock() {
       </button>
       <button type="button" class="dock-icon" data-action="next" aria-label="下一篇日记" title="下一篇（→）" ${idx >= list.length - 1 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
       <span class="dock-divider" aria-hidden="true"></span>
-      <button type="button" class="dock-new" data-action="new" aria-label="新建日记" title="新建日记（N）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button>
-      <button type="button" class="dock-edit" data-action="edit" aria-label="编辑这一页" title="编辑这一页（E）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.6 5.4 3 3M4 20l1-4.2L16.4 4.4a1.5 1.5 0 0 1 2.2 0l1 1a1.5 1.5 0 0 1 0 2.2L8.2 19 4 20Z"/></svg><span>编辑</span></button>`;
+      <button type="button" class="dock-new" data-action="new" aria-label="新建日记" title="新建日记（N）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button>`;
   }
   updateArrows();
 }
@@ -225,6 +239,7 @@ function applyTurnCommit(dir) {
   const target = neighborDate(dir);
   if (!target) { renderAll(); return; }
   state.editing = false;
+  editSnapshot = null;
   state.currentDate = target;
   state.animateNext = false;
   rememberLastDate();
@@ -236,6 +251,7 @@ function navigateToDate(date, opts = {}) {
   if (!isValidDate(date)) return;
   flushSave();
   state.editing = false;
+  editSnapshot = null;
   closeHlPop();
   state.currentDate = date;
   state.animateNext = opts.animate !== false;
@@ -255,10 +271,25 @@ function goToday() {
 }
 
 /* ---------- reading / editing lifecycle ---------- */
+let editSnapshot = null;
+
+function captureEditSnapshot(entry, isNew, prevDate) {
+  editSnapshot = {
+    date: entry.date,
+    weather: entry.weather,
+    title: entry.title,
+    content: entry.content,
+    updatedAt: entry.updatedAt,
+    prevDate: prevDate === undefined ? state.currentDate : prevDate,
+    isNew: !!isNew
+  };
+}
+
 function startEdit() {
   const entry = currentEntry();
   if (!entry) return;
   hideToast();
+  captureEditSnapshot(entry, false);
   state.editing = true;
   renderAll({ focusEditor: false });
   const ta = $('#editor');
@@ -280,8 +311,47 @@ function finishEdit() {
   const savedOk = state.storageOk;
   closeHlPop();
   state.editing = false;
+  editSnapshot = null;
   renderAll();
   showToast(savedOk ? '这一页已保存' : '已离开编辑，但浏览器未能保存，请及时导出备份');
+}
+
+function cancelEdit() {
+  if (!state.editing) return;
+  const snap = editSnapshot;
+  const entry = currentEntry();
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  closeHlPop();
+  state.editing = false;
+  state.animateNext = false;
+  editSnapshot = null;
+  let message = '已取消，本次修改未保存';
+  if (snap && snap.isNew) {
+    // A page created for this editing session leaves no trace when cancelled.
+    if (entry) state.entries = state.entries.filter(e => e !== entry);
+    const rest = sortedEntries();
+    const prevOk = snap.prevDate && getEntry(snap.prevDate) ? snap.prevDate : null;
+    state.currentDate = prevOk || (rest.length ? rest[rest.length - 1].date : null);
+    message = '已取消新建';
+  } else if (snap && entry) {
+    // Put back the page exactly as it was before editing began (date, weather, title, body).
+    const dateTaken = getEntry(snap.date) && getEntry(snap.date) !== entry;
+    if (!dateTaken) {
+      entry.date = snap.date;
+      state.entries.sort((a, b) => a.date.localeCompare(b.date));
+      state.currentDate = snap.date;
+    }
+    entry.title = snap.title;
+    entry.content = snap.content;
+    entry.weather = snap.weather;
+    if (snap.updatedAt) entry.updatedAt = snap.updatedAt;
+  }
+  persistNow();
+  const savedOk = state.storageOk;
+  rememberLastDate();
+  renderAll();
+  showToast(savedOk ? message : `${message}；但浏览器未能保存，请及时导出备份`);
 }
 
 function requestDeleteEntry() {
@@ -333,12 +403,14 @@ function createEntry(date) {
   if (!isValidDate(date)) return null;
   const existing = getEntry(date);
   if (existing) return existing;
+  const prevDate = state.currentDate;
   const stamp = new Date().toISOString();
   const entry = { date, weather: 'sunny', title: '', content: '', createdAt: stamp, updatedAt: stamp };
   state.entries.push(entry);
   state.entries.sort((a, b) => a.date.localeCompare(b.date));
   state.currentDate = date;
   state.editing = true;
+  captureEditSnapshot(entry, true, prevDate);
   state.animateNext = false;
   closeHlPop();
   persistNow();

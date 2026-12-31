@@ -124,6 +124,7 @@ function bindGlobalEvents() {
     switch (action) {
       case 'edit': startEdit(); break;
       case 'done': finishEdit(); break;
+      case 'cancel': cancelEdit(); break;
       case 'delete': requestDeleteEntry(); break;
       case 'new': openNewModal(); break;
       case 'prev': programmaticTurn(-1); break;

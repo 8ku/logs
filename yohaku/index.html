@@ -590,7 +590,7 @@ html[data-theme] .page-host.turn-under .page { -webkit-user-select: none; user-s
   position: relative;
   z-index: 20;
 }
-.dock.is-edit { padding: 6px 8px 6px 18px; gap: 14px; }
+.dock.is-edit { padding: 6px 8px 6px 16px; gap: 10px; }
 
 .dock-icon {
   width: 42px; height: 42px;
@@ -624,27 +624,15 @@ html[data-theme] .page-host.turn-under .page { -webkit-user-select: none; user-s
 
 .dock-divider { width: 1px; height: 22px; background: var(--rule); margin: 0 5px; flex: none; }
 
-.dock-new {
+/* "New" is the single primary action of the reading dock. */
+.dock-new, .btn-primary {
   height: 40px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 10px;
-  border-radius: 999px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  transition: background .18s ease, color .18s ease;
-}
-.dock-new svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.dock-new:hover { background: var(--hover); color: var(--ink); }
-
-.dock-edit, .btn-primary {
-  height: 40px;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 17px;
+  padding: 0 17px 0 15px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
@@ -654,10 +642,10 @@ html[data-theme] .page-host.turn-under .page { -webkit-user-select: none; user-s
   transition: transform .18s var(--ease), opacity .18s ease, background .18s ease;
   white-space: nowrap;
 }
-html[data-theme="dark"] .dock-edit, html[data-theme="dark"] .btn-primary { background: #E8DFD0; color: #211E1A; }
-.dock-edit svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.dock-edit:hover, .btn-primary:hover { opacity: .88; }
-.dock-edit:active, .btn-primary:active { transform: scale(.96); }
+html[data-theme="dark"] .dock-new, html[data-theme="dark"] .btn-primary { background: #E8DFD0; color: #211E1A; }
+.dock-new svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.dock-new:hover, .btn-primary:hover { opacity: .88; }
+.dock-new:active, .btn-primary:active { transform: scale(.96); }
 .btn-primary:disabled { opacity: .38; pointer-events: none; }
 
 .dock-text {
@@ -671,8 +659,7 @@ html[data-theme="dark"] .dock-edit, html[data-theme="dark"] .btn-primary { backg
   white-space: nowrap;
 }
 .dock-text:hover { background: var(--hover); color: var(--ink); }
-.dock-text.danger { color: var(--danger); }
-.dock-text.danger:hover { background: var(--danger-soft); }
+.dock-text:active { transform: scale(.96); }
 
 .autosave {
   display: inline-flex;
@@ -872,6 +859,77 @@ html[data-theme="dark"] .page::after { mix-blend-mode: screen; opacity: .035; }
   letter-spacing: .17em;
   color: var(--ink-faint);
   font-weight: 500;
+}
+
+/* Display masthead: date block on the left, a quiet read-only weather note on the right,
+   closed by a hairline with a small vermilion tick. */
+.display-head {
+  position: relative;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: clamp(13px, 2.1vh, 17px);
+  margin-bottom: 2px;
+}
+.display-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rule-strong) 0%, var(--rule) 42%, transparent 100%);
+  pointer-events: none;
+}
+.display-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: .85;
+  pointer-events: none;
+}
+.display-head .date-lockup { align-items: flex-end; gap: 15px; }
+.display-head .date-day {
+  font-size: clamp(52px, 5.8vw, 70px);
+  line-height: .8;
+  padding-bottom: 0;
+}
+.display-head .date-meta { gap: 5px; padding-bottom: 4px; }
+.display-head .date-ym { letter-spacing: .16em; }
+.display-head .date-week { font-size: 14.5px; }
+
+.weather-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 5px;
+  color: var(--ink-soft);
+}
+.weather-badge::before {
+  content: "";
+  width: 1px;
+  height: 28px;
+  margin-right: 4px;
+  background: var(--rule);
+}
+.weather-badge .w-icon { width: 30px; height: 30px; flex: none; }
+.wb-text { display: flex; flex-direction: column; gap: 3px; line-height: 1.05; }
+.wb-label {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  letter-spacing: .16em;
+  color: var(--ink-soft);
+}
+.wb-en {
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: var(--ink-faint);
 }
 
 .weather-chip {
@@ -1135,11 +1193,11 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 /* ---------- Page footer ---------- */
 .page-foot {
   flex: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px clamp(22px, 4.6vw, 46px) 15px clamp(34px, 5.6vw, 60px);
+  gap: 8px;
+  padding: 2px clamp(22px, 4.6vw, 46px) 5px clamp(34px, 5.6vw, 60px);
   font-size: 9.5px;
   letter-spacing: .22em;
   color: var(--ink-faint);
@@ -1149,6 +1207,8 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.page-foot > :nth-child(2) { justify-self: center; }
+.page-foot > :last-child { justify-self: end; }
 .page-foot .foot-mark {
   font-family: var(--serif);
   font-size: 11px;
@@ -1158,6 +1218,39 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   padding-left: .34em;
 }
 .page-foot .foot-edit { color: var(--accent); letter-spacing: .2em; }
+.page-foot .foot-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: -10px;
+  letter-spacing: .22em;
+}
+.page-foot .foot-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  letter-spacing: 0;
+}
+
+/* Edit / delete live quietly in the footer: small marks, generous hit area. */
+.foot-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-faint);
+  opacity: .72;
+  transition: opacity .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+}
+.foot-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.foot-btn:hover,
+.foot-btn:focus-visible { opacity: 1; color: var(--ink); background: var(--hover); }
+.foot-btn:active { transform: scale(.92); }
+.foot-btn-delete { opacity: .46; }
+.foot-btn-delete:hover,
+.foot-btn-delete:focus-visible { opacity: 1; color: var(--danger); background: var(--danger-soft); }
 
 /* ============================================================
    Editor
@@ -1203,9 +1296,10 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.meta-icon-btn.danger { color: var(--danger); background: var(--accent-wash); }
-.meta-icon-btn.danger:hover,
-.meta-icon-btn.danger:active { background: var(--danger-soft); }
+.meta-icon-btn.ghost { color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--rule); }
+.meta-icon-btn.ghost:hover,
+.meta-icon-btn.ghost:active { background: var(--hover); color: var(--ink); }
+.meta-icon-btn.ghost svg { width: 21px; height: 21px; }
 .meta-icon-btn.primary { background: var(--ink); color: var(--paper); }
 html[data-theme="dark"] .meta-icon-btn.primary { background: #E8DFD0; color: #211E1A; }
 .meta-icon-btn.primary:hover { opacity: .88; }
@@ -1262,9 +1356,10 @@ html[data-theme="dark"] .meta-icon-btn.primary { background: #E8DFD0; color: #21
 .title-input::placeholder { color: var(--ink-faint); opacity: .62; font-weight: 500; }
 .title-input:focus { border-color: var(--accent); }
 
+/* The formatting bar sits at the bottom of the editor, pinned above the page foot. */
 .editor-toolbar {
   position: sticky;
-  top: 0;
+  bottom: 0;
   z-index: 15;
   display: flex;
   align-items: center;
@@ -1274,7 +1369,7 @@ html[data-theme="dark"] .meta-icon-btn.primary { background: #E8DFD0; color: #21
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 -14px 26px -22px rgba(40, 30, 18, .5);
   overflow: visible;
 }
 .tool-scroll {
@@ -2856,6 +2951,17 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .date-week em { display: none; }
   .weather-chip { height: 34px; padding: 0 10px 0 6px; font-size: 12px; gap: 4px; margin-top: 2px; }
   .weather-chip .w-icon { width: 23px; height: 23px; }
+  .display-head { gap: 10px; padding-bottom: 13px; }
+  .display-head .date-lockup { gap: 11px; }
+  .display-head .date-day { font-size: 50px; }
+  .display-head .date-meta { gap: 4px; padding-bottom: 3px; }
+  .display-head .date-ym { font-size: 10.5px; letter-spacing: .12em; }
+  .display-head .date-week { font-size: 13px; gap: 5px; }
+  .weather-badge { gap: 6px; padding-bottom: 4px; }
+  .weather-badge::before { height: 24px; margin-right: 2px; }
+  .weather-badge .w-icon { width: 25px; height: 25px; }
+  .wb-label { font-size: 12.5px; letter-spacing: .1em; }
+  .wb-en { font-size: 7px; letter-spacing: .16em; }
   .entry-title { font-size: 23px; margin-top: 22px; line-height: 1.5; }
   .title-rule { margin: 13px 0 16px; }
   .prose { font-size: 16.5px; line-height: 2.04; }
@@ -2865,11 +2971,14 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .empty-note p { font-size: 14.5px; }
 
   .page-foot {
-    padding: 8px 19px 12px 27px;
+    padding: 2px 19px 5px 27px;
     font-size: 9px;
     letter-spacing: .18em;
   }
   .page-foot .foot-mark { font-size: 10.5px; }
+  .page-foot .foot-end { margin-right: -11px; gap: 5px; }
+  .foot-btn { width: 38px; height: 38px; }
+  .foot-btn svg { width: 16px; height: 16px; }
 
   /* editor */
   .edit-top { padding: 18px 18px 2px 27px; }
@@ -2964,22 +3073,20 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
     max-width: 560px;
     min-height: 54px;
     justify-content: space-between;
-    padding: 6px 8px;
-    gap: 1px;
+    padding: 6px 6px;
+    gap: 0;
     border-radius: 20px;
     margin-bottom: 0;
   }
   .dock.is-edit { padding: 6px 8px 6px 14px; gap: 6px; }
-  .dock-icon { width: 42px; height: 42px; }
-  .dock-center { min-width: 92px; flex: 1; max-width: 150px; padding: 0 4px; }
+  .dock-icon { width: 38px; height: 38px; }
+  .dock-center { min-width: 56px; flex: 1; max-width: 150px; padding: 0 2px; }
   .dock-count { font-size: 13px; }
   .dock-sub { font-size: 9.5px; letter-spacing: .05em; }
-  .dock-divider { margin: 0 3px; height: 20px; }
-  .dock-new { width: 40px; padding: 0; justify-content: center; }
-  .dock-new span { display: none; }
-  .dock-edit { height: 40px; padding: 0 14px 0 12px; font-size: 13px; }
+  .dock-divider { margin: 0 2px; height: 20px; }
+  .dock-new { height: 38px; padding: 0 14px 0 11px; gap: 5px; font-size: 13px; }
   .autosave { flex: 1; justify-content: center; min-width: 0; font-size: 11px; }
-  .dock.is-edit .btn-primary { padding: 0 22px; }
+  .dock.is-edit .btn-primary { padding: 0 20px; }
 
   .toast-root { bottom: calc(82px + var(--safe-bottom)); }
 
@@ -3170,12 +3277,14 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .app.is-editing .edit-meta .weather-chip { padding: 0 7px 0 5px; gap: 3px; }
   .editor-wrap { padding-left: 23px; padding-right: 14px; }
   .page-foot { padding-left: 23px; padding-right: 15px; }
+  .page-foot .foot-end { margin-right: -11px; gap: 3px; }
   .editor-toolbar { padding-left: 12px; padding-right: 4px; }
   .tool-btn { padding: 0 5px; font-size: 12px; gap: 3px; }
-  .dock-edit { padding: 0 11px 0 10px; }
-  .dock-center { min-width: 78px; }
-  .dock-icon { width: 39px; height: 39px; }
-  .dock-new { width: 36px; }
+  .dock { padding-left: 5px; padding-right: 5px; }
+  .dock-center { min-width: 48px; }
+  .dock-icon { width: 37px; height: 37px; }
+  .dock-new { height: 36px; padding: 0 11px 0 9px; gap: 4px; font-size: 12.5px; }
+  .dock-divider { margin: 0 1px; }
   .weather-opt .w-icon { width: 34px; height: 34px; }
   .cal-panel { padding-left: 12px; padding-right: 12px; }
   .cal-day { height: 40px; }
@@ -3203,9 +3312,8 @@ html[data-theme="dark"] .data-tile.primary .dt-icon { background: #E8DFD0; color
   .dock-sub { display: none; }
   .dock-divider { display: none; }
   .dock-icon, .dock-new { width: 44px; height: 40px; }
+  .dock-new { padding: 0; }
   .dock-new span { display: none; }
-  .dock-edit { width: 46px; padding: 0; height: 40px; }
-  .dock-edit span { display: none; }
   .dock.is-edit { flex-direction: row; width: auto; padding: 5px 8px; }
   .autosave { display: none; }
   .toast-root { bottom: 18px; }
@@ -4372,9 +4480,18 @@ function weatherChipHTML(key, clickable) {
   return `<div class="weather-chip" role="img" aria-label="天气：${w.label}">${inner}</div>`;
 }
 
-function pageHeadHTML(entry, editable) {
+function weatherBadgeHTML(key) {
+  const k = WEATHER[key] ? key : 'sunny';
+  const w = WEATHER[k];
+  return `<div class="weather-badge" role="img" aria-label="天气：${w.label}">
+    ${weatherIcon(k)}
+    <span class="wb-text"><span class="wb-label">${w.label}</span><span class="wb-en">${w.en}</span></span>
+  </div>`;
+}
+
+function pageHeadHTML(entry) {
   const p = dateParts(entry.date);
-  return `<header class="page-head">
+  return `<header class="page-head display-head">
     <time class="date-lockup" datetime="${entry.date}" aria-label="${p.y}年${p.m}月${p.d}日 ${WEEK_CN[p.wd]}">
       <span class="date-day" aria-hidden="true">${p.d}</span>
       <span class="date-meta">
@@ -4382,7 +4499,7 @@ function pageHeadHTML(entry, editable) {
         <span class="date-week">${WEEK_CN[p.wd]} <em>${WEEK_EN[p.wd]}</em></span>
       </span>
     </time>
-    ${weatherChipHTML(entry.weather, editable)}
+    ${weatherBadgeHTML(entry.weather)}
   </header>`;
 }
 
@@ -4402,15 +4519,21 @@ function displayPageHTML(entry, pageNo, total, opts = {}) {
   const titleHtml = entry.title.trim() ? `<h1 class="entry-title">${escapeHtml(entry.title.trim())}</h1>` : '';
   return `<div class="page display" data-date="${entry.date}">
     <div class="page-scroll" id="pageScroll">
-      ${pageHeadHTML(entry, true)}
+      ${pageHeadHTML(entry)}
       ${titleHtml}
       <div class="title-rule" aria-hidden="true"><span></span></div>
       <article class="prose md">${body}</article>
     </div>
     <footer class="page-foot">
-      <span>No. ${String(pageNo).padStart(2, '0')}</span>
-      <span class="foot-mark">余 白</span>
-      <span>${p.y}</span>
+      <span class="foot-no">No. ${String(pageNo).padStart(2, '0')}</span>
+      <span class="foot-year">${p.y}</span>
+      <span class="foot-end">
+        <span class="foot-tools">
+          <button type="button" class="foot-btn foot-btn-delete" data-action="delete" aria-label="删除这一页" title="删除这一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.1a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9L17.2 7M10 10.8v5.4M14 10.8v5.4"/></svg></button>
+          <button type="button" class="foot-btn" data-action="edit" aria-label="编辑这一页" title="编辑这一页（E）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.6 5.4 3 3M4 20l1-4.2L16.4 4.4a1.5 1.5 0 0 1 2.2 0l1 1a1.5 1.5 0 0 1 0 2.2L8.2 19 4 20Z"/></svg></button>
+          
+        </span>
+      </span>
     </footer>
   </div>`;
 }
@@ -4444,11 +4567,14 @@ function editPageHTML(entry, pageNo, total) {
           </div>
           <div class="edit-meta-actions">
             <span class="autosave edit-autosave" role="status" aria-label="已自动保存" title="已自动保存"><i></i><span>已自动保存</span></span>
-            <button type="button" class="meta-icon-btn danger" data-action="delete" aria-label="删除本页" title="删除本页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.1a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9L17.2 7M10 10.8v5.4M14 10.8v5.4"/></svg></button>
-            <button type="button" class="meta-icon-btn primary" data-action="done" aria-label="完成" title="完成"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></button>
+            <button type="button" class="meta-icon-btn ghost" data-action="cancel" aria-label="取消编辑" title="取消编辑（放弃本次修改）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
+            <button type="button" class="meta-icon-btn primary" data-action="done" aria-label="保存" title="保存"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></button>
           </div>
         </div>
         <input class="title-input" id="titleInput" type="text" maxlength="80" placeholder="无题 · 标题可留空" value="${escapeAttr(entry.title)}" aria-label="日记标题" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div class="editor-wrap">
+        <textarea id="editor" class="editor" spellcheck="false" placeholder="今天发生了什么？&#10;&#10;支持 Markdown：**加粗**、==高亮==、&lt;u&gt;下划线&lt;/u&gt;、[链接](https://example.com)" aria-label="日记正文">${escapeHtml(entry.content)}</textarea>
       </div>
       <div class="editor-toolbar" role="toolbar" aria-label="文字格式工具">
         <div class="tool-scroll">
@@ -4461,9 +4587,6 @@ function editPageHTML(entry, pageNo, total) {
           <button type="button" class="tool-btn" data-format="divider" title="插入分隔线 ---" aria-label="分隔线"><svg class="tb-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path d="M8 4.5v7" opacity=".35"/></svg><span>分隔线</span></button>
           <button type="button" class="tool-btn" data-format="link" title="插入外部链接" aria-label="外部链接"><svg class="tb-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2a3 3 0 0 0 4.2 0l1.8-1.8a3 3 0 0 0-4.2-4.2l-1 1"/><path d="M9.2 6.8a3 3 0 0 0-4.2 0L3.2 8.6a3 3 0 0 0 4.2 4.2l1-1"/></svg><span>链接</span></button>
         </div>
-      </div>
-      <div class="editor-wrap">
-        <textarea id="editor" class="editor" spellcheck="false" placeholder="今天发生了什么？&#10;&#10;支持 Markdown：**加粗**、==高亮==、&lt;u&gt;下划线&lt;/u&gt;、[链接](https://example.com)" aria-label="日记正文">${escapeHtml(entry.content)}</textarea>
       </div>
     </div>
     <footer class="page-foot">
@@ -4483,7 +4606,7 @@ function emptyBookHTML() {
         <button type="button" class="ink-btn" data-action="new">＋ 写下第一篇</button>
       </div>
     </div>
-    <footer class="page-foot"><span>No. —</span><span class="foot-mark">余 白</span><span>${new Date().getFullYear()}</span></footer>
+    <footer class="page-foot"><span>No. —</span><span>${new Date().getFullYear()}</span></footer>
   </div>`;
 }
 
@@ -4552,9 +4675,9 @@ function renderDock() {
   if (state.editing) {
     dock.classList.add('is-edit');
     dock.innerHTML = `
-      <button type="button" class="dock-text danger" data-action="delete">删除本页</button>
       <span class="autosave" id="autosave"><i></i>已自动保存</span>
-      <button type="button" class="btn-primary" data-action="done">完成</button>`;
+      <button type="button" class="dock-text dock-cancel" data-action="cancel">取消</button>
+      <button type="button" class="btn-primary" data-action="done">保存</button>`;
   } else {
     const list = sortedEntries();
     const idx = list.findIndex(e => e.date === state.currentDate);
@@ -4569,8 +4692,7 @@ function renderDock() {
       </button>
       <button type="button" class="dock-icon" data-action="next" aria-label="下一篇日记" title="下一篇（→）" ${idx >= list.length - 1 ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
       <span class="dock-divider" aria-hidden="true"></span>
-      <button type="button" class="dock-new" data-action="new" aria-label="新建日记" title="新建日记（N）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button>
-      <button type="button" class="dock-edit" data-action="edit" aria-label="编辑这一页" title="编辑这一页（E）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.6 5.4 3 3M4 20l1-4.2L16.4 4.4a1.5 1.5 0 0 1 2.2 0l1 1a1.5 1.5 0 0 1 0 2.2L8.2 19 4 20Z"/></svg><span>编辑</span></button>`;
+      <button type="button" class="dock-new" data-action="new" aria-label="新建日记" title="新建日记（N）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button>`;
   }
   updateArrows();
 }
@@ -4585,6 +4707,7 @@ function applyTurnCommit(dir) {
   const target = neighborDate(dir);
   if (!target) { renderAll(); return; }
   state.editing = false;
+  editSnapshot = null;
   state.currentDate = target;
   state.animateNext = false;
   rememberLastDate();
@@ -4596,6 +4719,7 @@ function navigateToDate(date, opts = {}) {
   if (!isValidDate(date)) return;
   flushSave();
   state.editing = false;
+  editSnapshot = null;
   closeHlPop();
   state.currentDate = date;
   state.animateNext = opts.animate !== false;
@@ -4615,10 +4739,25 @@ function goToday() {
 }
 
 /* ---------- reading / editing lifecycle ---------- */
+let editSnapshot = null;
+
+function captureEditSnapshot(entry, isNew, prevDate) {
+  editSnapshot = {
+    date: entry.date,
+    weather: entry.weather,
+    title: entry.title,
+    content: entry.content,
+    updatedAt: entry.updatedAt,
+    prevDate: prevDate === undefined ? state.currentDate : prevDate,
+    isNew: !!isNew
+  };
+}
+
 function startEdit() {
   const entry = currentEntry();
   if (!entry) return;
   hideToast();
+  captureEditSnapshot(entry, false);
   state.editing = true;
   renderAll({ focusEditor: false });
   const ta = $('#editor');
@@ -4640,8 +4779,47 @@ function finishEdit() {
   const savedOk = state.storageOk;
   closeHlPop();
   state.editing = false;
+  editSnapshot = null;
   renderAll();
   showToast(savedOk ? '这一页已保存' : '已离开编辑，但浏览器未能保存，请及时导出备份');
+}
+
+function cancelEdit() {
+  if (!state.editing) return;
+  const snap = editSnapshot;
+  const entry = currentEntry();
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  closeHlPop();
+  state.editing = false;
+  state.animateNext = false;
+  editSnapshot = null;
+  let message = '已取消，本次修改未保存';
+  if (snap && snap.isNew) {
+    // A page created for this editing session leaves no trace when cancelled.
+    if (entry) state.entries = state.entries.filter(e => e !== entry);
+    const rest = sortedEntries();
+    const prevOk = snap.prevDate && getEntry(snap.prevDate) ? snap.prevDate : null;
+    state.currentDate = prevOk || (rest.length ? rest[rest.length - 1].date : null);
+    message = '已取消新建';
+  } else if (snap && entry) {
+    // Put back the page exactly as it was before editing began (date, weather, title, body).
+    const dateTaken = getEntry(snap.date) && getEntry(snap.date) !== entry;
+    if (!dateTaken) {
+      entry.date = snap.date;
+      state.entries.sort((a, b) => a.date.localeCompare(b.date));
+      state.currentDate = snap.date;
+    }
+    entry.title = snap.title;
+    entry.content = snap.content;
+    entry.weather = snap.weather;
+    if (snap.updatedAt) entry.updatedAt = snap.updatedAt;
+  }
+  persistNow();
+  const savedOk = state.storageOk;
+  rememberLastDate();
+  renderAll();
+  showToast(savedOk ? message : `${message}；但浏览器未能保存，请及时导出备份`);
 }
 
 function requestDeleteEntry() {
@@ -4693,12 +4871,14 @@ function createEntry(date) {
   if (!isValidDate(date)) return null;
   const existing = getEntry(date);
   if (existing) return existing;
+  const prevDate = state.currentDate;
   const stamp = new Date().toISOString();
   const entry = { date, weather: 'sunny', title: '', content: '', createdAt: stamp, updatedAt: stamp };
   state.entries.push(entry);
   state.entries.sort((a, b) => a.date.localeCompare(b.date));
   state.currentDate = date;
   state.editing = true;
+  captureEditSnapshot(entry, true, prevDate);
   state.animateNext = false;
   closeHlPop();
   persistNow();
@@ -6599,6 +6779,7 @@ function bindGlobalEvents() {
     switch (action) {
       case 'edit': startEdit(); break;
       case 'done': finishEdit(); break;
+      case 'cancel': cancelEdit(); break;
       case 'delete': requestDeleteEntry(); break;
       case 'new': openNewModal(); break;
       case 'prev': programmaticTurn(-1); break;

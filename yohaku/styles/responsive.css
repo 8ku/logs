@@ -92,6 +92,17 @@
   .date-week em { display: none; }
   .weather-chip { height: 34px; padding: 0 10px 0 6px; font-size: 12px; gap: 4px; margin-top: 2px; }
   .weather-chip .w-icon { width: 23px; height: 23px; }
+  .display-head { gap: 10px; padding-bottom: 13px; }
+  .display-head .date-lockup { gap: 11px; }
+  .display-head .date-day { font-size: 50px; }
+  .display-head .date-meta { gap: 4px; padding-bottom: 3px; }
+  .display-head .date-ym { font-size: 10.5px; letter-spacing: .12em; }
+  .display-head .date-week { font-size: 13px; gap: 5px; }
+  .weather-badge { gap: 6px; padding-bottom: 4px; }
+  .weather-badge::before { height: 24px; margin-right: 2px; }
+  .weather-badge .w-icon { width: 25px; height: 25px; }
+  .wb-label { font-size: 12.5px; letter-spacing: .1em; }
+  .wb-en { font-size: 7px; letter-spacing: .16em; }
   .entry-title { font-size: 23px; margin-top: 22px; line-height: 1.5; }
   .title-rule { margin: 13px 0 16px; }
   .prose { font-size: 16.5px; line-height: 2.04; }
@@ -101,11 +112,14 @@
   .empty-note p { font-size: 14.5px; }
 
   .page-foot {
-    padding: 8px 19px 12px 27px;
+    padding: 2px 19px 5px 27px;
     font-size: 9px;
     letter-spacing: .18em;
   }
   .page-foot .foot-mark { font-size: 10.5px; }
+  .page-foot .foot-end { margin-right: -11px; gap: 5px; }
+  .foot-btn { width: 38px; height: 38px; }
+  .foot-btn svg { width: 16px; height: 16px; }
 
   /* editor */
   .edit-top { padding: 18px 18px 2px 27px; }
@@ -200,22 +214,20 @@
     max-width: 560px;
     min-height: 54px;
     justify-content: space-between;
-    padding: 6px 8px;
-    gap: 1px;
+    padding: 6px 6px;
+    gap: 0;
     border-radius: 20px;
     margin-bottom: 0;
   }
   .dock.is-edit { padding: 6px 8px 6px 14px; gap: 6px; }
-  .dock-icon { width: 42px; height: 42px; }
-  .dock-center { min-width: 92px; flex: 1; max-width: 150px; padding: 0 4px; }
+  .dock-icon { width: 38px; height: 38px; }
+  .dock-center { min-width: 56px; flex: 1; max-width: 150px; padding: 0 2px; }
   .dock-count { font-size: 13px; }
   .dock-sub { font-size: 9.5px; letter-spacing: .05em; }
-  .dock-divider { margin: 0 3px; height: 20px; }
-  .dock-new { width: 40px; padding: 0; justify-content: center; }
-  .dock-new span { display: none; }
-  .dock-edit { height: 40px; padding: 0 14px 0 12px; font-size: 13px; }
+  .dock-divider { margin: 0 2px; height: 20px; }
+  .dock-new { height: 38px; padding: 0 14px 0 11px; gap: 5px; font-size: 13px; }
   .autosave { flex: 1; justify-content: center; min-width: 0; font-size: 11px; }
-  .dock.is-edit .btn-primary { padding: 0 22px; }
+  .dock.is-edit .btn-primary { padding: 0 20px; }
 
   .toast-root { bottom: calc(82px + var(--safe-bottom)); }
 
@@ -406,12 +418,14 @@
   .app.is-editing .edit-meta .weather-chip { padding: 0 7px 0 5px; gap: 3px; }
   .editor-wrap { padding-left: 23px; padding-right: 14px; }
   .page-foot { padding-left: 23px; padding-right: 15px; }
+  .page-foot .foot-end { margin-right: -11px; gap: 3px; }
   .editor-toolbar { padding-left: 12px; padding-right: 4px; }
   .tool-btn { padding: 0 5px; font-size: 12px; gap: 3px; }
-  .dock-edit { padding: 0 11px 0 10px; }
-  .dock-center { min-width: 78px; }
-  .dock-icon { width: 39px; height: 39px; }
-  .dock-new { width: 36px; }
+  .dock { padding-left: 5px; padding-right: 5px; }
+  .dock-center { min-width: 48px; }
+  .dock-icon { width: 37px; height: 37px; }
+  .dock-new { height: 36px; padding: 0 11px 0 9px; gap: 4px; font-size: 12.5px; }
+  .dock-divider { margin: 0 1px; }
   .weather-opt .w-icon { width: 34px; height: 34px; }
   .cal-panel { padding-left: 12px; padding-right: 12px; }
   .cal-day { height: 40px; }
@@ -439,9 +453,8 @@
   .dock-sub { display: none; }
   .dock-divider { display: none; }
   .dock-icon, .dock-new { width: 44px; height: 40px; }
+  .dock-new { padding: 0; }
   .dock-new span { display: none; }
-  .dock-edit { width: 46px; padding: 0; height: 40px; }
-  .dock-edit span { display: none; }
   .dock.is-edit { flex-direction: row; width: auto; padding: 5px 8px; }
   .autosave { display: none; }
   .toast-root { bottom: 18px; }
