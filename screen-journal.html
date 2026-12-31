@@ -48,6 +48,8 @@
     body {
       margin: 0;
       padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -6508,8 +6510,11 @@
         min-height: 44px;
       }
 
+      /* Keep textareas at 16px too; anything smaller makes iOS Safari zoom
+         the page on focus and leave it horizontally scrollable after the
+         modal closes. */
       textarea {
-        font-size: 15px;
+        font-size: 16px;
       }
 
       .search-field input {
@@ -14081,7 +14086,12 @@
     }
 
     function closeModal() {
-      document.getElementById('modalRoot').innerHTML = '';
+      const root = document.getElementById('modalRoot');
+      // Blur fields before removing the dialog so iOS Safari dismisses the
+      // keyboard/zoomed viewport cleanly instead of leaving the page panned.
+      const active = document.activeElement;
+      if (active && root.contains(active) && typeof active.blur === 'function') active.blur();
+      root.innerHTML = '';
     }
 
     /* ===================== Export / Import ===================== */
