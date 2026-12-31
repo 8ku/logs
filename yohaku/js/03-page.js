@@ -48,12 +48,14 @@ function displayPageHTML(entry, pageNo, total, opts = {}) {
   const empty = !entry.content.trim();
   const body = empty ? emptyNoteHTML(entry) : renderMarkdown(entry.content);
   const p = dateParts(entry.date);
-  const titleHtml = entry.title.trim() ? `<h1 class="entry-title">${escapeHtml(entry.title.trim())}</h1>` : '';
+  const titleHtml = entry.title.trim()
+    ? `<h1 class="entry-title">${escapeHtml(entry.title.trim())}</h1>
+      <div class="title-rule" aria-hidden="true"><span></span></div>`
+    : '';
   return `<div class="page display" data-date="${entry.date}">
     <div class="page-scroll" id="pageScroll">
       ${pageHeadHTML(entry)}
       ${titleHtml}
-      <div class="title-rule" aria-hidden="true"><span></span></div>
       <article class="prose md">${body}</article>
     </div>
     <footer class="page-foot">

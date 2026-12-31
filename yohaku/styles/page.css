@@ -138,6 +138,7 @@ html[data-theme="dark"] .page::after { mix-blend-mode: screen; opacity: .035; }
   height: 1px;
   background: linear-gradient(90deg, var(--rule-strong) 0%, var(--rule) 42%, transparent 100%);
   pointer-events: none;
+  display: none;
 }
 .display-head::after {
   content: "";
@@ -150,6 +151,7 @@ html[data-theme="dark"] .page::after { mix-blend-mode: screen; opacity: .035; }
   background: var(--accent);
   opacity: .85;
   pointer-events: none;
+  display: none;
 }
 .display-head .date-lockup { align-items: flex-end; gap: 15px; }
 .display-head .date-day {
@@ -237,12 +239,12 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
 /* ---------- Title & rule ---------- */
 .entry-title {
   font-family: var(--serif);
-  font-size: clamp(23px, 2.6vw, 30px);
+  font-size: clamp(20px, 3.4vw, 24px);
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .04em;
   color: var(--ink-strong);
-  margin: clamp(20px, 3.4vh, 32px) 0 0;
+  margin: clamp(16px, 1.4vh, 24px) 0 0;
   overflow-wrap: anywhere;
 }
 .title-rule {
@@ -271,6 +273,8 @@ html[data-theme="dark"] .w-fog { color: #B9B09D; }
   height: 1px;
   background: linear-gradient(90deg, var(--rule), transparent);
 }
+/* Untitled pages: no rule, so the body itself opens the page with a little air. */
+.display-head + .prose { margin-top: clamp(18px, 2.8vh, 26px); }
 
 /* ---------- Markdown prose ---------- */
 .prose {
